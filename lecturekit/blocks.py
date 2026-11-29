@@ -164,7 +164,8 @@ class Block:
         if self.kind == "solution" and self.of:
             number = numbering.lookup(self.of)[1]
         number = f" {number}" if number else ""
-        return f'<span class="lk-label">{html.escape(name)}{number}</span>'
+        title = f' <span class="lk-title">({_md(self.title)})</span>' if self.title else ""
+        return f'<span class="lk-label">{html.escape(name)}{number}</span>{title}'
 
     def content(self):
         parts = list(self.body) if isinstance(self.body, (list, tuple)) else [self.body]
@@ -205,22 +206,10 @@ class Block:
         return self._titled(body)
 
     def _titled(self, body):
-        if self.title:
-            body = f'<div class="lk-title">({_md(self.title)})</div>' + body
         return body
 
     def _drop(self):
-        """When the block opens with a display holding a column vector, its first baseline sits half the vector lower;
-        the label moves down with it, so it stays level with the first line."""
-        first = (self.body if isinstance(self.body, (list, tuple)) else [self.body])[0]
-        text = first.content if isinstance(first, _Aside) else first
-        if self.title or not isinstance(text, str) or not text.strip().startswith("$$"):
-            return ""
-        display = text.strip()[2:].split("$$")[0]
-        rows = [m.count(r"\\") + 1 for m in re.findall(r"\\begin\{[bp]matrix\}(.*?)\\end\{[bp]matrix\}", display, re.S)]
-        if not rows or max(rows) < 2:
-            return ""
-        return f' style="--lk-drop: {0.6 * (max(rows) - 1):.2f}em"'
+        return ""
 
     def html(self):
         css = f"lk-block lk-{self.cls} lk-{self.kind}"

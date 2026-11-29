@@ -119,61 +119,27 @@ def _(beside, drawing, lk, np):
     beside(_ax, _p + _v, 0, r"$\gamma'(t)$", lk.GREEN, 30, 16)
     beside(_ax, _p + _f, -90, r"$\vec{F}(\gamma(t))$", lk.RED, 52, 18)
     lk.recap(
-        r"Double integration over simple regions in $\mathbb{R}^2$",
-        lk.under(
         r"""
-        Region $D\subseteq\mathbb{R}^2$ is called
+        A region $D \subseteq \mathbb{R}^2$ is called
 
-        > <span class="lk-tab" style="--lk-tab: 4.6em">$y$-simple</span>if $D=\lbrace (x,y)\in\mathbb{R}^2 \mid a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\rbrace$
+        > • &nbsp; **$y$-simple** if $D = \lbrace (x, y) \in \mathbb{R}^2 \mid a \le x \le b, \ \varphi_1(x) \le y \le \varphi_2(x) \rbrace$ for $\varphi_1, \varphi_2 : [a, b] \to \mathbb{R}$ continuous:
 
-        > <span class="lk-tab" style="--lk-tab: 4.6em"></span>for $\varphi_1,\varphi_2:[a,b]\to\mathbb{R}$ continuous
+        $$
+        \iint_D f(x, y) \, dxdy = \int_a^b \left( \int_{\varphi_1(x)}^{\varphi_2(x)} f(x, y) \, dy \right) dx.
+        $$
 
-        > <span class="lk-tab" style="--lk-tab: 4.6em"></span>$\leadsto$ &nbsp; $\displaystyle\iint_D f(x,y)\,dxdy=\int_a^b\left(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy\right)dx$
+        > • &nbsp; **$x$-simple** if $D = \lbrace (x, y) \in \mathbb{R}^2 \mid c \le y \le d, \ \psi_1(y) \le x \le \psi_2(y) \rbrace$ for $\psi_1, \psi_2 : [c, d] \to \mathbb{R}$ continuous:
 
-        > <span class="lk-tab" style="--lk-tab: 4.6em">$x$-simple</span>if $D=\lbrace (x,y)\in\mathbb{R}^2 \mid c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)\rbrace$
-
-        > <span class="lk-tab" style="--lk-tab: 4.6em"></span>for $\psi_1,\psi_2:[c,d]\to\mathbb{R}$ continuous
-
-        > <span class="lk-tab" style="--lk-tab: 4.6em"></span>$\leadsto$ &nbsp; $\displaystyle\iint_D f(x,y)\,dxdy=\int_c^d\left(\int_{\psi_1(y)}^{\psi_2(y)}f(x,y)\,dx\right)dy$
+        $$
+        \iint_D f(x, y) \, dxdy = \int_c^d \left( \int_{\psi_1(y)}^{\psi_2(y)} f(x, y) \, dx \right) dy.
+        $$
         """,
-        ),
         lk.gap(),
-        r"Earlier: line integrals of vector fields over curves",
-        lk.under(
-        lk.aside(
-            r"$$\int_{\mk{\vec{C}}}\vec{F}\cdot d\vec{s}=\int_a^b\vec{F}(\gamma(t))\cdot\gamma'(t)\,dt$$",
-            r"$\vec{C}=\gamma([a,b])$",
-        ),
+        r"Line integral over $\vec{C} = \gamma([a, b])$: &nbsp; $\displaystyle\int_{\vec{C}} \vec{F} \cdot d\vec{s} = \int_a^b \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt$",
         lk.figure(_fig),
-        r"""
-        FTC &nbsp; $\Longrightarrow$ &nbsp; $\displaystyle\int_{\vec{C}}\vec{\nabla}f\cdot d\vec{s}=f(\gamma(b))-f(\gamma(a))$
-        """,
-        ),
+        r"FTC: &nbsp; $\displaystyle\int_{\vec{C}} \vec{\nabla} f \cdot d\vec{s} = f(\gamma(b)) - f(\gamma(a))$",
         title="Last time",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(along, beside, blob, lk, plane):
-    # module: recap
-    # goals
-    # a region D and its boundary curve C = Bd(D) (red), run counter-clockwise
-    _x, _y = blob(1.6)
-    _fig, _ax = plane((-0.6, 5.0), (-0.5, 3.4), 3.8)
-    _ax.fill(_x, _y, color=lk.LIGHT, lw=0, zorder=0)
-    _ax.plot(_x, _y, color=lk.RED, lw=1.8)
-    along(_ax, _x, _y, lk.RED, at=(0.3, 0.62, 0.95))
-    _ax.text(2.3, 1.6, "$D$", color=lk.BLUE, fontsize=13, ha="center", va="center", zorder=1)
-    beside(_ax, (_x[45], _y[45]), 45, r"$\vec{C} = \mathrm{Bd}(D)$", lk.RED, 84, 18, gap=2)
-    lk.goals(
-        r"""
-        Green's theorem
-
-        > $\leadsto$ &nbsp; relation between double integral over simple regions and line integral over their boundary curve!
-        """,
-        lk.figure(_fig),
-        title="In this lecture",
+        topic="Double integrals over simple regions and line integrals",
     )
     return
 
@@ -217,25 +183,17 @@ def _(beside, blob, lk, math, plane, walker):
     lk.module(
         lk.definition(
             [
-                r"""
-                Given $D\subseteq\mathbb{R}^2$ a simple region, let $C=\mathrm{Bd}(D)$ denote its boundary points.
-                """,
-                lk.aside(
-                    r"We denote by $\vec{C}$ the curve $C$ with the <span class='lk-mark'>counter-clockwise orientation</span>.",
-                    r"walking around $\vec{C}$,<br>$D$ is always on the left.",
-                ),
-                lk.aside(
-                    r"We denote by $\vec{C}^{\,op}$ the curve $C$ with the opposite orientation (<span class='lk-mark'>clockwise</span>)",
-                    r"$D$ is always on the right",
-                ),
+                r"Given a simple region $D\subseteq\mathbb{R}^2$, let $C=\mathrm{Bd}(D)$ denote its boundary points.",
+                r"We denote by $\vec{C}$ the curve $C$ with the **counter-clockwise** orientation, so that walking around $\vec{C}$ keeps $D$ on the left.",
+                r"We denote by $\vec{C}^{\,op}$ the curve $C$ with the opposite, **clockwise** orientation, so that $D$ is always on the right.",
                 lk.gap(),
                 r"""
                 We also call
 
                 $$
                 \begin{aligned}
-                \text{counter-clockwise orientation}&=\textbf{positive orientation}\\
-                \text{clockwise orientation}&=\textbf{negative orientation}.
+                \text{counter-clockwise orientation} &= \textbf{positive orientation},\\
+                \text{clockwise orientation} &= \textbf{negative orientation}.
                 \end{aligned}
                 $$
                 """,
@@ -252,25 +210,17 @@ def _(lk):
     # module: Green's theorem
     # theorem: Green
     lk.theorem(
-        [
-            lk.aside(
-                r"Given a <span class='lk-mark'>simple</span> region $D\subseteq\mathbb{R}^2$, $\vec{C}=\mathrm{Bd}(D)$ with the positive orientation, and",
-                r"both $y$-simple and $x$-simple",
-            ),
-            r"""
-            $\vec{F}(x,y)=\begin{bmatrix} P(x,y) \\ Q(x,y) \end{bmatrix}$ &nbsp; a $C^1$-smooth vector field on $D$
-            """,
-            lk.aside(
-                r"""
-                $$
-                \underbrace{\int_{\vec{C}}\vec{F}\cdot d\vec{s}}_{\footnotesize\begin{matrix}\text{line integral}\\\text{over the boundary}\end{matrix}}
-                =\underbrace{\iint_D\left(\frac{\partial Q}{\partial x}(x,y)-\frac{\partial P}{\partial y}(x,y)\right)dxdy}_{\footnotesize\begin{matrix}\text{double integral of}\\\text{some derivative of }\vec{F}\end{matrix}}.
-                $$
-                """,
-                r"some derivative of $\vec{F}$ = scalar curl!",
-            ),
-        ],
-        title="Green",
+        r"""
+        Given a **simple** region $D\subseteq\mathbb{R}^2$ (both $y$-simple and $x$-simple) with boundary $\vec{C}=\mathrm{Bd}(D)$ positively oriented, and a $C^1$-smooth vector field $\vec{F}(x,y)=\begin{bmatrix} P(x,y) \\ Q(x,y) \end{bmatrix}$ on $D$,
+
+        $$
+        \underbrace{\int_{\vec{C}}\vec{F}\cdot d\vec{s}}_{\mathclap{\footnotesize\begin{matrix}\text{line integral}\\\text{over the boundary}\end{matrix}}}
+        =\underbrace{\iint_D\left(\frac{\partial Q}{\partial x}(x,y)-\frac{\partial P}{\partial y}(x,y)\right)dxdy}_{\footnotesize\begin{matrix}\text{double integral of the}\\\text{scalar curl of }\vec{F}\end{matrix}},
+        $$
+
+        where $\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}$ is called the **scalar curl** of $\vec{F}$.
+        """,
+        title="Green's Theorem",
         label="thm-green",
     )
     return
@@ -280,7 +230,9 @@ def _(lk):
 def _(lk):
     # module: Green's theorem
     # consequence
-    lk.prose(r"$\leadsto$ &nbsp; generalization of FTC!")
+    lk.prose(
+        r"$\leadsto$ &nbsp; generalization of FTC!",
+    )
     return
 
 
@@ -322,7 +274,7 @@ def _(along, beside, lk, math, np, plane, tc):
             \begin{aligned}
             \int_{\vec{C}}\vec{F}\cdot d\vec{s}&=\int_{\vec{C}_1}\vec{F}\cdot d\vec{s}+\int_{\vec{C}_2}\vec{F}\cdot d\vec{s}\\
             &=\int_{-1}^1\begin{bmatrix} -t^4 \\ t^3 \end{bmatrix}\cdot\begin{bmatrix} 1 \\ 2t \end{bmatrix}dt+\int_{-1}^1\begin{bmatrix} -1 \\ -t \end{bmatrix}\cdot\begin{bmatrix} -1 \\ 0 \end{bmatrix}dt\\
-            &=\int_{-1}^1(-t^4+2t^4)\,dt+\int_{-1}^1(1+0)\,dt=\frac25+2=\frac{12}5
+            &=\int_{-1}^1(-t^4+2t^4)\,dt+\int_{-1}^1(1+0)\,dt=\frac25+2=\frac{12}5.
             \end{aligned}
             $$
             """,
@@ -332,7 +284,7 @@ def _(along, beside, lk, math, np, plane, tc):
             \begin{aligned}
             \iint_D\bigg(\underbrace{\frac{\partial Q}{\partial x}(x,y)}_{y}-\underbrace{\frac{\partial P}{\partial y}(x,y)}_{-2y}\bigg)dxdy&=\iint_D(3y)\,dxdy\\
             &=3\int_{-1}^1\left(\int_{x^2}^1y\,dy\right)dx=3\int_{-1}^1\left(\frac12-\frac{x^4}2\right)dx\\
-            &=3\left(\frac x2-\frac{x^5}{10}\right)\bigg|_{x=-1}^{x=1}=3\left(\frac22-\frac2{10}\right)=3\cdot\frac45
+            &=3\left(\frac x2-\frac{x^5}{10}\right)\bigg|_{x=-1}^{x=1}=3\left(\frac22-\frac2{10}\right)=3\cdot\frac45=\frac{12}5.
             \end{aligned}
             $$
             """,
@@ -395,32 +347,27 @@ def _(along, beside, lk, np, plane):
 
             > $D=\lbrace (x,y)\mid a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\rbrace$
 
-            > > $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D)=\lbrace (x,\varphi_1(x))\mid x\in[a,b]\rbrace\cup\lbrace (b,y)\mid y\in[\varphi_1(b),\varphi_2(b)]\rbrace$
-
-            > > <span class="lk-ghost">$\Longrightarrow$ &nbsp; $\mathrm{Bd}(D)=$</span>$\cup\lbrace (x,\varphi_2(x))\mid x\in[a,b]\rbrace\cup\lbrace (a,y)\mid y\in[\varphi_1(a),\varphi_2(a)]\rbrace$
+            $$
+            \begin{aligned}
+            \Longrightarrow \quad \mathrm{Bd}(D) &= \lbrace (x,\varphi_1(x))\mid x\in[a,b]\rbrace\cup\lbrace (b,y)\mid y\in[\varphi_1(b),\varphi_2(b)]\rbrace \\
+            &\quad \cup\lbrace (x,\varphi_2(x))\mid x\in[a,b]\rbrace\cup\lbrace (a,y)\mid y\in[\varphi_1(a),\varphi_2(a)]\rbrace
+            \end{aligned}
+            $$
             """,
-            lk.figure(_fy),
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \Longrightarrow\quad\int_{\vec{C}}\vec{F}_1\cdot d\vec{s}&=\int_a^b\begin{bmatrix} P(t,\varphi_1(t)) \\ 0 \end{bmatrix}\cdot\mk{\begin{bmatrix} 1 \\ \varphi_1'(t) \end{bmatrix}}dt+\int_{\varphi_1(b)}^{\varphi_2(b)}\begin{bmatrix} P(b,t) \\ 0 \end{bmatrix}\cdot\begin{bmatrix} 0 \\ 1 \end{bmatrix}dt\\
-                &\quad-\int_a^b\begin{bmatrix} P(t,\varphi_2(t)) \\ 0 \end{bmatrix}\cdot\mk{\begin{bmatrix} 1 \\ \varphi_2'(t) \end{bmatrix}}dt\mathbin{\mk{-}}\int_{\varphi_1(a)}^{\varphi_2(a)}\begin{bmatrix} P(a,t) \\ 0 \end{bmatrix}\cdot\begin{bmatrix} 0 \\ 1 \end{bmatrix}dt
-                \end{aligned}
-                $$
-                """,
-                [
-                    (1, r"here we need $\varphi_1,\varphi_2$ differentiable"),
-                    (2, r"parameterization has opposite orientation"),
-                ],
-                rows=2,
-            ),
+            r"""
+            $$
+            \begin{aligned}
+            \Longrightarrow\quad\int_{\vec{C}}\vec{F}_1\cdot d\vec{s}&=\int_a^b\begin{bmatrix} P(t,\varphi_1(t)) \\ 0 \end{bmatrix}\cdot\begin{bmatrix} 1 \\ \varphi_1'(t) \end{bmatrix}dt+\int_{\varphi_1(b)}^{\varphi_2(b)}\begin{bmatrix} P(b,t) \\ 0 \end{bmatrix}\cdot\begin{bmatrix} 0 \\ 1 \end{bmatrix}dt\\
+            &\quad-\int_a^b\begin{bmatrix} P(t,\varphi_2(t)) \\ 0 \end{bmatrix}\cdot\begin{bmatrix} 1 \\ \varphi_2'(t) \end{bmatrix}dt-\int_{\varphi_1(a)}^{\varphi_2(a)}\begin{bmatrix} P(a,t) \\ 0 \end{bmatrix}\cdot\begin{bmatrix} 0 \\ 1 \end{bmatrix}dt.
+            \end{aligned}
+            $$
+            """,
             r"""
             $$
             \begin{aligned}
             \Longrightarrow\quad\int_{\vec{C}}\vec{F}_1\cdot d\vec{s}&=\int_a^b\big(P(x,\varphi_1(x))-P(x,\varphi_2(x))\big)\,dx\\
             &=\int_a^b\left(\int_{\varphi_2(x)}^{\varphi_1(x)}\frac{\partial P}{\partial y}(x,y)\,dy\right)dx\\
-            &=-\int_a^b\left(\int_{\varphi_1(x)}^{\varphi_2(x)}\frac{\partial P}{\partial y}(x,y)\,dy\right)dx=-\iint_D\frac{\partial P}{\partial y}(x,y)\,dxdy
+            &=-\int_a^b\left(\int_{\varphi_1(x)}^{\varphi_2(x)}\frac{\partial P}{\partial y}(x,y)\,dy\right)dx=-\iint_D\frac{\partial P}{\partial y}(x,y)\,dxdy.
             \end{aligned}
             $$
             """,
@@ -430,25 +377,29 @@ def _(along, beside, lk, np, plane):
 
             > $D=\lbrace (x,y)\mid c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)\rbrace$
 
-            > > $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D)=\lbrace (x,c)\mid x\in[\psi_1(c),\psi_2(c)]\rbrace\cup\lbrace (\psi_2(y),y)\mid y\in[c,d]\rbrace$
-
-            > > <span class="lk-ghost">$\Longrightarrow$ &nbsp; $\mathrm{Bd}(D)=$</span>$\cup\lbrace (x,d)\mid x\in[\psi_1(d),\psi_2(d)]\rbrace\cup\lbrace (\psi_1(y),y)\mid y\in[c,d]\rbrace$
+            $$
+            \begin{aligned}
+            \Longrightarrow \quad \mathrm{Bd}(D) &= \lbrace (x,c)\mid x\in[\psi_1(c),\psi_2(c)]\rbrace\cup\lbrace (\psi_2(y),y)\mid y\in[c,d]\rbrace \\
+            &\quad \cup\lbrace (x,d)\mid x\in[\psi_1(d),\psi_2(d)]\rbrace\cup\lbrace (\psi_1(y),y)\mid y\in[c,d]\rbrace
+            \end{aligned}
+            $$
             """,
-            lk.figure(_fx),
             r"""
             $$
             \begin{aligned}
             \Longrightarrow\quad\int_{\vec{C}}\vec{F}_2\cdot d\vec{s}&=\int_c^d\big(Q(\psi_2(y),y)-Q(\psi_1(y),y)\big)\,dy\\
-            &=\int_c^d\left(\int_{\psi_1(y)}^{\psi_2(y)}\frac{\partial Q}{\partial x}(x,y)\,dx\right)dy=\iint_D\frac{\partial Q}{\partial x}(x,y)\,dxdy
+            &=\int_c^d\left(\int_{\psi_1(y)}^{\psi_2(y)}\frac{\partial Q}{\partial x}(x,y)\,dx\right)dy=\iint_D\frac{\partial Q}{\partial x}(x,y)\,dxdy.
             \end{aligned}
             $$
             """,
             lk.gap(),
             r"""
             $$
-            \Longrightarrow\quad\int_{\vec{C}}\vec{F}\cdot d\vec{s}=\int_{\vec{C}}(\vec{F}_1+\vec{F}_2)\cdot d\vec{s}=\iint_D\left(\frac{\partial Q}{\partial x}(x,y)-\frac{\partial P}{\partial y}(x,y)\right)dxdy
+            \Longrightarrow\quad\int_{\vec{C}}\vec{F}\cdot d\vec{s}=\int_{\vec{C}}(\vec{F}_1+\vec{F}_2)\cdot d\vec{s}=\iint_D\left(\frac{\partial Q}{\partial x}(x,y)-\frac{\partial P}{\partial y}(x,y)\right)dxdy.
             $$
             """,
+            lk.figure(_fy),
+            lk.figure(_fx),
         ],
         of="thm-green",
     )
@@ -456,8 +407,16 @@ def _(along, beside, lk, np, plane):
 
 
 @app.cell(hide_code=True)
+def _(lk):
+    # module: applications
+    # section
+    lk.section("Applications of Green's theorem")
+    return
+
+
+@app.cell(hide_code=True)
 def _(beside, lk, np, plane):
-    # module: Green's theorem
+    # module: applications
     # example: ellipse
     # the region D inside the ellipse, which crosses the x axis at -a and a and the y axis at -b and b
     _a, _b = 1.7, 1.05
@@ -472,44 +431,36 @@ def _(beside, lk, np, plane):
     lk.example(
         [
             r"""
-            $D=\left\lbrace (x,y)\;\middle|\;\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le1\right\rbrace$ &nbsp; $\leadsto$ &nbsp; inside an ellipse
+            $D=\left\lbrace (x,y)\;\middle|\;\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le1\right\rbrace$ with $a, b > 0$ &nbsp; $\leadsto$ &nbsp; inside an ellipse
+
+            $$
+            \begin{aligned}
+            \iint_D1\,dxdy&=\ ?\\
+            &=\int_{-a}^a\left(\int_{-b\sqrt{1-x^2/a^2}}^{b\sqrt{1-x^2/a^2}}1\,dy\right)dx\\
+            &=\int_{-a}^a2b\sqrt{1-x^2/a^2}\,dx=\ \dots\ \text{trig. substitution}\\
+            &=\iint_D\underbrace{\bigg(\frac{\partial Q}{\partial x}(x,y)-\frac{\partial P}{\partial y}(x,y)\bigg)}_{\mathclap{\footnotesize=1\text{ for some }\vec{F}=\left[\begin{smallmatrix}P\\Q\end{smallmatrix}\right]}}dxdy.
+            \end{aligned}
+            $$
+
+            (might make life easier!)
             """,
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \iint_D1\,dxdy&=\ ?\\
-                &=\int_{-a}^a\left(\int_{-b\sqrt{1-x^2/a^2}}^{b\sqrt{1-x^2/a^2}}1\,dy\right)dx\\
-                &=\int_{-a}^a2b\sqrt{1-x^2/a^2}\,dx=\ \dots\ \text{trig. substitution}\\
-                &=\iint_D\bigg(\underbrace{\frac{\partial Q}{\partial x}(x,y)-\frac{\partial P}{\partial y}(x,y)}_{\footnotesize=1\text{ for some }\vec{F}=\left[\begin{smallmatrix}P\\Q\end{smallmatrix}\right]}\bigg)dxdy.
-                \end{aligned}
-                $$
-                """,
-                "might make life easier!",
-                at="last",
-            ),
             lk.gap(),
             r"""
             Consider &nbsp; $\vec{F}(x,y)={\large\tfrac12}\begin{bmatrix} -y \\ x \end{bmatrix}$
 
-            > $\Longrightarrow$ &nbsp; $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}=\dfrac12(1+1)=1$
+            > $\Longrightarrow$ &nbsp; $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}=\dfrac12(1+1)=1$.
 
-            """,
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \Longrightarrow\quad\iint_D1\,dxdy&=\int_{\mk{\vec{C}}}\vec{F}\cdot d\vec{s}\\
-                &=\int_0^{2\pi}\frac12\begin{bmatrix} -b\sin(t) \\ a\cos(t) \end{bmatrix}\cdot\begin{bmatrix} -a\sin(t) \\ b\cos(t) \end{bmatrix}dt\\
-                &=\frac12\int_0^{2\pi}ab\,dt=ab\pi
-                \end{aligned}
-                $$
-                """,
-                [(1, r"$\gamma(t)=\begin{bmatrix} a\cos(t) \\ b\sin(t) \end{bmatrix}$, $t\in[0,2\pi]$")],
-                rows=3,
-            ),
-            r"""
-            $\leadsto$ &nbsp; if $a=b=r$ &nbsp; $\Longrightarrow$ &nbsp; $\displaystyle\iint_D dxdy=r^2\pi$
+            With $\gamma(t)=\begin{bmatrix} a\cos(t) \\ b\sin(t) \end{bmatrix}$, $t\in[0,2\pi]$:
+
+            $$
+            \begin{aligned}
+            \Longrightarrow\quad\iint_D1\,dxdy&=\int_{\vec{C}}\vec{F}\cdot d\vec{s}\\
+            &=\int_0^{2\pi}\frac12\begin{bmatrix} -b\sin(t) \\ a\cos(t) \end{bmatrix}\cdot\begin{bmatrix} -a\sin(t) \\ b\cos(t) \end{bmatrix}dt\\
+            &=\frac12\int_0^{2\pi}ab\,dt=ab\pi.
+            \end{aligned}
+            $$
+
+            $\leadsto$ &nbsp; if $a=b=r$ &nbsp; $\Longrightarrow$ &nbsp; $\displaystyle\iint_D dxdy=r^2\pi$.
             """,
             lk.figure(_fig),
         ]
@@ -569,34 +520,34 @@ def _(along, beside, lk, np, plane):
     beside(_ax, (_x / 2, _y), 90, r"$\vec{C}_2$", lk.ORANGE, 16, 18, gap=6)
     lk.proof(
         [
-            r"Consider a rectangle $R=[0,x]\times[0,y]$.",
-            lk.figure(_fig),
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \text{Green}\quad\Longrightarrow\quad\int_{\mk{\vec{C}}}\vec{F}\cdot d\vec{s}&=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy\\
-                &=0=\int_{\vec{C}_1}\vec{F}\cdot d\vec{s}+\int_{\vec{C}_2}\vec{F}\cdot d\vec{s}
-                \end{aligned}
-                $$
-                """,
-                [(1, r"$\vec{C}=\mathrm{Bd}(R)=\vec{C}_1\cup\vec{C}_2$")],
-                rows=2,
-            ),
+            r"Consider a rectangle $R=[0,x]\times[0,y]$ with $\vec{C} = \mathrm{Bd}(R) = \vec{C}_1 \cup \vec{C}_2$:",
+            r"""
+            $$
+            \begin{aligned}
+            \int_{\vec{C}}\vec{F}\cdot d\vec{s}&=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dxdy\\
+            &=0=\int_{\vec{C}_1}\vec{F}\cdot d\vec{s}+\int_{\vec{C}_2}\vec{F}\cdot d\vec{s}.
+            \end{aligned}
+            $$
+            """,
             r"""
             $$
             \begin{aligned}
             \int_{\vec{C}_1}\vec{F}\cdot d\vec{s}&=\int_0^x\begin{bmatrix} P(t,0) \\ Q(t,0) \end{bmatrix}\cdot\begin{bmatrix} 1 \\ 0 \end{bmatrix}dt+\int_0^y\begin{bmatrix} P(x,t) \\ Q(x,t) \end{bmatrix}\cdot\begin{bmatrix} 0 \\ 1 \end{bmatrix}dt\\
-            &=\int_0^xP(t,0)\,dt+\int_0^yQ(x,t)\,dt=f(x,y)\\[10pt]
+            &=\int_0^xP(t,0)\,dt+\int_0^yQ(x,t)\,dt,\\[10pt]
             \int_{\vec{C}_2}\vec{F}\cdot d\vec{s}&=-\int_0^y\begin{bmatrix} P(0,t) \\ Q(0,t) \end{bmatrix}\cdot\begin{bmatrix} 0 \\ 1 \end{bmatrix}dt-\int_0^x\begin{bmatrix} P(t,y) \\ Q(t,y) \end{bmatrix}\cdot\begin{bmatrix} 1 \\ 0 \end{bmatrix}dt\\
-            &=-\int_0^yQ(0,t)\,dt-\int_0^xP(t,y)\,dt=-f(x,y)
+            &=-\int_0^yQ(0,t)\,dt-\int_0^xP(t,y)\,dt.
             \end{aligned}
             $$
 
             $$
-            \leadsto\quad\text{FTC}:\quad\frac{\partial}{\partial x}f(x,y)=P(x,y)\quad\text{and}\quad\frac{\partial}{\partial y}f(x,y)=Q(x,y)
+            f(x,y)=\int_0^xP(t,0)\,dt+\int_0^yQ(x,t)\,dt=\int_0^yQ(0,t)\,dt+\int_0^xP(t,y)\,dt.
+            $$
+
+            $$
+            \leadsto\quad\text{FTC}:\quad\frac{\partial}{\partial y}f(x,y)=Q(x,y)\quad\text{and}\quad\frac{\partial}{\partial x}f(x,y)=P(x,y).
             $$
             """,
+            lk.figure(_fig),
         ],
         of="cor-potential",
     )
@@ -608,24 +559,20 @@ def _(lk):
     # module: conservative fields
     # example: potential function
     lk.example(
-        [
-            lk.aside(
-                r"$\mk{\vec{F}(x,y)=\begin{bmatrix} 2xy \\ x^2+3y^2 \end{bmatrix}}$ &nbsp; $\leadsto$ &nbsp; $\dfrac{\partial Q}{\partial x}(x,y)-\dfrac{\partial P}{\partial y}(x,y)=2x-2x=0$",
-                r"$C^1$-smooth everywhere!",
-            ),
-            r"""
-            > $\Longrightarrow$ &nbsp; $\vec{F}(x,y)=\vec{\nabla}f(x,y)$ for
+        r"""
+        The vector field $\vec{F}(x,y)=\begin{bmatrix} 2xy \\ x^2+3y^2 \end{bmatrix}$ is $C^1$-smooth everywhere on $\mathbb{R}^2$, with $\dfrac{\partial Q}{\partial x}(x,y)-\dfrac{\partial P}{\partial y}(x,y)=2x-2x=0$.
 
-            $$
-            \begin{aligned}
-            f(x,y)&=\int_0^xP(t,0)\,dt+\int_0^yQ(x,t)\,dt\\
-            &=\int_0^x2t\cdot0\,dt+\int_0^y(x^2+3t^2)\,dt=x^2y+y^3\\
-            \llap{\text{or}\qquad}&=\int_0^yQ(0,t)\,dt+\int_0^xP(t,y)\,dt\\
-            &=\int_0^y(0+3t^2)\,dt+\int_0^x2ty\,dt=y^3+x^2y
-            \end{aligned}
-            $$
-            """,
-        ]
+        > $\Longrightarrow$ &nbsp; $\vec{F}(x,y)=\vec{\nabla}f(x,y)$ for
+
+        $$
+        \begin{aligned}
+        f(x,y)&=\int_0^xP(t,0)\,dt+\int_0^yQ(x,t)\,dt\\
+        &=\int_0^x2t\cdot0\,dt+\int_0^y(x^2+3t^2)\,dt=x^2y+y^3,\\
+        \llap{\text{or}\qquad}&=\int_0^yQ(0,t)\,dt+\int_0^xP(t,y)\,dt\\
+        &=\int_0^y(0+3t^2)\,dt+\int_0^x2ty\,dt=y^3+x^2y.
+        \end{aligned}
+        $$
+        """
     )
     return
 

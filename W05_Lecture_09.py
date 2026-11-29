@@ -76,26 +76,12 @@ def _(lk):
 
         $\displaystyle\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}$ if
 
-        > for every $B(\vec{b}, \varepsilon) \subset \mathbb{R}^m$ we can find $B(\vec{a}, \delta) \subset \mathbb{R}^n$ such that $f\big( B(\vec{a}, \delta) - \{\vec{a}\} \big) \subseteq B(\vec{b}, \varepsilon)$
+        > for every $B(\vec{b}, \varepsilon) \subset \mathbb{R}^m$ we can find $B(\vec{a}, \delta) \subset \mathbb{R}^n$ such that $f\big( B(\vec{a}, \delta) \setminus \{\vec{a}\} \big) \subseteq B(\vec{b}, \varepsilon)$
 
-        > $\leadsto$ &nbsp; we can make $f(\vec{x})$ as close as we want to $\vec{b}$ by taking $\vec{x}$ close enough, but different, to $\vec{a}$
+        > $\leadsto$ &nbsp; we can make $f(\vec{x})$ as close as we want to $\vec{b}$ by taking $\vec{x}$ sufficiently close to, but different from, $\vec{a}$
         """,
+        title="Last time",
         topic="Limits of multivariable functions",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        r"""
-        Differentiability and the derivative
-
-        > for $n = 2$, $m = 1$ &nbsp; $\leadsto$ &nbsp; scalar functions on $\mathbb{R}^2$
-        """,
-        title="In this lecture",
     )
     return
 
@@ -105,6 +91,14 @@ def _(lk):
     # module: recap
     # references
     lk.references("MT 2.3, 2.6")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: motivation
+    # section
+    lk.section("From paths to scalar functions")
     return
 
 
@@ -145,14 +139,14 @@ def _(blank, last_t, lk, np, vector):
     if _t != _a:
         _q = ((_pt[0] - _pa[0]) / (_t - _a), (_pt[1] - _pa[1]) / (_t - _a))
         lk.arrow(_ax, _pa, (_pa[0] + _q[0], _pa[1] + _q[1]), lk.RED)
+        # the red arrow named once, fixed, below gamma(a) inside the arch
+        _ax.text(_pa[0] + 0.17, _pa[1] - 0.92, r"$\dfrac{\gamma(t) - \gamma(a)}{t - a}$", color=lk.RED, fontsize=13, ha="center", va="top")
     vector(_ax, _pa, (_pa[0] + _va[0], _pa[1] + _va[1]), lk.GREEN, r"$\gamma'(a)$", 0, r=20)
     _ax.plot(*_pa, "o", color="black", ms=4, zorder=4)
     _ax.plot(*_pt, "o", color=lk.RED, ms=4, zorder=4)
     _end = _gamma(6)
     _ax.text(_end[0] + 0.15, _end[1], r"$\mathrm{Im}(\gamma)$", color=lk.BLUE, fontsize=13, ha="left", va="center")
     _ax.text(_pa[0] - 0.08, _pa[1] + 0.1, r"$\gamma(a)$", fontsize=13, ha="right", va="bottom")
-    # the red arrow named once, fixed, below gamma(a) inside the arch
-    _ax.text(_pa[0] + 0.17, _pa[1] - 0.92, r"$\dfrac{\gamma(t) - \gamma(a)}{t - a}$", color=lk.RED, fontsize=13, ha="center", va="top")
     if not _near:
         # gamma(t) named just past its point, away from gamma(a)
         _d = np.array((_pt[0] - _pa[0], _pt[1] - _pa[1])) / np.hypot(_pt[0] - _pa[0], _pt[1] - _pa[1])
@@ -160,15 +154,9 @@ def _(blank, last_t, lk, np, vector):
 
     lk.recall(
         [
-            lk.aside(r"path in $\mathbb{R}^2$", "$n = 1$, $m = 2$"),
-            lk.aside(
-                r"> $\gamma : \mathbb{R} \longrightarrow \mathbb{R}^2$, &nbsp; $\mk{\gamma(t)} = \begin{bmatrix} \gamma^1(t) \\ \gamma^2(t) \end{bmatrix} \in \mathbb{R}^2$",
-                r"position of $\gamma$ at time $t$",
-            ),
-            lk.aside(
-                r"> > $\leadsto$ &nbsp; $\mk{\gamma'(a)} = \displaystyle\lim_{t \to a} \underbrace{\frac{\gamma(t) - \gamma(a)}{t - a}}_{\text{displacement per unit of time}} = \begin{bmatrix} (\gamma^1)'(a) \\ (\gamma^2)'(a) \end{bmatrix}\rule[-1.6em]{0pt}{0pt}$",
-                r"velocity of $\gamma$ at time $t = a$",
-            ),
+            r"Path in $\mathbb{R}^2$ ($n = 1$, $m = 2$):",
+            r"> $\gamma : \mathbb{R} \longrightarrow \mathbb{R}^2$, &nbsp; where $\gamma(t) = \begin{bmatrix} \gamma^1(t) \\ \gamma^2(t) \end{bmatrix} \in \mathbb{R}^2$ is the position of $\gamma$ at time $t$,",
+            r"> > $\leadsto$ &nbsp; velocity at time $t = a$: &nbsp; $\gamma'(a) = \displaystyle\lim_{t \to a} \underbrace{\frac{\gamma(t) - \gamma(a)}{t - a}}_{\mathclap{\text{displacement per unit of time}}} = \begin{bmatrix} (\gamma^1)'(a) \\ (\gamma^2)'(a) \end{bmatrix}\rule[-1.6em]{0pt}{0pt}$.",
             lk.interactive(_fig, controls=[last_t]),
         ]
     )
@@ -181,20 +169,11 @@ def _(lk):
     # motivation: why the difference quotient of one variable does not carry over
     lk.motivation(
         [
-            "How do we generalize to scalar functions on $\\mathbb{R}^2$?",
-            lk.aside(
-                r"> $\leadsto$ &nbsp; could try $\displaystyle\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a})}{\mk{\vec{x} - \vec{a}}}$",
-                r"makes no sense! we cannot divide<br>by $\vec{x} - \vec{a} \in \mathbb{R}^2$!",
-            ),
-            lk.aside(
-                r"> $\leadsto$ &nbsp; could try instead $\displaystyle\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a})}{\mk{\lVert \vec{x} - \vec{a} \rVert}}$",
-                "this makes sense!",
-            ),
+            r"How do we generalize to scalar functions on $\mathbb{R}^2$?",
+            r"> $\leadsto$ &nbsp; could try $\displaystyle\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a})}{\vec{x} - \vec{a}}$ &nbsp; (makes no sense! we cannot divide by $\vec{x} - \vec{a} \in \mathbb{R}^2$)",
+            r"> $\leadsto$ &nbsp; could try instead $\displaystyle\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a})}{\lVert \vec{x} - \vec{a} \rVert}$ &nbsp; (this makes sense!)",
             r"> > but if this limit exists (say equal $m \in \mathbb{R}$)",
-            lk.aside(
-                r"> > > $\Longrightarrow$ &nbsp; $f(\vec{x}) \approx \mk{f(\vec{a}) + m \lVert \vec{x} - \vec{a} \rVert}$ for $\vec{x} \approx \vec{a}$",
-                "too restrictive!",
-            ),
+            r"> > > $\Longrightarrow$ &nbsp; $f(\vec{x}) \approx f(\vec{a}) + m \lVert \vec{x} - \vec{a} \rVert$ for $\vec{x} \approx \vec{a}$ &nbsp; (too restrictive!)",
         ]
     )
     return
@@ -206,25 +185,17 @@ def _(lk):
     # example: f = x^1 has no limit of the norm quotient
     lk.example(
         [
-            lk.aside(
-                r"$f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \mk{x^1}$",
-                "we should hope to give a definition of derivatives<br>for which this simple function is differentiable!",
-            ),
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a})}{\lVert \vec{x} - \vec{a} \rVert} &= \lim_{\vec{x} \to \vec{a}} \mk{\frac{x^1 - a^1}{\lVert \vec{x} - \vec{a} \rVert}}\\[4pt]
-                &= 1 \quad \text{along } \vec{x} = \vec{a} + t\vec{e}_1\\[4pt]
-                &= 0 \quad \text{along } \vec{x} = \vec{a} + s\vec{e}_2
-                \end{aligned}
-                $$
-                """,
-                r"depends on how $\vec{x}$ approaches $\vec{a}$!",
-                at=1,
-                rows=3,
-            ),
-            r"> $\Longrightarrow$ &nbsp; $\displaystyle\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a})}{\lVert \vec{x} - \vec{a} \rVert}$ does not exist",
+            r"Take $f(x^1, x^2) = x^1$, which we certainly want to be differentiable:",
+            r"""
+            $$
+            \begin{aligned}
+            \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a})}{\lVert \vec{x} - \vec{a} \rVert} &= \lim_{\vec{x} \to \vec{a}} \frac{x^1 - a^1}{\lVert \vec{x} - \vec{a} \rVert}\\[4pt]
+            &= 1 \quad \text{along } \vec{x} = \vec{a} + t\vec{e}_1, \ t > 0,\\[4pt]
+            &= 0 \quad \text{along } \vec{x} = \vec{a} + s\vec{e}_2, \ s \neq 0.
+            \end{aligned}
+            $$
+            """,
+            r"> $\Longrightarrow$ &nbsp; depends on how $\vec{x}$ approaches $\vec{a}$, so $\displaystyle\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a})}{\lVert \vec{x} - \vec{a} \rVert}$ does not exist.",
         ],
         label="ex-norm-quotient",
     )
@@ -272,7 +243,7 @@ def _(blank, lk):
         lk.definition(
             [
                 r"""
-                Given a function $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, the **partial derivative** of $f$ at $\vec{x} = \vec{a} = \begin{bmatrix} a^1 \\ a^2 \end{bmatrix}$ in the direction of $\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ is
+                Given a function $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, the **partial derivative** of $f$ at $\vec{a} = (a^1, a^2)$ in the direction of $\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ is
 
                 $$
                 \frac{\partial f}{\partial x^1}(\vec{a}) = \lim_{t \to 0} \frac{f(\vec{a} + t\vec{e}_1) - f(\vec{a})}{t},
@@ -280,17 +251,11 @@ def _(blank, lk):
 
                 provided that the limit exists.
                 """,
-                lk.aside(
-                    r"> $\leadsto$ &nbsp; $\dfrac{\partial f}{\partial x^1}(\vec{a}) = \mk{\dfrac{d}{dt}} f(\vec{a} + t\vec{e}_1) \Big|_{t=0}$",
-                    r"real single variable<br>differentiation at $t = 0$",
-                ),
-                lk.aside(
-                    r"> > $\leadsto$ &nbsp; $\mk{t \longmapsto f(\vec{a} + t\vec{e}_1)}$",
-                    "real single variable<br>real valued function!",
-                ),
+                r"> $\leadsto$ &nbsp; $\dfrac{\partial f}{\partial x^1}(\vec{a}) = \dfrac{d}{dt} f(\vec{a} + t\vec{e}_1) \Big|_{t=0}$ is ordinary single-variable differentiation at $t = 0$,",
+                r"> > $\leadsto$ &nbsp; applied to the single-variable real-valued function $t \longmapsto f(\vec{a} + t\vec{e}_1)$.",
                 lk.gap(),
                 r"""
-                Similarly, the partial derivative of $f$ at $\vec{x} = \vec{a} = \begin{bmatrix} a^1 \\ a^2 \end{bmatrix}$ in the direction of $\vec{e}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ is
+                Similarly, the partial derivative of $f$ at $\vec{a} = (a^1, a^2)$ in the direction of $\vec{e}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ is
 
                 $$
                 \frac{\partial f}{\partial x^2}(\vec{a}) = \lim_{s \to 0} \frac{f(\vec{a} + s\vec{e}_2) - f(\vec{a})}{s},
@@ -315,35 +280,31 @@ def _(lk):
     lk.example(
         [
             r"""
-            $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \sin(x^1)$
+            $f(x^1, x^2) = \sin(x^1)$
 
             $$
             \begin{aligned}
-            \Longrightarrow \quad \frac{\partial}{\partial x^1} f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right) &= \lim_{t \to 0} \frac{f\left( \begin{bmatrix} a^1 + t \\ a^2 + 0 \end{bmatrix} \right) - f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right)}{t}\\[4pt]
-            &= \lim_{t \to 0} \frac{\sin(a^1 + t) - \sin(a^1)}{t}\\[4pt]
-            &= \frac{d}{dt} \sin(a^1 + t) \Big|_{t=0} = \cos(a^1)\\[12pt]
-            \frac{\partial}{\partial x^2} f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right) &= \lim_{s \to 0} \frac{f\left( \begin{bmatrix} a^1 + 0 \\ a^2 + s \end{bmatrix} \right) - f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right)}{s}\\[4pt]
-            &= \lim_{s \to 0} \frac{\sin(a^1) - \sin(a^1)}{s} = 0
+            \Longrightarrow \quad \frac{\partial f}{\partial x^1}(\vec{a}) &= \lim_{t \to 0} \frac{f(a^1 + t, a^2) - f(a^1, a^2)}{t}\\[4pt]
+            &= \lim_{t \to 0} \frac{\sin(a^1 + t) - \sin(a^1)}{t} = \frac{d}{dt} \sin(a^1 + t) \Big|_{t=0} = \cos(a^1),\\[10pt]
+            \frac{\partial f}{\partial x^2}(\vec{a}) &= \lim_{s \to 0} \frac{f(a^1, a^2 + s) - f(a^1, a^2)}{s}\\[4pt]
+            &= \lim_{s \to 0} \frac{\sin(a^1) - \sin(a^1)}{s} = 0.
             \end{aligned}
             $$
             """,
             lk.gap(),
             r"""
-            $f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right) = (a^1)^2 (a^2)^3$
+            $f(x^1, x^2) = (x^1)^2 (x^2)^3$
 
             $$
             \begin{aligned}
-            \Longrightarrow \quad \frac{\partial}{\partial x^1} f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right) &= \lim_{t \to 0} \frac{(a^1 + t)^2 (a^2)^3 - (a^1)^2 (a^2)^3}{t}\\[4pt]
-            &= \lim_{t \to 0} \frac{(a^1 + t)^2 - (a^1)^2}{t} \, (a^2)^3\\[4pt]
-            &= \frac{d}{dt} (a^1 + t)^2 \cdot (a^2)^3 = 2(a^1) \cdot (a^2)^3\\[12pt]
-            \frac{\partial}{\partial x^2} f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right) &= \lim_{s \to 0} \frac{(a^1)^2 (a^2 + s)^3 - (a^1)^2 (a^2)^3}{s}\\[4pt]
-            &= (a^1)^2 \cdot \frac{d}{ds} (a^2 + s)^3 \Big|_{s=0} = 3(a^1)^2 (a^2)^2
+            \Longrightarrow \quad \frac{\partial f}{\partial x^1}(\vec{a}) &= \lim_{t \to 0} \frac{(a^1 + t)^2 (a^2)^3 - (a^1)^2 (a^2)^3}{t}\\[4pt]
+            &= \lim_{t \to 0} \frac{(a^1 + t)^2 - (a^1)^2}{t} \, (a^2)^3 = \frac{d}{dt} (a^1 + t)^2 \Big|_{t=0} \cdot (a^2)^3 = 2a^1 (a^2)^3,\\[10pt]
+            \frac{\partial f}{\partial x^2}(\vec{a}) &= \lim_{s \to 0} \frac{(a^1)^2 (a^2 + s)^3 - (a^1)^2 (a^2)^3}{s}\\[4pt]
+            &= (a^1)^2 \cdot \frac{d}{ds} (a^2 + s)^3 \Big|_{s=0} = 3(a^1)^2 (a^2)^2.
             \end{aligned}
             $$
             """,
-            r"$\leadsto$ &nbsp; the partial derivative in the direction of $\vec{e}_i$ is the usual single variable derivative with respect to $x^i$, assuming "
-            + lk.gloss("$x^j$", r"$j \neq i$")
-            + " is held constant",
+            r"$\leadsto$ &nbsp; the partial derivative in the direction of $\vec{e}_i$ is the usual single-variable derivative with respect to $x^i$, holding $x^j$ fixed for all $j \neq i$.",
         ],
         label="ex-partials",
     )
@@ -378,7 +339,7 @@ def _(lk):
     # definition: directional derivative
     lk.definition(
         r"""
-        Given $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, the **directional derivative** of $f$ at $\vec{x} = \vec{a} = \begin{bmatrix} a^1 \\ a^2 \end{bmatrix}$ in the direction of $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix}$ is
+        Given $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, the **directional derivative** of $f$ at $\vec{a} = (a^1, a^2)$ in the direction of $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix}$ is
 
         $$
         \begin{aligned}
@@ -387,7 +348,7 @@ def _(lk):
         \end{aligned}
         $$
 
-        provided the derivative exists.
+        provided the limit exists.
         """,
         label="def-directional",
     )
@@ -399,21 +360,11 @@ def _(lk):
     # module: directional derivatives
     # prose: what differentiability should also ask for
     lk.prose(
-        r"$\leadsto$ &nbsp; to call a function $f$ differentiable at $\vec{x} = \vec{a}$ we want also that all directional derivatives for all $\vec{v} \in \mathbb{R}^2$ be well-defined and that",
-        lk.aside(
-            r"$$ Df(\vec{a})(\vec{v}) = \mk{v^1 \frac{\partial f}{\partial x^1}(\vec{a}) + v^2 \frac{\partial f}{\partial x^2}(\vec{a})} $$",
-            "linear combination of<br>partial derivatives",
-        ),
+        r"$\leadsto$ &nbsp; to call a function $f$ differentiable at $\vec{x} = \vec{a}$, we also want all directional derivatives for all $\vec{v} \in \mathbb{R}^2$ to be well-defined and given by the linear combination of partial derivatives",
+        r"$$ Df(\vec{a})(\vec{v}) = v^1 \frac{\partial f}{\partial x^1}(\vec{a}) + v^2 \frac{\partial f}{\partial x^2}(\vec{a}), \qquad \text{with } \frac{\partial f}{\partial x^i}(\vec{a}) = Df(\vec{a})(\vec{e}_i). $$",
     )
     return
 
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: directional derivatives
-    # remark: partial derivatives are directional derivatives
-    lk.remark(r"$\dfrac{\partial f}{\partial x^i}(\vec{a}) = Df(\vec{a})(\vec{e}_i)$")
-    return
 
 
 @app.cell(hide_code=True)
@@ -430,41 +381,23 @@ def _(lk):
     # definition: differentiable at a
     lk.definition(
         [
+            r"$f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is **differentiable** at $\vec{a} = (a^1, a^2)$ if the directional derivative $Df(\vec{a})(\vec{v})$ exists for every $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix} \in \mathbb{R}^2$, is linear in $\vec{v}$,",
             r"""
-            $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is **differentiable** at $\vec{x} = \vec{a} = \begin{bmatrix} a^1 \\ a^2 \end{bmatrix}$
-
-            > if the directional derivative $Df(\vec{a})(\vec{v})$
-
-            > exists for every $\vec{v} = v^1 \vec{e}_1 + v^2 \vec{e}_2 = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix} \in \mathbb{R}^2$,
-
-            > satisfies
+            $$
+            \begin{aligned}
+            Df(\vec{a})(\vec{v}) &= Df(\vec{a})(v^1 \vec{e}_1 + v^2 \vec{e}_2)\\[4pt]
+            &= v^1 Df(\vec{a})(\vec{e}_1) + v^2 Df(\vec{a})(\vec{e}_2) = v^1 \frac{\partial f}{\partial x^1}(\vec{a}) + v^2 \frac{\partial f}{\partial x^2}(\vec{a}),
+            \end{aligned}
+            $$
             """,
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                Df(\vec{a})(\vec{v}) &= Df(\vec{a})(v^1 \vec{e}_1 + v^2 \vec{e}_2)\\[4pt]
-                &= v^1 Df(\vec{a})(\vec{e}_1) + v^2 Df(\vec{a})(\vec{e}_2)\\[4pt]
-                &= v^1 \frac{\partial f}{\partial x^1}(\vec{a}) + v^2 \frac{\partial f}{\partial x^2}(\vec{a}),
-                \end{aligned}
-                $$
-                """,
-                [(1.5, r"linearity in $\vec{v}$")],
-                rows=3,
-            ),
-            r"> and",
-            lk.aside(
-                r"""
-                $$
-                \lim_{\mk{\vec{x} \to \vec{a}}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} = 0.
-                $$
-                """,
-                "now not a limit over real numbers!<br>(stronger than just existence +<br>linearity of directional derivatives!)",
-            ),
-            lk.aside(
-                r"> > $\Longrightarrow$ &nbsp; $f(\vec{x}) \approx f(\vec{a}) + \mk{Df(\vec{a})(\vec{x} - \vec{a})}$ for $\vec{x} \approx \vec{a}$",
-                r"more flexible than $m \lVert \vec{x} - \vec{a} \rVert$",
-            ),
+            r"and satisfies the multivariable limit condition",
+            r"""
+            $$
+            \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} = 0.
+            $$
+            """,
+            r"> $\leadsto$ &nbsp; stronger than existence and linearity of directional derivatives",
+            r"> $\Longrightarrow$ &nbsp; $f(\vec{x}) \approx f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a})$ for $\vec{x} \approx \vec{a}$ (more flexible than $f(\vec{a}) + m \lVert \vec{x} - \vec{a} \rVert$); the linear map $Df(\vec{a}) : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is the **derivative** of $f$ at $\vec{a}$.",
         ],
         label="def-differentiable",
     )
@@ -478,35 +411,29 @@ def _(lk):
     lk.example(
         [
             r"""
-            $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = x^1$
+            $f(x^1, x^2) = x^1$
 
             $$
             \begin{aligned}
             \Longrightarrow \quad Df(\vec{a})(\vec{v}) &= \frac{d}{dt} f(\vec{a} + t\vec{v}) \Big|_{t=0}\\[4pt]
             &= \frac{d}{dt} (a^1 + t v^1) \Big|_{t=0} = v^1\\[4pt]
-            &= v^1 \underbrace{\frac{\partial f}{\partial x^1}(\vec{a})}_{= \, 1} + v^2 \underbrace{\frac{\partial f}{\partial x^2}(\vec{a})}_{= \, 0} \quad \forall \, \vec{v}\\[18pt]
+            &= v^1 \underbrace{\frac{\partial f}{\partial x^1}(\vec{a})}_{= \, 1} + v^2 \underbrace{\frac{\partial f}{\partial x^2}(\vec{a})}_{= \, 0} \quad \forall \, \vec{v}.
             \end{aligned}
             $$
             """,
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} \dfrac{\partial f}{\partial x^1}(\vec{a}) & \dfrac{\partial f}{\partial x^2}(\vec{a}) \end{bmatrix} = \begin{bmatrix} 1 & 0 \end{bmatrix} : \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $\begin{bmatrix} v^1 \\ v^2 \end{bmatrix} \longmapsto v^1$",
-                r"linear in $\vec{v}$",
-            ),
+            r"> $\Longrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} \dfrac{\partial f}{\partial x^1}(\vec{a}) & \dfrac{\partial f}{\partial x^2}(\vec{a}) \end{bmatrix} = \begin{bmatrix} 1 & 0 \end{bmatrix} : \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $\begin{bmatrix} v^1 \\ v^2 \end{bmatrix} \longmapsto v^1$, which is linear in $\vec{v}$.",
             lk.gap(),
             r"""
             For the final limit:
 
             $$
             \begin{aligned}
-            &\begin{aligned}
-            &\frac{f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) - f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right) - Df(\vec{a})\left( \begin{bmatrix} x^1 - a^1 \\ x^2 - a^2 \end{bmatrix} \right)}{\lVert \vec{x} - \vec{a} \rVert}\\[6pt]
-            &\qquad = \frac{x^1 - a^1 - (x^1 - a^1)}{\lVert \vec{x} - \vec{a} \rVert} = 0 \quad \forall \, \vec{x} \in \mathbb{R}^2
-            \end{aligned}\\[6pt]
+            &\frac{f(x^1, x^2) - f(a^1, a^2) - Df(\vec{a})\!\begin{bmatrix} x^1 - a^1 \\ x^2 - a^2 \end{bmatrix}}{\lVert \vec{x} - \vec{a} \rVert} = \frac{x^1 - a^1 - (x^1 - a^1)}{\lVert \vec{x} - \vec{a} \rVert} = 0 \quad \forall \, \vec{x} \neq \vec{a},\\[6pt]
             &\Longrightarrow\quad \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} = 0.
             \end{aligned}
             $$
 
-            > $\Longrightarrow$ &nbsp; $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = x^1$ is differentiable at $\vec{a} = \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \in \mathbb{R}^2$
+            > $\Longrightarrow$ &nbsp; $f(x^1, x^2) = x^1$ is differentiable at every $\vec{a} = (a^1, a^2) \in \mathbb{R}^2$.
             """,
         ],
         label="ex-x1-differentiable",

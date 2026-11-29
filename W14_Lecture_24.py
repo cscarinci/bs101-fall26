@@ -117,28 +117,15 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        lk.aside(r"$\vec{S}$ <span class='lk-mark'>oriented</span> surface", "with a choice of normal direction"),
-        lk.aside(
-            r"$\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$ parameterization of $S$ <span class='lk-mark'>compatible with the orientation</span>",
-            r"$\Phi_s(s, t) \times \Phi_t(s, t)$ agrees<br>with normal direction",
-        ),
         r"""
+        Let $\vec{S}$ be an oriented surface (with a choice of normal direction), and let $\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$ be a compatible parameterization, meaning $\Phi_s(s, t) \times \Phi_t(s, t)$ agrees with the normal direction:
+
         $$
-        \iint_{\vec{S}} \vec{F} \cdot d\vec{A} = \iint_D \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) \, dsdt
+        \iint_{\vec{S}} \vec{F} \cdot d\vec{A} = \iint_D \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) \, dsdt.
         $$
         """,
+        title="Last time",
         topic="Surface integrals of vector fields",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        r"Stokes' theorem (Green for curved surfaces)",
-        title="In this lecture",
     )
     return
 
@@ -148,6 +135,14 @@ def _(lk):
     # module: recap
     # references
     lk.references("MT 8.2, 8.3")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: opposite orientation
+    # section
+    lk.section("Orientation and boundary")
     return
 
 
@@ -179,16 +174,13 @@ def _(along, beside, blob, lk, plane):
     beside(_ax, (_x[250], _y[250]), 225, r"$\vec{C}$", lk.RED, 14, 18)
     lk.recall(
         [
-            r"Green's theorem in $\mathbb{R}^2$",
+            r"Green's theorem in $\mathbb{R}^2$:",
             r"""
             $$
             \int_{\vec{C}} \vec{F} \cdot d\vec{s} = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dxdy
             $$
             """,
-            lk.aside(
-                r"for $\vec{F}(x, y) = \begin{bmatrix} P(x, y) \\ Q(x, y) \end{bmatrix}$ on simple region $D \subseteq \mathbb{R}^2$ with boundary $\mk{\vec{C}} = \mathrm{Bd}(D)$",
-                r"$\vec{C}$ positively oriented",
-            ),
+            r"for a $C^1$-smooth vector field $\vec{F}(x, y) = \begin{bmatrix} P(x, y) \\ Q(x, y) \end{bmatrix}$ on a simple region $D \subseteq \mathbb{R}^2$ with positively oriented boundary $\vec{C} = \mathrm{Bd}(D)$.",
             lk.figure(_fig),
         ]
     )
@@ -255,14 +247,6 @@ def _(blob, heads, lk, np, walker3d):
 @app.cell(hide_code=True)
 def _(lk):
     # module: boundary of a surface
-    # section
-    lk.section("Stokes' theorem")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: boundary of a surface
     # lead-in
     lk.prose(r"$\leadsto$ &nbsp; what is the boundary of a surface in $\mathbb{R}^3$?")
     return
@@ -273,7 +257,7 @@ def _(along, beside, blob, drawing, heads, lk, np, walker3d):
     # module: boundary of a surface
     # definition: boundary of an oriented surface
     # left: the region D with its boundary C = Bd(D) (red, counter-clockwise); right: the dome S = Phi(D) (blue) with its
-    # normal vectors (green) and its boundary Bd(S) = Phi(C) (red), with two walking figures standing along the normal
+    # normal vectors (green) and its boundary Bd(S) = Phi(C) (red), with two walking figures standing up on it
     _x, _y = blob(0.0, 0.0, a=1.3, b=0.8)
     _fd, _ad = drawing((-1.9, 1.9), (-1.9, 1.5), 2.4)
     _ad.fill(_x, _y, color=lk.LIGHT, lw=0, zorder=0)
@@ -293,12 +277,12 @@ def _(along, beside, blob, drawing, heads, lk, np, walker3d):
         _g = np.array([_p[0] / 1.5**2, _p[1] / 1.5**2, _p[2] / 1.6**2])
         _n.append((_p, _p + 0.55 * _g / np.linalg.norm(_g), lk.GREEN, 1.3))
     _walk = []
-    for _i in (133, 350):
+    for _i in (70, 150):
         _t = np.array([_bx[_i + 1] - _bx[_i - 1], _by[_i + 1] - _by[_i - 1], 0.0])
-        _walk += walker3d((_bx[_i], _by[_i], 0.0), np.cross(_t, (0, 0, 1)), (0, 0, 1), h=0.6)
+        _walk += walker3d((_bx[_i], _by[_i], 0.0), (0, 0, 1), _t, h=0.5)
     _fs = lk.turntable(
         30,
-        26,
+        18,
         "the dome S, the image of D, with its normal vectors and its boundary Bd(S), the image of C, with two walking figures on it",
         [
             lk.panel(
@@ -441,13 +425,10 @@ def _(along, beside, heads, lk, np, plane):
             r"""
             $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$
 
-            > $\Longrightarrow$ &nbsp; $\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$, $(s, t) \longmapsto \Phi(s, t) = \begin{bmatrix} s \\ t \\ f(s, t) \end{bmatrix}$<br>is a parameterization of $S = \mathrm{graph}(f)$
+            > $\Longrightarrow$ &nbsp; $\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$, $(s, t) \longmapsto \Phi(s, t) = \begin{bmatrix} s \\ t \\ f(s, t) \end{bmatrix}$ is a parameterization of $S = \mathrm{graph}(f)$.
             """,
             lk.figure(lk.maps(_fd, r"\Phi", _fig)),
-            lk.aside(
-                r"$\Phi_s = \begin{bmatrix} 1 \\ 0 \\ f_s \end{bmatrix}$, $\Phi_t = \begin{bmatrix} 0 \\ 1 \\ f_t \end{bmatrix}$ &nbsp; $\Longrightarrow$ &nbsp; $\Phi_s \times \Phi_t = \begin{bmatrix} -f_s \\ -f_t \\ \mk{1} \end{bmatrix}$",
-                "always “up”",
-            ),
+            r"$\Phi_s = \begin{bmatrix} 1 \\ 0 \\ f_s \end{bmatrix}$, $\Phi_t = \begin{bmatrix} 0 \\ 1 \\ f_t \end{bmatrix}$ &nbsp; $\Longrightarrow$ &nbsp; $\Phi_s \times \Phi_t = \begin{bmatrix} -f_s \\ -f_t \\ 1 \end{bmatrix}$, which always points “up”.",
             lk.gap(),
             r"""
             If $\vec{S} = \mathrm{graph}(f)$ with “up” orientation &nbsp; $\Longrightarrow$ &nbsp; $\mathrm{Bd}(\vec{S}) = \Phi(\vec{C})$
@@ -462,12 +443,12 @@ def _(along, beside, heads, lk, np, plane):
 
 
 @app.cell(hide_code=True)
-def _(beside, heads, lk, np, plane, walker3d):
+def _(beside, drawing, heads, lk, np, walker3d):
     # module: boundary of a surface
     # example: upper hemisphere
     # top: the disk D with its boundary circle C (red); the hemisphere S = Phi(D) (blue) with its boundary circle (red).
-    # bottom: the hemisphere with the "out" orientation (normals, green, pointing out; boundary counter-clockwise) and with
-    # the "in" orientation (normals pointing in; boundary clockwise), each with walking figures standing along the normal.
+    # bottom: the hemisphere with the "out" orientation (normals, green, pointing out; boundary counter-clockwise, walking
+    # figures standing up) and with the "in" orientation (normals pointing in; boundary clockwise, figures upside down).
     # R is drawn as 2
     _fd, _ad = drawing((-3.4, 4.6), (-3.2, 3.0), 3.4)
     lk.arrow(_ad, (-2.7, 0), (2.9, 0), "black", lw=0.9)
@@ -485,7 +466,6 @@ def _(beside, heads, lk, np, plane, walker3d):
     _circ = (2 * np.cos(_a), 2 * np.sin(_a), 0 * _a)
     _axes = [((0, 0, 0), (3.0, 0, 0), "x", -150), ((0, 0, 0), (0, 3.0, 0), "y", -20), ((0, 0, 0), (0, 0, 2.7), "z", 90)]
     _box = ((-1.8, 1.8), (-1.8, 1.8), (0, 1.8))
-    _outline = [("sphere", (0, 0, 0), 2.0, lk.BLUE, 1.2)]
     _fs = lk.turntable(
         30,
         18,
@@ -501,10 +481,10 @@ def _(beside, heads, lk, np, plane, walker3d):
     def _panel(sign, caption):
         c = _circ if sign > 0 else tuple(v[::-1] for v in _circ)
         walk = []
-        for i in (67, 167):
+        for i in (25, 125):
             p = np.array([2 * np.cos(_a[i]), 2 * np.sin(_a[i]), 0.0])
             tang = sign * np.array([-np.sin(_a[i]), np.cos(_a[i]), 0.0])
-            walk += walker3d(p, np.cross(tang, (0, 0, 1)), (0, 0, 1), h=0.7)
+            walk += walker3d(p + 0.12 * p, (0, 0, sign), tang, h=0.55)
         return lk.panel(
             1.0,
             surfaces=[_hemi],
@@ -517,8 +497,8 @@ def _(beside, heads, lk, np, plane, walker3d):
 
     _fo = lk.turntable(
         30,
-        26,
-        "the upper hemisphere with the out orientation, its boundary counter-clockwise, and with the in orientation, its boundary clockwise, each with walking figures standing along the normal",
+        18,
+        "the upper hemisphere with the out orientation, its boundary counter-clockwise with walking figures standing up, and with the in orientation, its boundary clockwise with walking figures upside down",
         [_panel(1, r"\text{“out”}"), _panel(-1, r"\text{“in”}")],
         height=lk.H3D,
         cols=2,
@@ -549,7 +529,7 @@ def _(beside, heads, lk, np, plane, walker3d):
 def _(lk):
     # module: boundary of a surface
     # remark: how to find the orientation of the boundary
-    lk.remark(
+    lk.prose(
         r"""
         $\leadsto$ &nbsp; walking along $\mathrm{Bd}(\vec{S})$ standing along the normal of $\vec{S}$, the surface is to your left.
 
@@ -606,21 +586,23 @@ def _(beside, heads, lk, np, plane):
     lk.example(
         [
             r"$\vec{S} = \lbrace x^2 + y^2 + z^2 = R^2 \rbrace$ with “out” orientation",
-            lk.aside(
-                r"$\Phi : [0, \pi] \times [0, 2\pi] \longrightarrow \mathbb{R}^3$, $\Phi(s, t) = \begin{bmatrix} R\sin(s)\cos(t) \\ R\sin(s)\sin(t) \\ R\cos(s) \end{bmatrix}$",
-                "spherical parameterization",
-            ),
+            r"Using the spherical parameterization $\Phi : [0, \pi] \times [0, 2\pi] \longrightarrow \mathbb{R}^3$, $\Phi(s, t) = \begin{bmatrix} R\sin(s)\cos(t) \\ R\sin(s)\sin(t) \\ R\cos(s) \end{bmatrix}$:",
             r"$\Phi_s \times \Phi_t = R\sin(s) \, \Phi$ &nbsp; $\Longrightarrow$ &nbsp; $\Phi$ is compatible with $\vec{S}$",
-            lk.aside(
-                r"> $\begin{aligned} \Longrightarrow \quad \mathrm{Bd}(\vec{S}) &= \Phi\big( \mathrm{Bd}([0, \pi] \times [0, 2\pi]) \big) \\ &= \mk{\Phi([0, \pi] \times \lbrace 0 \rbrace) \cup \Phi([0, \pi] \times \lbrace 2\pi \rbrace)} \\ &\phantom{=}\qquad {} \cup {} \mk{\Phi(\lbrace \pi \rbrace \times [0, 2\pi]) \cup \Phi(\lbrace 0 \rbrace \times [0, 2\pi])} \end{aligned}$",
-                [(2, "same curve, opposite orientation"), (3, "points")],
-                rows=3,
-            ),
+            r"""
+            $$
+            \begin{aligned}
+            \Longrightarrow \quad \mathrm{Bd}(\vec{S}) &= \Phi\big( \mathrm{Bd}([0, \pi] \times [0, 2\pi]) \big) \\
+            &= \Phi([0, \pi] \times \lbrace 0 \rbrace) \cup \Phi([0, \pi] \times \lbrace 2\pi \rbrace) && (\text{same curve, opposite orientation}) \\
+            &\phantom{=}\qquad {} \cup {} \Phi(\lbrace \pi \rbrace \times [0, 2\pi]) \cup \Phi(\lbrace 0 \rbrace \times [0, 2\pi]). && (\text{points})
+            \end{aligned}
+            $$
+            """,
             lk.figure(lk.maps(_fd, r"\Phi", _fs)),
             r"""
             $\leadsto$ &nbsp; by convention: no points in $\mathrm{Bd}(\vec{S})$, and curves with opposite orientation “cancel”
+
+            > $\Longrightarrow$ &nbsp; $\mathrm{Bd}(\vec{S}) = \emptyset$: the sphere has no boundary.
             """,
-            lk.aside(r"> $\Longrightarrow$ &nbsp; $\mathrm{Bd}(\vec{S}) = \emptyset$", "the sphere has no boundary"),
         ],
         label="ex-sphere",
     )
@@ -641,16 +623,24 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: Stokes' theorem
+    # section
+    lk.section("Stokes' theorem")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Stokes' theorem
     # theorem: Stokes
     lk.theorem(
         r"""
-        Given $\vec{S}$ oriented surface and $\vec{F}$ a vector field
+        Given an oriented surface $\vec{S} \subset \mathbb{R}^3$ and a vector field $\vec{F}$,
 
         $$
-        \int_{\mathrm{Bd}(\vec{S})} \vec{F} \cdot d\vec{s} = \iint_{\vec{S}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A}
+        \int_{\mathrm{Bd}(\vec{S})} \vec{F} \cdot d\vec{s} = \iint_{\vec{S}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A}.
         $$
         """,
-        title="Stokes' theorem",
+        title="Stokes' Theorem",
         label="thm-stokes",
     )
     return
@@ -661,10 +651,13 @@ def _(lk):
     # module: Stokes' theorem
     # corollary: closed surfaces
     lk.corollary(
-        [
-            r"In particular, if $\mathrm{Bd}(\vec{S}) = \emptyset$,",
-            lk.aside(r"$$\iint_{\mk{\vec{S}}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} = 0$$", "closed surface"),
-        ],
+        r"""
+        In particular, if $\vec{S}$ is a closed surface ($\mathrm{Bd}(\vec{S}) = \emptyset$),
+
+        $$
+        \iint_{\vec{S}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} = 0.
+        $$
+        """,
         label="cor-closed",
     )
     return
@@ -712,7 +705,7 @@ def _(heads, lk, np):
             \begin{aligned}
             \Longrightarrow \quad \iint_{\vec{S}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} &= \int_0^{2\pi} \int_0^{\pi/2} \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix} \cdot \big( R\sin(s) \, \Phi(s, t) \big) \, ds \, dt \\
             &= \int_0^{2\pi} \int_0^{\pi/2} 2R^2 \sin(s)\cos(s) \, ds \, dt \\
-            &= \int_0^{2\pi} \left( R^2 \sin(s)^2 \Big|_{s=0}^{s=\pi/2} \right) dt = 2\pi R^2
+            &= \int_0^{2\pi} \left( R^2 \sin(s)^2 \Big|_{s=0}^{s=\pi/2} \right) dt = 2\pi R^2.
             \end{aligned}
             $$
 
@@ -721,7 +714,7 @@ def _(heads, lk, np):
             $$
             \begin{aligned}
             \int_{\mathrm{Bd}(\vec{S})} \vec{F} \cdot d\vec{s} &= \int_0^{2\pi} \begin{bmatrix} -R\sin(t) \\ R\cos(t) \\ 1 \end{bmatrix} \cdot \begin{bmatrix} -R\sin(t) \\ R\cos(t) \\ 0 \end{bmatrix} dt \\
-            &= \int_0^{2\pi} R^2 \, dt = 2\pi R^2
+            &= \int_0^{2\pi} R^2 \, dt = 2\pi R^2.
             \end{aligned}
             $$
             """,
@@ -729,6 +722,14 @@ def _(heads, lk, np):
         ],
         label="ex-stokes",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: same boundary
+    # section
+    lk.section("Corollaries and examples")
     return
 
 
@@ -765,7 +766,7 @@ def _(lk):
 
         > $\Longrightarrow$ &nbsp; $\vec{F} = \vec{\nabla} f$ is a gradient
 
-        Moreover, the potential function for $\vec{F}$ is $\displaystyle f(x, y, z) = \int_{\vec{C}} \vec{F} \cdot d\vec{s}$, for any oriented curve $\vec{C}$ from $(0, 0, 0)$ to $(x, y, z)$
+        Moreover, a potential function for $\vec{F}$ is $\displaystyle f(x, y, z) = \int_{\vec{C}} \vec{F} \cdot d\vec{s}$, for any oriented curve $\vec{C}$ from $(0, 0, 0)$ to $(x, y, z)$
 
         > e.g. &nbsp; $\displaystyle f(x, y, z) = \int_0^1 \vec{F}(tx, ty, tz) \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix} dt$
         """,
@@ -785,7 +786,7 @@ def _(lk):
         $$
         \begin{aligned}
         f(x, y, z) &= \int_0^1 \begin{bmatrix} (ty)(tz) \\ (tx)(tz) \\ (tx)(ty) + 2(tz) \end{bmatrix} \cdot \begin{bmatrix} x \\ y \\ z \end{bmatrix} dt \\
-        &= \int_0^1 \big( t^2 xyz + t^2 xyz + t^2 xyz + 2tz^2 \big) \, dt = xyz + z^2
+        &= \int_0^1 \big( t^2 xyz + t^2 xyz + t^2 xyz + 2tz^2 \big) \, dt = xyz + z^2.
         \end{aligned}
         $$
 

@@ -67,33 +67,22 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        "Existence of global extrema on closed and bounded domains",
-        lk.aside(
-            r"If $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ is continuous over a <span class='lk-mark'>closed</span> and <span class='lk-mark'>bounded</span> domain $D \subseteq \mathbb{R}^2$,<br>then $f$ has both global extrema in $D$.",
-            "closed = contains its boundary<br>bounded = doesn't run off to infinity",
-        ),
+        r"If $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ is continuous over a **closed** (contains its boundary) and **bounded** (doesn't run off to infinity) domain $D \subseteq \mathbb{R}^2$, then $f$ has both global extrema in $D$.",
         lk.gap(),
         r"""
         Strategy: find all candidates and compare them
 
-        1. in $D - \mathrm{Bd}(D)$ &nbsp; $\leadsto$ &nbsp; local extrema &nbsp; $\Longrightarrow$ &nbsp; critical points of $f$:
+        1. in $D \setminus \mathrm{Bd}(D)$ &nbsp; $\leadsto$ &nbsp; local extrema &nbsp; $\Longrightarrow$ &nbsp; critical points of $f$:
 
-            > $\vec{x} \in D - \mathrm{Bd}(D)$ such that $\vec{\nabla} f(\vec{x}) = \vec{0}$
+            > $\vec{x} \in D \setminus \mathrm{Bd}(D)$ such that $\vec{\nabla} f(\vec{x}) = \vec{0}$
 
-        2. in $\mathrm{Bd}(D)$ &nbsp; $\leadsto$ &nbsp; global extrema of $f \circ \gamma$ on $[a, b]$<br>for some parameterization $\gamma : [a, b] \longrightarrow \mathbb{R}^2$ of $\mathrm{Bd}(D)$
+        2. in $\mathrm{Bd}(D)$ &nbsp; $\leadsto$ &nbsp; global extrema of $f \circ \gamma$ on $[a, b]$ for a parameterization $\gamma : [a, b] \longrightarrow \mathbb{R}^2$ of $\mathrm{Bd}(D)$
 
             > $\Longrightarrow$ &nbsp; $\gamma(t) \in \mathrm{Bd}(D)$ with $t \in (a, b)$ and $(f \circ \gamma)'(t) = 0$, or $t = a, b$
         """,
         title="Last time",
+        topic="Existence of global extrema on closed and bounded domains",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals("Method of Lagrange multipliers", title="In this lecture")
     return
 
 
@@ -109,7 +98,7 @@ def _(lk):
 def _(lk):
     # module: lagrange
     # section
-    lk.section("Method of Lagrange multipliers")
+    lk.section("Constrained extrema and Lagrange multipliers")
     return
 
 
@@ -134,12 +123,10 @@ def _(lk):
     lk.example(
         [
             r"""
-            $D = \left\{ \vec{x} \;\middle|\; (x^1)^2 \leqslant x^2 \leqslant 1 \right\}$
+            $D = \left\{ (x^1, x^2) \;\middle|\; (x^1)^2 \le x^2 \le 1 \right\}$
             """,
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D) = \left\{ \vec{x} \;\middle|\; \mk{(x^1)^2 = x^2}, \ x^2 \leqslant 1 \right\} \cup \left\{ \vec{x} \;\middle|\; \mk{x^2 = 1}, \ -1 \leqslant x^1 \leqslant 1 \right\}$",
-                r"level set of $g(\vec{x}) = (x^1)^2 - x^2$<br>and of $h(\vec{x}) = x^2 - 1$",
-            ),
+            r"> $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D) = \left\{ \vec{x} \;\middle|\; (x^1)^2 = x^2, \ x^2 \le 1 \right\} \cup \left\{ \vec{x} \;\middle|\; x^2 = 1, \ -1 \le x^1 \le 1 \right\}$",
+            r"> > level set of $g(\vec{x}) = (x^1)^2 - x^2$ and of $h(\vec{x}) = x^2 - 1$.",
         ],
         label="ex-level-sets",
     )
@@ -205,11 +192,17 @@ def _(Figure, fx, lk):
     lk.example(
         [
             r"Suppose you want to build a fence around some rectangular region. The fence must have perimeter $100\,$m. How to maximize the area?",
-            lk.aside(
-                r"> $\leadsto$ &nbsp; $\begin{cases} f(\vec{x}) = \text{area} = x^1 x^2 \\ g(\vec{x}) = \text{perimeter} = \mk{2x^1 + 2x^2 = 100} \end{cases}$",
-                "$2x^1 + 2x^2 = 100$ is the constraint",
+            r"> $\leadsto$ &nbsp; $\Bigg\{\begin{aligned} f(x^1, x^2) &= \text{area} = x^1 x^2, \quad x^1, x^2 \ge 0, \\ g(x^1, x^2) &= \text{perimeter} = \underbrace{2x^1 + 2x^2 = 100}_{\footnotesize\text{constraint}} \end{aligned}$",
+            lk.interactive(
+                _fig,
+                controls=[fx],
+                readout=lk.table(
+                    [
+                        ("$x^2$", f"${_x2:g}\\,$m"),
+                        (r"$\text{Area} = x^1 x^2$", f"${_x1 * _x2:g}\\,\\text{{m}}^2$"),
+                    ]
+                ),
             ),
-            lk.interactive(_fig, controls=[fx]),
         ],
         label="ex-fence",
     )
@@ -222,10 +215,10 @@ def _(lk):
     # definition: global maximum restricted to a constraint curve
     lk.definition(
         r"""
-        Given $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ and $g : \mathbb{R}^2 \longrightarrow \mathbb{R}$, $\vec{a} \in g^{-1}(c)$ is a **global maximum of $f$ restricted to $g^{-1}(c)$** if
+        Given $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ and $g : \mathbb{R}^2 \longrightarrow \mathbb{R}$, a point $\vec{a} \in g^{-1}(c)$ is a **global maximum of $f$ restricted to $g^{-1}(c)$** if
 
         $$
-        f(\vec{a}) \geqslant f(\vec{x}) \qquad \forall \, \vec{x} \in g^{-1}(c).
+        f(\vec{a}) \ge f(\vec{x}) \qquad \forall \, \vec{x} \in g^{-1}(c).
         $$
         """,
         label="def-restricted-max",
@@ -240,26 +233,16 @@ def _(lk):
     lk.theorem(
         [
             r"""
-            Given $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ and $g : \mathbb{R}^2 \longrightarrow \mathbb{R}$ $C^1$-smooth
+            Given $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ and $g : \mathbb{R}^2 \longrightarrow \mathbb{R}$ $C^1$-smooth.
 
             If $\vec{a}$ is a global maximum of $f$ restricted to $g^{-1}(c)$ with $\vec{\nabla} g(\vec{a}) \neq \vec{0}$, then
             """,
-            lk.aside(
-                r"$$ \text{there exists } \lambda \in \mathbb{R} \text{ such that } \vec{\nabla} f(\vec{a}) = \lambda \vec{\nabla} g(\vec{a}). $$",
-                r"$\vec{\nabla} f(\vec{a})$ is proportional to $\vec{\nabla} g(\vec{a})$",
-            ),
+            r"$$ \text{there exists } \lambda \in \mathbb{R} \text{ such that } \vec{\nabla} f(\vec{a}) = \lambda \vec{\nabla} g(\vec{a}) \qquad (\vec{\nabla} f(\vec{a}) \text{ is proportional to } \vec{\nabla} g(\vec{a})). $$",
+            r"Here $\lambda$ is called a **Lagrange multiplier**.",
         ],
-        title="Lagrange multipliers",
+        title="Lagrange Multipliers",
         label="thm-lagrange",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: lagrange
-    # notation: Lagrange multiplier
-    lk.notation(r"$\lambda$ is called a **Lagrange multiplier**.")
     return
 
 
@@ -273,28 +256,28 @@ def _(lk):
             Given $\vec{a} \in g^{-1}(c)$ with $\vec{\nabla} g(\vec{a}) \neq \vec{0}$, we can
 
             1. find a parameterization $\gamma(t)$ of $g^{-1}(c)$ near $\vec{a}$ such that $\gamma(0) = \vec{a}$ and $\gamma'(0) \neq \vec{0}$
-            """,
-            lk.aside(r"> > $\leadsto$ &nbsp; exists because $\vec{\nabla} g(\vec{a}) \neq \vec{0}$", "big theorem we cannot prove!"),
-            r"""
+
+            > > $\leadsto$ &nbsp; exists because $\vec{\nabla} g(\vec{a}) \neq \vec{0}$ &nbsp; (big theorem we cannot prove!)
+
             2. evaluate both $f$ and $g$ along $\gamma(t)$ and differentiate at $t = 0$
 
-                > • &nbsp; $\vec{a}$ is max of $f$ restricted to $g^{-1}(c)$
+                > • &nbsp; $\vec{a}$ is a max of $f$ restricted to $g^{-1}(c)$
 
-                > > $\Longrightarrow$ &nbsp; $0$ is max of $f \circ \gamma$
+                > > $\Longrightarrow$ &nbsp; $0$ is a max of $f \circ \gamma$
 
                 > > $\Longrightarrow$ &nbsp; $\left. \dfrac{d}{dt} \right|_{t = 0} f(\gamma(t)) = \vec{\nabla} f(\vec{a}) \cdot \gamma'(0) = 0$
 
-                > • &nbsp; $\gamma$ is parameterization of $g^{-1}(c)$
+                > • &nbsp; $\gamma$ is a parameterization of $g^{-1}(c)$
 
                 > > $\Longrightarrow$ &nbsp; $g \circ \gamma = c$ is constant
 
                 > > $\Longrightarrow$ &nbsp; $\left. \dfrac{d}{dt} \right|_{t = 0} g(\gamma(t)) = \vec{\nabla} g(\vec{a}) \cdot \gamma'(0) = 0$
 
-            3. $\vec{\nabla} f(\vec{a})$ and $\vec{\nabla} g(\vec{a})$ orthogonal to $\gamma'(0) \neq \vec{0}$ in $\mathbb{R}^2$
+            3. $\vec{\nabla} f(\vec{a})$ and $\vec{\nabla} g(\vec{a})$ are orthogonal to $\gamma'(0) \neq \vec{0}$ in $\mathbb{R}^2$
 
                 > $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a})$ and $\vec{\nabla} g(\vec{a})$ must be proportional!
 
-                > $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a}) = \lambda \vec{\nabla} g(\vec{a})$ for some $\lambda \in \mathbb{R}$
+                > $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a}) = \lambda \vec{\nabla} g(\vec{a})$ for some $\lambda \in \mathbb{R}$.
             """,
         ]
     )
@@ -385,10 +368,10 @@ def _(Figure, cross_axes, kc, lk, math, mo, np, tip_label):
         for _p in (_P, _Q):
             lk.arrow(_ax, _p, _out(_p, _K), lk.BLUE, lw=1.4)
             _ax.plot(*_p, "o", color=lk.RED, ms=5, zorder=5)
-        tip_label(_ax, _out(_Q, 2 * _K), 180, rf"$\vec{{\nabla}} f\left(\genfrac{{[}}{{]}}{{0}}{{0}}{{-{_v3}}}{{{_v3}}}\right)$", lk.RED, r=3, fontsize=12)
-        _ax.text(-2.6, 1.45, rf"$\vec{{\nabla}} g\left(\genfrac{{[}}{{]}}{{0}}{{0}}{{-{_v3}}}{{{_v3}}}\right)$", color=lk.BLUE, fontsize=12, ha="right", va="top")
-        tip_label(_ax, _out(_P, 2 * _K), -90, rf"$\vec{{\nabla}} f\left(\genfrac{{[}}{{]}}{{0}}{{0}}{{{_v3}}}{{-{_v3}}}\right)$", lk.RED, r=9, fontsize=12)
-        tip_label(_ax, _out(_P, _K), 30, rf"$\vec{{\nabla}} g\left(\genfrac{{[}}{{]}}{{0}}{{0}}{{{_v3}}}{{-{_v3}}}\right)$", lk.BLUE, r=5, fontsize=12)
+        tip_label(_ax, _out(_Q, 2 * _K), 180, rf"$\vec{{\nabla}} f(-{_v3}, {_v3})$", lk.RED, r=3, fontsize=12)
+        _ax.text(-2.6, 1.45, rf"$\vec{{\nabla}} g(-{_v3}, {_v3})$", color=lk.BLUE, fontsize=12, ha="right", va="top")
+        tip_label(_ax, _out(_P, 2 * _K), -90, rf"$\vec{{\nabla}} f({_v3}, -{_v3})$", lk.RED, r=9, fontsize=12)
+        tip_label(_ax, _out(_P, _K), 30, rf"$\vec{{\nabla}} g({_v3}, -{_v3})$", lk.BLUE, r=5, fontsize=12)
     elif _c == 2:
         _A, _B = (1.0, 1.0), (-1.0, -1.0)
         for _p in (_A, _B):
@@ -396,30 +379,35 @@ def _(Figure, cross_axes, kc, lk, math, mo, np, tip_label):
         for _p in (_A, _B):
             lk.arrow(_ax, _p, _out(_p, 2 * _K), lk.RED, lw=1.4)
             _ax.plot(*_p, "o", color=lk.RED, ms=5, zorder=5)
-        tip_label(_ax, _out(_A, 2 * _K), -30, r"$\vec{\nabla} f\left(\genfrac{[}{]}{0}{0}{1}{1}\right)$", lk.RED, r=4, fontsize=12)
-        tip_label(_ax, _out(_A, 3 * _K), 30, r"$\vec{\nabla} g\left(\genfrac{[}{]}{0}{0}{1}{1}\right)$", lk.BLUE, r=8, fontsize=12)
-        tip_label(_ax, _out(_B, 2 * _K), 150, r"$\vec{\nabla} f\left(\genfrac{[}{]}{0}{0}{-1}{-1}\right)$", lk.RED, r=4, fontsize=12)
-        tip_label(_ax, _out(_B, 3 * _K), -90, r"$\vec{\nabla} g\left(\genfrac{[}{]}{0}{0}{-1}{-1}\right)$", lk.BLUE, r=4, fontsize=12)
+        tip_label(_ax, _out(_A, 2 * _K), -30, r"$\vec{\nabla} f(1, 1)$", lk.RED, r=4, fontsize=12)
+        tip_label(_ax, _out(_A, 3 * _K), 30, r"$\vec{\nabla} g(1, 1)$", lk.BLUE, r=8, fontsize=12)
+        tip_label(_ax, _out(_B, 2 * _K), 150, r"$\vec{\nabla} f(-1, -1)$", lk.RED, r=4, fontsize=12)
+        tip_label(_ax, _out(_B, 3 * _K), -90, r"$\vec{\nabla} g(-1, -1)$", lk.BLUE, r=4, fontsize=12)
     lk.example(
         [
             r"""
-            $f(\vec{x}) = (x^1)^2 + (x^2)^2$<br>
-            $g(\vec{x}) = (x^1)^2 + x^1 x^2 + (x^2)^2 = 3$
+            $f(x^1, x^2) = (x^1)^2 + (x^2)^2$<br>
+            $g(x^1, x^2) = (x^1)^2 + x^1 x^2 + (x^2)^2 = 3$
 
-            > $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} 2x^1 \\ 2x^2 \end{bmatrix}$, &nbsp; $\vec{\nabla} g(\vec{x}) = \begin{bmatrix} 2x^1 + x^2 \\ 2x^2 + x^1 \end{bmatrix}$
+            > $\vec{\nabla} f(x^1, x^2) = \begin{bmatrix} 2x^1 \\ 2x^2 \end{bmatrix}$, &nbsp; $\vec{\nabla} g(x^1, x^2) = \begin{bmatrix} 2x^1 + x^2 \\ 2x^2 + x^1 \end{bmatrix}$
 
-            > > $\vec{\nabla} g(\vec{x}) \neq \vec{0}$ &nbsp; $\forall \, \vec{x} \neq \vec{0} \notin g^{-1}(3)$
+            > > $\vec{\nabla} g(\vec{x}) = \vec{0}$ only at $\vec{x} = (0, 0) \notin g^{-1}(3)$, so $\vec{\nabla} g(\vec{x}) \neq \vec{0}$ on $g^{-1}(3)$
             """,
             r"""
             $$
             \begin{aligned}
-            \begin{cases} \vec{\nabla} f(\vec{x}) = \lambda \vec{\nabla} g(\vec{x}) \\[4pt] g(\vec{x}) = 3 \end{cases} \quad & \Longleftrightarrow \quad \begin{cases} 2x^1 = \lambda (2x^1 + x^2) \\ 2x^2 = \lambda (2x^2 + x^1) \\ (x^1)^2 + x^1 x^2 + (x^2)^2 = 3 \end{cases}\\[14pt]
-            & \Longleftrightarrow \quad \begin{cases} (2 - \lambda)(x^1 - x^2) = 0 \\ (2 - 3\lambda)(x^1 + x^2) = 0 \\ (x^1)^2 + x^1 x^2 + (x^2)^2 = 3 \end{cases}\\[14pt]
-            & \Longleftrightarrow \quad \begin{cases} \lambda = 2, \quad x^2 = -x^1, \quad (x^1)^2 = 3 \\[4pt] \lambda = {\large\tfrac{2}{3}}, \quad x^2 = x^1, \quad 3(x^1)^2 = 3 \end{cases}
+            \left\{\begin{aligned} \vec{\nabla} f(\vec{x}) &= \lambda \vec{\nabla} g(\vec{x}), \\[4pt] g(\vec{x}) &= 3 \end{aligned}\right. \quad & \Longleftrightarrow \quad \left\{\begin{aligned} 2x^1 &= \lambda (2x^1 + x^2), \\ 2x^2 &= \lambda (2x^2 + x^1), \\ (x^1)^2 + x^1 x^2 + (x^2)^2 &= 3 \end{aligned}\right.\\[14pt]
+            & \Longleftrightarrow \quad \left\{\begin{aligned} (2 - \lambda)(x^1 - x^2) &= 0, \\ (2 - 3\lambda)(x^1 + x^2) &= 0, \\ (x^1)^2 + x^1 x^2 + (x^2)^2 &= 3 \end{aligned}\right.\\[14pt]
+            & \Longleftrightarrow \quad \lambda = 2, \quad x^2 = -x^1, \quad (x^1)^2 = 3\\[4pt]
+            & \phantom{\Longleftrightarrow} \quad \text{or } \lambda = {\large\tfrac{2}{3}}, \quad x^2 = x^1, \quad 3(x^1)^2 = 3\\[6pt]
+            & \Longleftrightarrow \quad \vec{x} = \pm(\sqrt{3}, -\sqrt{3}) \quad \text{or} \quad \vec{x} = \pm(1, 1).
             \end{aligned}
             $$
             """,
-            lk.interactive(mo.Html('<div class="lk-pair">' f'<div>{mo.as_html(_fig).text}</div><div class="lk-pair-3d">{lk.frame("L16-c", lk.H3D, width=500).text}</div></div>'), controls=[kc]),
+            lk.interactive(
+                mo.Html('<div class="lk-pair">' f'<div>{lk.svg(_fig)}</div><div class="lk-pair-3d">{lk.frame("L16-c", lk.H3D, width=500).text}</div></div>'),
+                controls=[kc],
+            ),
         ],
         label="ex-ellipse",
     )
@@ -428,16 +416,22 @@ def _(Figure, cross_axes, kc, lk, math, mo, np, tip_label):
 
 @app.cell(hide_code=True)
 def _(lk):
-    # module: lagrange
+    # module: corners
+    # section
+    lk.section("Optimization on boundaries")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: corners
     # prose: new strategy
     lk.prose(
-        r"New strategy if $\mathrm{Bd}(D) = g^{-1}(c)$",
+        r"New strategy if $\mathrm{Bd}(D) = g^{-1}(c)$:",
         r"""
-        > 2$'$. &nbsp; $\leadsto$ &nbsp; constrained extrema
+        > 2$'$. &nbsp; $\leadsto$ &nbsp; constrained extrema on $\mathrm{Bd}(D)$
 
-        > > $\Longrightarrow$ &nbsp; $\vec{x} \in \mathrm{Bd}(D)$ such that $\begin{cases} \vec{\nabla} f(\vec{x}) = \lambda \vec{\nabla} g(\vec{x}) \\ g(\vec{x}) = c \end{cases}$
-
-        > > > $\leadsto$ &nbsp; solve for $\vec{x}$ and $\lambda$
+        > > $\Longrightarrow$ &nbsp; find all $\vec{x} \in \mathrm{Bd}(D)$ solving $\left\{\begin{aligned} \vec{\nabla} f(\vec{x}) &= \lambda \vec{\nabla} g(\vec{x}), \\ g(\vec{x}) &= c \end{aligned}\right.$ &nbsp; (solve for $\vec{x}$ and $\lambda$)
         """,
     )
     return
@@ -458,30 +452,22 @@ def _(lk):
     lk.example(
         [
             r"""
-            $f(\vec{x}) = x^2 (x^1 - 2)$, &nbsp; $D = \left\{ (x^1)^2 \leqslant x^2 \leqslant 1 \right\}$
-            """,
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D) = \Big\{ \mk{g(\vec{x})} = 0, \ 0 \leqslant x^2 \leqslant 1 \Big\} \cup \Big\{ \mk{h(\vec{x})} = 1, \ -1 \leqslant x^1 \leqslant 1 \Big\}$",
-                r"with $g(\vec{x}) = (x^1)^2 - x^2$<br>and $h(\vec{x}) = x^2$",
-            ),
-            r"""
-            > $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} x^2 \\ x^1 - 2 \end{bmatrix}$, &nbsp; $\vec{\nabla} g(\vec{x}) = \begin{bmatrix} 2x^1 \\ -1 \end{bmatrix}$, &nbsp; $\vec{\nabla} h(\vec{x}) = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$
+            $f(x^1, x^2) = x^2 (x^1 - 2)$, &nbsp; $D = \left\{ (x^1)^2 \le x^2 \le 1 \right\}$
 
+            > $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D) = \Big\{ g(\vec{x}) = 0, \ 0 \le x^2 \le 1 \Big\} \cup \Big\{ h(\vec{x}) = 1, \ -1 \le x^1 \le 1 \Big\}$, &nbsp; with $g(\vec{x}) = (x^1)^2 - x^2$ and $h(\vec{x}) = x^2$
+
+            > $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} x^2 \\ x^1 - 2 \end{bmatrix}$, &nbsp; $\vec{\nabla} g(\vec{x}) = \begin{bmatrix} 2x^1 \\ -1 \end{bmatrix}$, &nbsp; $\vec{\nabla} h(\vec{x}) = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$
             """,
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \begin{cases} \vec{\nabla} f(\vec{x}) = \lambda \vec{\nabla} g(\vec{x}) \\[4pt] g(\vec{x}) = 0 \end{cases} \quad & \Longleftrightarrow \quad \begin{cases} x^2 = 2 \lambda x^1 \\ x^1 - 2 = -\lambda \\ (x^1)^2 - x^2 = 0 \end{cases}\\[14pt]
-                & \Longleftrightarrow \quad \lambda = 2, \ x^1 = 0, \ x^2 = 0\\[4pt]
-                & \phantom{\Longleftrightarrow} \quad \text{or } \lambda = {\large\tfrac{2}{3}}, \ \underbrace{x^1 = {\large\tfrac{4}{3}}, \ x^2 = {\large\tfrac{16}{9}}}_{\footnotesize \text{not on } \mathrm{Bd}(D)}\\[24pt]
-                \begin{cases} \vec{\nabla} f(\vec{x}) = \lambda \vec{\nabla} h(\vec{x}) \\[4pt] h(\vec{x}) = 1 \end{cases} \quad & \Longleftrightarrow \quad \begin{cases} x^2 = 0 \\ x^1 - 2 = \lambda \\ x^2 = 1 \end{cases}.
-                \end{aligned}
-                $$
-                """,
-                "no solution!",
-                at="last",
-            ),
+            r"""
+            $$
+            \begin{aligned}
+            \left\{\begin{aligned} \vec{\nabla} f(\vec{x}) &= \lambda \vec{\nabla} g(\vec{x}), \\[4pt] g(\vec{x}) &= 0 \end{aligned}\right. \quad & \Longleftrightarrow \quad \left\{\begin{aligned} x^2 &= 2 \lambda x^1, \\ x^1 - 2 &= -\lambda, \\ (x^1)^2 - x^2 &= 0 \end{aligned}\right.\\[14pt]
+            & \Longleftrightarrow \quad \lambda = 2, \ x^1 = 0, \ x^2 = 0\\[4pt]
+            & \phantom{\Longleftrightarrow} \quad \text{or } \lambda = {\large\tfrac{2}{3}}, \ \underbrace{x^1 = {\large\tfrac{4}{3}}, \ x^2 = {\large\tfrac{16}{9}}}_{\footnotesize \text{not on } \mathrm{Bd}(D)},\\[24pt]
+            \left\{\begin{aligned} \vec{\nabla} f(\vec{x}) &= \lambda \vec{\nabla} h(\vec{x}), \\[4pt] h(\vec{x}) &= 1 \end{aligned}\right. \quad & \Longleftrightarrow \quad \left\{\begin{aligned} x^2 &= 0, \\ x^1 - 2 &= \lambda, \\ x^2 &= 1 \end{aligned}\right. \qquad (\text{no solution}).
+            \end{aligned}
+            $$
+            """,
         ],
         label="ex-two-constraints",
     )
@@ -507,7 +493,10 @@ def _(lk):
         a) find all solutions of
 
         $$
-        \begin{cases} \vec{\nabla} f(\vec{x}) = \lambda \vec{\nabla} g(\vec{x}) \\ g(\vec{x}) = 20. \end{cases}
+        \left\{\begin{aligned}
+        \vec{\nabla} f(\vec{x}) &= \lambda \vec{\nabla} g(\vec{x}), \\
+        g(\vec{x}) &= 20.
+        \end{aligned}\right.
         $$
 
         b) find the global max / min of $f$ restricted to $g^{-1}(20)$.

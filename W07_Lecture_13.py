@@ -57,26 +57,16 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        r"Chain rule for maps $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$, $g : \mathbb{R}^m \longrightarrow \mathbb{R}^p$",
         r"""
-        $$
-        D(g \circ f)(\vec{x}) = Dg(f(\vec{x})) \cdot Df(\vec{x}).
-        $$
+        For $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ differentiable at $\vec{a} \in \mathbb{R}^n$ and $g : \mathbb{R}^m \longrightarrow \mathbb{R}^p$ differentiable at $f(\vec{a}) \in \mathbb{R}^m$,
 
-        > $\leadsto$ &nbsp; assuming $f$ differentiable at $\vec{x} \in \mathbb{R}^n$
-
-        > > <span class='lk-ghost'>assuming </span>$g$ differentiable at $\vec{y} = f(\vec{x}) \in \mathbb{R}^m$
+        $$
+        D(g \circ f)(\vec{a}) = Dg(f(\vec{a})) \, Df(\vec{a}).
+        $$
         """,
         title="Last time",
+        topic="The chain rule",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(r"Local maxima and minima of scalar valued functions", title="In this lecture")
     return
 
 
@@ -85,6 +75,14 @@ def _(lk):
     # module: recap
     # references
     lk.references("MT 3.1, 3.2")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: higher order derivatives
+    # section
+    lk.section("Higher order derivatives")
     return
 
 
@@ -124,23 +122,13 @@ def _(Figure, cross_axes, lk, np):
     _ax.text(4.05, _f(4.0), "$y = f(x)$", color=lk.RED, fontsize=12, ha="left", va="center")
     lk.recall(
         [
-            lk.aside(
-                r"if $f : \mathbb{R} \longrightarrow \mathbb{R}$ is differentiable and has a <span class='lk-mark'>local maximum</span> at $x = a$",
-                "or local minimum",
-            ),
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $\mk{f'(a) = 0}$",
-                r"tangent line to $\mathrm{graph}(f)$ is horizontal at $\begin{bmatrix} a \\ f(a) \end{bmatrix}$",
-            ),
+            r"If $f : \mathbb{R} \longrightarrow \mathbb{R}$ is differentiable and has a local maximum or local minimum at $x = a$,",
+            r"> $\Longrightarrow$ &nbsp; $f'(a) = 0$, meaning the tangent line to $\mathrm{graph}(f)$ is horizontal at $(a, f(a))$.",
             lk.figure(_fig),
-            r"Moreover, if $f' : \mathbb{R} \longrightarrow \mathbb{R}$ is also differentiable then",
-            lk.aside(
-                r"> $f'(a) = 0$ and $f''(a) < 0$ &nbsp; $\Longrightarrow$ &nbsp; local maximum at $x = a$",
-                r"$f''(a) > 0$: local minimum",
-            ),
-            r"""
-            > > $\leadsto$ &nbsp; $f'(x)$ is strictly decreasing nearby $x = a$
-            """,
+            r"Moreover, if $f' : \mathbb{R} \longrightarrow \mathbb{R}$ is differentiable at $a$:",
+            r"> $f'(a) = 0$ and $f''(a) < 0$ &nbsp; $\Longrightarrow$ &nbsp; local maximum at $x = a$",
+            r"> > $\leadsto$ &nbsp; $f'(x) > 0$ just left of $a$ and $f'(x) < 0$ just right of $a$",
+            r"> $f'(a) = 0$ and $f''(a) > 0$ &nbsp; $\Longrightarrow$ &nbsp; local minimum at $x = a$",
         ]
     )
     return
@@ -150,15 +138,7 @@ def _(Figure, cross_axes, lk, np):
 def _(lk):
     # module: motivation
     # prose: why higher order derivatives
-    lk.prose(r"$\leadsto$ &nbsp; to discuss local maxima/minima of multivariable functions we need to discuss higher order derivatives")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: higher order derivatives
-    # section
-    lk.section("Higher order derivatives")
+    lk.prose(r"$\leadsto$ &nbsp; to discuss local maxima and minima of multivariable functions, we need higher order derivatives")
     return
 
 
@@ -168,11 +148,9 @@ def _(lk):
     # definition: C^2-smooth
     lk.definition(
         [
-            r"$f : \mathbb{R}^n \longrightarrow \mathbb{R}$ is called **$C^2$-smooth** at $\vec{x} = \vec{a}$ if all partial derivatives ${\large\tfrac{\partial f}{\partial x^i}}(\vec{x})$ are well-defined around $\vec{x} = \vec{a}$, their partial derivatives ${\large\tfrac{\partial}{\partial x^j} \tfrac{\partial f}{\partial x^i}}(\vec{x})$ are also all well-defined around $\vec{x} = \vec{a}$, and are all continuous at $\vec{x} = \vec{a}$",
-            lk.aside(
-                r"$$ \frac{\partial}{\partial x^j} \frac{\partial f}{\partial x^i}(\vec{x}) = \mk{\frac{\partial^2 f}{\partial x^j \partial x^i}(\vec{x})}. $$",
-                r"second order partial derivative<br>of $f$ with respect to $x^i$ and $x^j$",
-            ),
+            r"$f : \mathbb{R}^n \longrightarrow \mathbb{R}$ is called **$C^2$-smooth** at $\vec{a}$ if all partial derivatives ${\large\tfrac{\partial f}{\partial x^i}}$ are well-defined around $\vec{a}$, their partial derivatives ${\large\tfrac{\partial}{\partial x^j} \tfrac{\partial f}{\partial x^i}}$ are also well-defined around $\vec{a}$, and all are continuous at $\vec{a}$.",
+            r"We write the **second-order partial derivative** of $f$ with respect to $x^i$ and $x^j$ as",
+            r"$$ \frac{\partial}{\partial x^j} \frac{\partial f}{\partial x^i}(\vec{x}) = \frac{\partial^2 f}{\partial x^j \partial x^i}(\vec{x}). $$",
         ],
         label="def-c2",
     )
@@ -185,13 +163,9 @@ def _(lk):
     # remark: C^2 implies C^1 implies differentiable implies continuous
     lk.remark(
         [
-            r"""
-            By definition: $f$ $C^2$-smooth at $\vec{x} = \vec{a}$
-
-            > $\Longrightarrow$ &nbsp; $f$ $C^1$-smooth at $\vec{x} = \vec{a}$
-            """,
-            lk.aside(r"> $\Longrightarrow$ &nbsp; $f$ differentiable at $\vec{x} = \vec{a}$", "opposite directions are not true!"),
-            r"> $\Longrightarrow$ &nbsp; $f$ continuous at $\vec{x} = \vec{a}$",
+            r"$f$ $C^2$-smooth at $\vec{a}$ &nbsp; $\Longrightarrow$ &nbsp; $f$ $C^1$-smooth at $\vec{a}$",
+            r"> $\Longrightarrow$ &nbsp; $f$ differentiable at $\vec{a}$ &nbsp; $\Longrightarrow$ &nbsp; $f$ continuous at $\vec{a}$.",
+            r"Opposite directions are not true!",
         ]
     )
     return
@@ -203,18 +177,18 @@ def _(lk):
     # definition: Hessian matrix
     lk.definition(
         r"""
-        For $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ $C^2$-smooth at $\vec{x} = \vec{a}$
+        For $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ $C^2$-smooth at $\vec{a}$,
 
         $$
         Hf(\vec{a}) = \begin{bmatrix}
         {\large\tfrac{\partial^2 f}{\partial x^1 \partial x^1}}(\vec{a}) & {\large\tfrac{\partial^2 f}{\partial x^1 \partial x^2}}(\vec{a}) & \cdots & {\large\tfrac{\partial^2 f}{\partial x^1 \partial x^n}}(\vec{a})\\[6pt]
         {\large\tfrac{\partial^2 f}{\partial x^2 \partial x^1}}(\vec{a}) & {\large\tfrac{\partial^2 f}{\partial x^2 \partial x^2}}(\vec{a}) & \cdots & {\large\tfrac{\partial^2 f}{\partial x^2 \partial x^n}}(\vec{a})\\
         \vdots & \vdots & \ddots & \vdots\\
-        {\large\tfrac{\partial^2 f}{\partial x^n \partial x^1}}(\vec{a}) & {\large\tfrac{\partial^2 f}{\partial x^n \partial x^2}}(\vec{a}) & \cdots & {\large\tfrac{\partial^2 f}{\partial x^n \partial x^n}}(\vec{a}),
+        {\large\tfrac{\partial^2 f}{\partial x^n \partial x^1}}(\vec{a}) & {\large\tfrac{\partial^2 f}{\partial x^n \partial x^2}}(\vec{a}) & \cdots & {\large\tfrac{\partial^2 f}{\partial x^n \partial x^n}}(\vec{a})
         \end{bmatrix} \in \mathrm{Mat}(n \times n)
         $$
 
-        is called the **Hessian matrix** of $f$ at $\vec{x} = \vec{a}$
+        is called the **Hessian matrix** of $f$ at $\vec{a}$.
 
         $\leadsto$ &nbsp; $Df(\vec{a}) \in \mathrm{Mat}(1 \times n)$ generalizes $f'(a)$
 
@@ -228,16 +202,14 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: higher order derivatives
-    # remark: Hessian is the derivative of the gradient
-    lk.remark(
+    # theorem: symmetry of second order partial derivatives
+    lk.theorem(
         [
-            r"""
-            $f$ $C^2$-smooth at $\vec{x} = \vec{a}$
-
-            > $\Longrightarrow$ &nbsp; $\vec{\nabla} f$ $C^1$-smooth at $\vec{x} = \vec{a}$
-            """,
-            lk.aside(r"> $\leadsto$ &nbsp; $Hf(\vec{a}) = D(\vec{\nabla} f)(\vec{a})$", "Hessian is the derivative<br>of the gradient!"),
-        ]
+            r"$f$ $C^2$-smooth at $\vec{a}$",
+            r"> $\Longrightarrow$ &nbsp; $\dfrac{\partial^2 f}{\partial x^j \partial x^i}(\vec{a}) = \dfrac{\partial^2 f}{\partial x^i \partial x^j}(\vec{a}) \quad \forall \, i, j = 1, \dots, n$ &nbsp; (order of partial differentiation does not matter).",
+        ],
+        title="Symmetry of Mixed Partial Derivatives",
+        label="thm-symmetry",
     )
     return
 
@@ -245,16 +217,15 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: higher order derivatives
-    # theorem: symmetry of second order partial derivatives
-    lk.theorem(
-        [
-            r"$f$ $C^2$-smooth at $\vec{x} = \vec{a}$",
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $\dfrac{\partial^2 f}{\partial x^j \partial x^i}(\vec{a}) = \dfrac{\partial^2 f}{\partial x^i \partial x^j}(\vec{a}) \quad \forall \, i, j = 1, \dots, n$",
-                "order of partial derivative<br>does not matter!",
-            ),
-        ],
-        label="thm-symmetry",
+    # remark: Hessian is the derivative of the gradient
+    lk.remark(
+        r"""
+        $f$ $C^2$-smooth at $\vec{a}$
+
+        > $\Longrightarrow$ &nbsp; $\vec{\nabla} f$ is $C^1$-smooth at $\vec{a}$
+
+        > $\leadsto$ &nbsp; $Hf(\vec{a}) = D(\vec{\nabla} f)(\vec{a})$ &nbsp; (the Hessian is the derivative of the gradient!).
+        """
     )
     return
 
@@ -265,22 +236,20 @@ def _(lk):
     # example: x^1 e^{x^2}, gradient and Hessian
     lk.example(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = x^1 e^{x^2}$
+        $f(x^1, x^2) = x^1 e^{x^2}$
 
-        $\dfrac{\partial f}{\partial x^1}(\vec{x}) = e^{x^2}$, &nbsp; $\dfrac{\partial f}{\partial x^2}(\vec{x}) = x^1 e^{x^2}$ &nbsp; $\leadsto$ &nbsp; $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} e^{x^2} \\ x^1 e^{x^2} \end{bmatrix} \in \mathbb{R}^2$
-
-        > <span class='lk-ghost'>$\dfrac{\partial f}{\partial x^1}(\vec{x}) = e^{x^2}$, &nbsp; $\dfrac{\partial f}{\partial x^2}(\vec{x}) = x^1 e^{x^2}$ &nbsp; </span>$\Longrightarrow$ &nbsp; $\vec{\nabla} f : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$
+        $\dfrac{\partial f}{\partial x^1}(\vec{x}) = e^{x^2}$, &nbsp; $\dfrac{\partial f}{\partial x^2}(\vec{x}) = x^1 e^{x^2}$ &nbsp; $\leadsto$ &nbsp; $\vec{\nabla} f : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$, &nbsp; $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} e^{x^2} \\ x^1 e^{x^2} \end{bmatrix} \in \mathbb{R}^2$
 
         $$
         \begin{aligned}
-        \frac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{x}) &= 0 & \qquad \frac{\partial^2 f}{\partial x^2 \partial x^1}(\vec{x}) &= e^{x^2}\\[4pt]
-        \frac{\partial^2 f}{\partial x^1 \partial x^2}(\vec{x}) &= e^{x^2} & \qquad \frac{\partial^2 f}{\partial x^2 \partial x^2}(\vec{x}) &= x^1 e^{x^2}
+        \frac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{x}) &= 0, & \qquad \frac{\partial^2 f}{\partial x^2 \partial x^1}(\vec{x}) &= e^{x^2},\\[4pt]
+        \frac{\partial^2 f}{\partial x^1 \partial x^2}(\vec{x}) &= e^{x^2}, & \qquad \frac{\partial^2 f}{\partial x^2 \partial x^2}(\vec{x}) &= x^1 e^{x^2}.
         \end{aligned}
         $$
 
         $\leadsto$ &nbsp; $Hf(\vec{x}) = \begin{bmatrix} 0 & e^{x^2} \\ e^{x^2} & x^1 e^{x^2} \end{bmatrix} \in \mathrm{Mat}(2 \times 2)$
 
-        $\leadsto$ &nbsp; $D(\vec{\nabla} f)(\vec{x}) = \begin{bmatrix} {\large\tfrac{\partial}{\partial x^1}}(e^{x^2}) & {\large\tfrac{\partial}{\partial x^2}}(e^{x^2}) \\[4pt] {\large\tfrac{\partial}{\partial x^1}}(x^1 e^{x^2}) & {\large\tfrac{\partial}{\partial x^2}}(x^1 e^{x^2}) \end{bmatrix}$
+        $\leadsto$ &nbsp; $D(\vec{\nabla} f)(\vec{x}) = \begin{bmatrix} {\large\tfrac{\partial}{\partial x^1}}(e^{x^2}) & {\large\tfrac{\partial}{\partial x^2}}(e^{x^2}) \\[4pt] {\large\tfrac{\partial}{\partial x^1}}(x^1 e^{x^2}) & {\large\tfrac{\partial}{\partial x^2}}(x^1 e^{x^2}) \end{bmatrix} = \begin{bmatrix} 0 & e^{x^2} \\ e^{x^2} & x^1 e^{x^2} \end{bmatrix} = Hf(\vec{x})$
         """,
         label="ex-hessian",
     )
@@ -301,11 +270,8 @@ def _(lk):
     # recall: affine approximation
     lk.recall(
         [
-            r"$f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{x} = \vec{a}$",
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a})$ &nbsp; <span class='lk-mark'>affine approximation</span> of $f$ at $\vec{a}$",
-                "1st order Taylor approximation",
-            ),
+            r"$f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{a}$",
+            r"> $\Longrightarrow$ &nbsp; $f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a})$ is the affine approximation, or 1st-order Taylor approximation, of $f$ at $\vec{a}$.",
         ]
     )
     return
@@ -354,10 +320,7 @@ def _(Figure, a_taylor, lk, math, np):
             f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a}) + \frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a}),
             $$
             """,
-                lk.aside(
-                    r"is the <span class='lk-mark'>**quadratic approximation**</span> of $f$ at $\vec{a}$",
-                    "2nd order Taylor approximation",
-                ),
+                r"is the **quadratic approximation**, or 2nd-order Taylor approximation, of $f$ at $\vec{a}$.",
             ],
             label="def-quadratic",
         ),
@@ -378,16 +341,15 @@ def _(lk):
     # theorem: the quadratic approximation is good
     lk.theorem(
         [
-            r"The 2nd order Taylor approximation of $f$ at $\vec{a}$ is a good approximation",
-            lk.aside(
-                r"""
-                $$
-                \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a}) - \frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a})}{\mk{\lVert \vec{x} - \vec{a} \rVert^2}} = 0.
-                $$
-                """,
-                r"error goes to zero<br>faster than $(\text{distance})^2$",
-            ),
+            r"If $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ is $C^2$-smooth at $\vec{a}$, its 2nd-order Taylor approximation at $\vec{a}$ satisfies",
+            r"""
+            $$
+            \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a}) - \frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert^2} = 0,
+            $$
+            """,
+            r"$\leadsto$ &nbsp; the error goes to zero faster than $(\text{distance})^2$.",
         ],
+        title="Second-Order Taylor's Theorem",
         label="thm-taylor",
     )
     return
@@ -399,15 +361,15 @@ def _(lk):
     # example: quadratic approximation of x^1 e^{x^2} at (1, 0)
     lk.example(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = x^1 e^{x^2}$ at $\vec{a} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$
+        $f(x^1, x^2) = x^1 e^{x^2}$ at $\vec{a} = (1, 0)$
 
         > $\leadsto$ &nbsp; $f(\vec{a}) = 1$, &nbsp; $Df(\vec{a}) = \begin{bmatrix} 1 & 1 \end{bmatrix}$, &nbsp; $Hf(\vec{a}) = \begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix}$
 
         $$
         \begin{aligned}
-        \Longrightarrow \quad g(\vec{x}) &= 1 + \begin{bmatrix} 1 & 1 \end{bmatrix} \begin{bmatrix} x^1 - 1 \\ x^2 - 0 \end{bmatrix} + \frac{1}{2} \begin{bmatrix} x^1 - 1 \\ x^2 - 0 \end{bmatrix} \cdot \begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} x^1 - 1 \\ x^2 - 0 \end{bmatrix}\\[4pt]
+        \Longrightarrow \quad g(\vec{x}) &= 1 + \begin{bmatrix} 1 & 1 \end{bmatrix} \begin{bmatrix} x^1 - 1 \\ x^2 \end{bmatrix} + \frac{1}{2} \begin{bmatrix} x^1 - 1 \\ x^2 \end{bmatrix} \cdot \begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} x^1 - 1 \\ x^2 \end{bmatrix}\\[4pt]
         &= 1 + (x^1 - 1) + x^2 + \frac{1}{2} (x^1 - 1) x^2 + \frac{1}{2} x^2 (x^1 - 1 + x^2)\\[4pt]
-        &= 0 + x^1 + x^1 x^2 + \frac{1}{2} (x^2)^2
+        &= x^1 + x^1 x^2 + \frac{1}{2} (x^2)^2.
         \end{aligned}
         $$
         """,
@@ -422,131 +384,12 @@ def _(lk):
     # remark: the same from single variable Taylor
     lk.remark(
         r"""
-        From Taylor approximation in single variable calculus
+        From Taylor approximation in single-variable calculus:
 
         > $e^t = 1 + t + {\large\tfrac{1}{2}} t^2 + \cdots$ &nbsp; (near $t = 0$)
 
         > > $\Longrightarrow$ &nbsp; $x^1 e^{x^2} = x^1 \left( 1 + x^2 + {\large\tfrac{1}{2}} (x^2)^2 + \cdots \right)$
         """
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: local extrema
-    # section
-    lk.section("Local extrema, critical points, 2nd derivative test")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: local extrema
-    # definition: local maximum and minimum
-    lk.definition(
-        [
-            r"Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$, a point $\vec{a} \in \mathbb{R}^n$ is",
-            lk.aside(
-                r"> • &nbsp; <span class='lk-mark'>**local**</span> **maximum** of $f$ if $f(\vec{x}) \leq f(\vec{a}) \quad \forall \, \vec{x} \in B$, for some open ball $B$ around $\vec{a}$",
-                "only around nearby points",
-            ),
-            r"> • &nbsp; **local minimum** of $f$ if $f(\vec{x}) \geq f(\vec{a}) \quad \forall \, \vec{x} \in B$, for some open ball $B$ around $\vec{a}$",
-        ],
-        label="def-local-extrema",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: local extrema
-    # theorem: the derivative vanishes at a local extremum
-    lk.theorem(
-        [
-            lk.aside(r"$f$ differentiable and has local <span class='lk-mark'>maximum</span> at $\vec{x} = \vec{a}$", "(minimum)"),
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $Df(\vec{a}) : \mathbb{R}^n \longrightarrow \mathbb{R}$ is the <span class='lk-mark'>zero linear map</span>",
-                r"zero linear map: $Df(\vec{a})(\vec{v}) = 0$",
-            ),
-            r"> $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a}) = \vec{0} \in \mathbb{R}^n$",
-        ],
-        label="thm-derivative-zero",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: local extrema
-    # proof
-    lk.proof(
-        r"""
-        For any $\vec{v} \in \mathbb{R}^n$, let $\gamma(t) = \vec{a} + t\vec{v}$ and $g(t) = f \circ \gamma(t)$
-
-        $\vec{a}$ is local max of $f$ &nbsp; $\Longrightarrow$ &nbsp; $0$ is local max of $g$ $\forall \, \vec{v}$
-
-        $0 = g'(0) = (f \circ \gamma)'(0) = Df(\gamma(0))(\gamma'(0)) = Df(\vec{a})(\vec{v})$
-
-        > $\Longrightarrow$ &nbsp; $Df(\vec{a})(\vec{v}) = 0 \quad \forall \, \vec{v} \in \mathbb{R}^n$
-        """
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: local extrema
-    # definition: critical point
-    lk.definition(r"If $\vec{\nabla} f(\vec{a}) = \vec{0}$ we call $\vec{a}$ a **critical point** of $f$", label="def-critical")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: local extrema
-    # remark: strategy
-    lk.remark(
-        [
-            r"""
-            $f$ differentiable, $\vec{a}$ local extremum
-
-            > $\Longrightarrow$ &nbsp; $\vec{a}$ is critical point
-            """,
-            lk.gap(),
-            r"$\leadsto$ &nbsp; strategy to find maxima/minima is to find critical points",
-            lk.aside(
-                r"> and decide if they are <span class='lk-mark'>local maxima or local minima</span>",
-                "there are also critical points<br>that are not local extrema!",
-            ),
-        ]
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: local extrema
-    # definition: saddle point
-    lk.definition(r"A critical point that is not a local extremum is called a **saddle point**.", label="def-saddle")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: local extrema
-    # theorem: second derivative test with v . Hv
-    lk.theorem(
-        r"""
-        If $f$ is $C^2$-smooth at a critical point $\vec{a}$, and $H = Hf(\vec{a})$ is the Hessian matrix, then
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 12em">$\vec{a}$ is a local maximum if</span>$\vec{v} \cdot H\vec{v} < 0 \quad \forall \, \vec{v} \neq \vec{0}$
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 12em">$\vec{a}$ is a local minimum if</span>$\vec{v} \cdot H\vec{v} > 0 \quad \forall \, \vec{v} \neq \vec{0}$
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 12em">$\vec{a}$ is a saddle point if</span>$\vec{u} \cdot H\vec{u} < 0$, $\vec{v} \cdot H\vec{v} > 0$ for some $\vec{u}, \vec{v} \in \mathbb{R}^n$
-        """,
-        label="thm-hessian-test",
     )
     return
 

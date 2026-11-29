@@ -66,25 +66,41 @@ def _(lk):
     # recap
     lk.recap(
         r"""
-        $\vec{F}(x, y) = \begin{bmatrix} P(x, y) \\ Q(x, y) \end{bmatrix}$
+        For $n = 2$, $\vec{F}(x, y) = \begin{bmatrix} P(x, y) \\ Q(x, y) \end{bmatrix}$.
 
-        Flow lines $\gamma : (-\varepsilon, \varepsilon) \subseteq \mathbb{R} \longrightarrow \mathbb{R}^n$ such that $\gamma'(t) = \vec{F}(\gamma(t))$
+        Flow lines $\gamma : (-\varepsilon, \varepsilon) \subseteq \mathbb{R} \longrightarrow \mathbb{R}^n$ such that $\gamma'(t) = \vec{F}(\gamma(t))$:
 
         > $\gamma(t) = (x(t), y(t))$ &nbsp; such that &nbsp; $\begin{bmatrix} x'(t) \\ y'(t) \end{bmatrix} = \begin{bmatrix} P(x(t), y(t)) \\ Q(x(t), y(t)) \end{bmatrix}$
 
-        Divergence $\vec{\nabla} \cdot \vec{F} : D \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}$
+        Divergence $\vec{\nabla} \cdot \vec{F} : D \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}$:
 
         > $\displaystyle\vec{\nabla} \cdot \vec{F}(x, y) = \begin{bmatrix} \partial / \partial x \\ \partial / \partial y \end{bmatrix} \cdot \begin{bmatrix} P(x, y) \\ Q(x, y) \end{bmatrix} = \frac{\partial P}{\partial x}(x, y) + \frac{\partial Q}{\partial y}(x, y)$
         """,
         title="Last time",
-        topic=lk.aside(r"Vector fields $\vec{F} : D \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}^n$", r"$n = 2$"),
+        topic=r"Vector fields $\vec{F} : D \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}^n$",
     )
     return
 
 
 @app.cell(hide_code=True)
-def _(F, FAINT, lk, np, th):
+def _(lk):
     # module: recap
+    # references
+    lk.references("MT 4.3, 4.4")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: vector fields in R^3
+    # section
+    lk.section(r"Vector fields and divergence in $\mathbb{R}^3$")
+    return
+
+
+@app.cell(hide_code=True)
+def _(F, FAINT, lk, np, th):
+    # module: vector fields in R^3
     # scene (no visible output; the example below shows it)
     # the field F(x) = (-y, x, 1) (faint: the figure is about the flow line), every arrow at 2/5 of its vector, at eight points on the circle of radius 3 about the
     # z-axis, at the heights 5/4, 17/4 and 29/4 (every other level turned by half a step, so that no arrows cross); the flow
@@ -132,7 +148,7 @@ def _(F, FAINT, lk, np, th):
 
 @app.cell(hide_code=True)
 def _(F, lk, np, th):
-    # module: recap
+    # module: vector fields in R^3
     # example: a field spiraling upwards
     # the two parts of F side by side: the rotation vector field (-y, x, 0) and the constant vector field (0, 0, 1), at the
     # same points on circles of radius 3/2 and 3 at the heights 1/2, 5/2 and 9/2 (eight per circle; each height turned by
@@ -168,7 +184,7 @@ def _(F, lk, np, th):
     )
     lk.example(
         [
-            lk.aside(r"$\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$", r"$n = 3$"),
+            r"For $n = 3$, consider $\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$:",
             r"""
             > $\displaystyle\vec{F}(x, y, z) = \begin{bmatrix} P(x, y, z) \\ Q(x, y, z) \\ R(x, y, z) \end{bmatrix} = \begin{bmatrix} -y \\ x \\ 1 \end{bmatrix} = \overbrace{\begin{bmatrix} -y \\ x \\ 0 \end{bmatrix}}^{\footnotesize \begin{array}{c} \text{rotation vector field} \\ \text{on } xy\text{-directions} \end{array}} + \underbrace{\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}}_{\footnotesize \begin{array}{c} \text{constant vector field} \\ \text{on } z\text{-direction} \end{array}}$
 
@@ -183,37 +199,16 @@ def _(F, lk, np, th):
             > $\gamma'(t) = \begin{bmatrix} x'(t) \\ y'(t) \\ z'(t) \end{bmatrix} = \vec{F}(\gamma(t)) = \begin{bmatrix} -y(t) \\ x(t) \\ 1 \end{bmatrix}$, &nbsp; $\gamma(0) = \begin{bmatrix} x_0 \\ y_0 \\ z_0 \end{bmatrix}$
 
             > > $\Longrightarrow$ &nbsp; $\gamma(t) = \begin{bmatrix} x_0 \cos(t) - y_0 \sin(t) \\ x_0 \sin(t) + y_0 \cos(t) \\ z_0 + t \end{bmatrix}$
+
+            $$
+            \mathrm{div}(\vec{F})(\vec{x}) = (\vec{\nabla} \cdot \vec{F})(\vec{x}) = \frac{\partial}{\partial x}(-y) + \frac{\partial}{\partial y}(x) + \frac{\partial}{\partial z}(1) = 0,
+            $$
+
+            > $\leadsto$ &nbsp; the flow does not expand or contract volumes around $\vec{x}$.
             """,
-            lk.aside(
-                r"$\displaystyle\mathrm{div}(\vec{F})(\vec{x}) = (\vec{\nabla} \cdot \vec{F})(\vec{x}) = \frac{\partial}{\partial x}(-y) + \frac{\partial}{\partial y}(x) + \frac{\partial}{\partial z}(1) = 0$",
-                r"flow does not expand/contract<br>volumes around $\vec{x}$",
-            ),
             lk.interactive(lk.frame("L18-helix", lk.H3D), controls=[th]),
         ]
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        r"""
-        <span class="lk-tab" style="--lk-tab: 15.5em">Special type of vector fields</span>$\leadsto$ &nbsp; gradients
-
-        <span class="lk-tab" style="--lk-tab: 15.5em">Another differential operation</span>$\leadsto$ &nbsp; in $\mathbb{R}^3$
-        """,
-        title="In this lecture",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # references
-    lk.references("MT 4.3, 4.4")
     return
 
 
@@ -231,10 +226,10 @@ def _(lk):
     # recall: gradient
     lk.recall(
         r"""
-        Given $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ differentiable at $\vec{x} \in D$, we can define the gradient of $f$ at $\vec{x}$
+        Given $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ differentiable at $\vec{x} \in D$, we can define the gradient of $f$ at $\vec{x}$:
 
         $$
-        \vec{\nabla} f(\vec{x}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x}}(\vec{x}) \\[6pt] {\large\tfrac{\partial f}{\partial y}}(\vec{x}) \\[6pt] {\large\tfrac{\partial f}{\partial z}}(\vec{x}) \end{bmatrix}
+        \vec{\nabla} f(\vec{x}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x}}(\vec{x}) \\[6pt] {\large\tfrac{\partial f}{\partial y}}(\vec{x}) \\[6pt] {\large\tfrac{\partial f}{\partial z}}(\vec{x}) \end{bmatrix}.
         $$
         """
     )
@@ -246,13 +241,13 @@ def _(lk):
     # module: gradient vector fields
     # consequence: the gradient is a vector field
     lk.prose(
-            r"""
-            If $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ is differentiable $\forall \, \vec{x} \in D$, then $\vec{\nabla} f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ is a vector field!
-            """,
-            lk.aside(
-                r"> $\leadsto$ &nbsp; note that &nbsp; $\vec{\nabla} f(\vec{x}) = \mk{\begin{bmatrix} \partial / \partial x \\ \partial / \partial y \\ \partial / \partial z \end{bmatrix}} f(\vec{x})$",
-                r"useful to think of $\vec{\nabla}$ as a vector of<br>partial derivatives for gradients as well!",
-            ),
+        r"""
+        If $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ is differentiable $\forall \, \vec{x} \in D$, then $\vec{\nabla} f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ is a vector field!
+
+        > $\leadsto$ &nbsp; note that &nbsp; $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} \partial / \partial x \\ \partial / \partial y \\ \partial / \partial z \end{bmatrix} f(\vec{x})$
+
+        > > useful to think of $\vec{\nabla}$ as a vector of partial derivatives
+        """,
     )
     return
 
@@ -263,7 +258,7 @@ def _(lk):
     # definition: gradient vector field
     lk.definition(
         r"""
-        A vector field $\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ is called a **gradient vector field**<br>if $\vec{F} = \vec{\nabla} f$ for some differentiable function $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$.
+        A vector field $\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ is called a **gradient vector field** if $\vec{F} = \vec{\nabla} f$ for some differentiable function $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$.
 
         $\leadsto$ &nbsp; $f$ is called a **potential function** for $\vec{F}$.
         """,
@@ -297,26 +292,21 @@ def _(lk, np):
     )
     lk.example(
         [
-            lk.aside(
-                r"$\vec{G}(\vec{x}) = \begin{bmatrix} x \\ y \\ z \end{bmatrix}$",
-                r"radial vector field<br>is a gradient vector field",
-            ),
             r"""
-            > $\leadsto$ &nbsp; $\vec{G}(\vec{x}) = \vec{\nabla} g(\vec{x})$ for $g(\vec{x}) = \frac{1}{2}(x^2 + y^2 + z^2)$
-            """,
-            lk.aside(
-                r"$\displaystyle\vec{H}(\vec{x}) = \underbrace{\frac{1}{\sqrt{x^2 + y^2 + z^2}}}_{\vec{x} \neq \vec{0}} \begin{bmatrix} x \\ y \\ z \end{bmatrix}$",
-                r"unit radial vector field is also a<br>gradient vector field (for $\vec{x} \neq \vec{0}$)",
-            ),
-            r"""
-            > $\leadsto$ &nbsp; $\vec{H}(\vec{x}) = \vec{\nabla} h(\vec{x})$ for $\underbrace{h(\vec{x}) = \sqrt{x^2 + y^2 + z^2}}_{\text{not differentiable at } \vec{x} = \vec{0}}$
+            The radial vector field $\vec{G}(\vec{x}) = \begin{bmatrix} x \\ y \\ z \end{bmatrix}$ is a gradient vector field:
+
+            > $\leadsto$ &nbsp; $\vec{G}(\vec{x}) = \vec{\nabla} g(\vec{x})$ for $g(\vec{x}) = \frac{1}{2}(x^2 + y^2 + z^2)$.
+
+            The unit radial vector field $\displaystyle\vec{H}(\vec{x}) = \underbrace{\frac{1}{\sqrt{x^2 + y^2 + z^2}}}_{\vec{x} \neq \vec{0}} \begin{bmatrix} x \\ y \\ z \end{bmatrix}$ is also a gradient vector field for $\vec{x} \neq \vec{0}$:
+
+            > $\leadsto$ &nbsp; $\vec{H}(\vec{x}) = \vec{\nabla} h(\vec{x})$ for $\underbrace{h(\vec{x}) = \sqrt{x^2 + y^2 + z^2}}_{\mathclap{\text{not differentiable at } \vec{x} = \vec{0}}}$.
             """,
             lk.figure(_fig),
             lk.gap(),
             r"""
             $\vec{F}(\vec{x}) = \begin{bmatrix} -y \\ x \\ 1 \end{bmatrix}$ &nbsp; is not a gradient vector field!
 
-            > $\leadsto$ &nbsp; there is no function $f : \mathbb{R}^3 \longrightarrow \mathbb{R}$ such that $\vec{\nabla} f = \vec{F}$
+            > $\leadsto$ &nbsp; there is no function $f : \mathbb{R}^3 \longrightarrow \mathbb{R}$ such that $\vec{\nabla} f = \vec{F}$.
             """,
         ]
     )
@@ -336,19 +326,19 @@ def _(lk):
     # module: curl
     # definition: curl
     lk.definition(
-        [
-            r"""
-            Given $\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ differentiable,
+        r"""
+        Given $\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ differentiable,
 
-            > $\vec{F}(\vec{x}) = \begin{bmatrix} P(\vec{x}) \\ Q(\vec{x}) \\ R(\vec{x}) \end{bmatrix}$
+        > $\vec{F}(\vec{x}) = \begin{bmatrix} P(\vec{x}) \\ Q(\vec{x}) \\ R(\vec{x}) \end{bmatrix}$,
 
-            the **curl** of $\vec{F}$ is the vector field
-            """,
-            lk.aside(
-                r"$$\mathrm{Curl}(\vec{F})(\vec{x}) = (\vec{\nabla} \times \vec{F})(\vec{x}) = \begin{bmatrix} {\large\tfrac{\partial R}{\partial y}}(\vec{x}) - {\large\tfrac{\partial Q}{\partial z}}(\vec{x}) \\[6pt] {\large\tfrac{\partial P}{\partial z}}(\vec{x}) - {\large\tfrac{\partial R}{\partial x}}(\vec{x}) \\[6pt] {\large\tfrac{\partial Q}{\partial x}}(\vec{x}) - {\large\tfrac{\partial P}{\partial y}}(\vec{x}) \end{bmatrix} = \mk{\det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ P(\vec{x}) & Q(\vec{x}) & R(\vec{x}) \end{bmatrix}}.$$",
-                r"cross-product of $\vec{\nabla}$ and $\vec{F}(\vec{x})$",
-            ),
-        ],
+        the **curl** of $\vec{F}$ is the vector field
+
+        $$
+        \mathrm{Curl}(\vec{F})(\vec{x}) = (\vec{\nabla} \times \vec{F})(\vec{x}) = \begin{bmatrix} {\large\tfrac{\partial R}{\partial y}}(\vec{x}) - {\large\tfrac{\partial Q}{\partial z}}(\vec{x}) \\[6pt] {\large\tfrac{\partial P}{\partial z}}(\vec{x}) - {\large\tfrac{\partial R}{\partial x}}(\vec{x}) \\[6pt] {\large\tfrac{\partial Q}{\partial x}}(\vec{x}) - {\large\tfrac{\partial P}{\partial y}}(\vec{x}) \end{bmatrix} = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ P(\vec{x}) & Q(\vec{x}) & R(\vec{x}) \end{bmatrix}
+        $$
+
+        (cross-product of $\vec{\nabla}$ and $\vec{F}(\vec{x})$).
+        """,
         label="def-curl",
     )
     return
@@ -412,11 +402,13 @@ def _(lk, tg):
         [
             r"""
             $\vec{G}(\vec{x}) = \begin{bmatrix} x \\ y \\ z \end{bmatrix}$
+
+            $$
+            (\vec{\nabla} \times \vec{G})(\vec{x}) = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ x & y & z \end{bmatrix} = \begin{bmatrix} {\large\tfrac{\partial}{\partial y}} z - {\large\tfrac{\partial}{\partial z}} y \\[6pt] {\large\tfrac{\partial}{\partial z}} x - {\large\tfrac{\partial}{\partial x}} z \\[6pt] {\large\tfrac{\partial}{\partial x}} y - {\large\tfrac{\partial}{\partial y}} x \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix},
+            $$
+
+            > $\leadsto$ &nbsp; the flow has no rotation around $\vec{x}$.
             """,
-            lk.aside(
-                r"> $\leadsto$ &nbsp; $\displaystyle(\vec{\nabla} \times \vec{G})(\vec{x}) = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ x & y & z \end{bmatrix} = \begin{bmatrix} {\large\tfrac{\partial}{\partial y}} z - {\large\tfrac{\partial}{\partial z}} y \\[6pt] {\large\tfrac{\partial}{\partial z}} x - {\large\tfrac{\partial}{\partial x}} z \\[6pt] {\large\tfrac{\partial}{\partial x}} y - {\large\tfrac{\partial}{\partial y}} x \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}$",
-                r"$\leadsto$ flow has no rotation around $\vec{x}$",
-            ),
             lk.interactive(lk.frame("L18-flow-G", lk.H3D), controls=[tg]),
         ]
     )
@@ -483,11 +475,13 @@ def _(lk, tf):
         [
             r"""
             $\vec{F}(\vec{x}) = \begin{bmatrix} -y \\ x \\ 1 \end{bmatrix}$
+
+            $$
+            (\vec{\nabla} \times \vec{F})(\vec{x}) = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ -y & x & 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix},
+            $$
+
+            > $\leadsto$ &nbsp; the flow rotates around $\vec{x}$ with axis of rotation along the $z$-axis.
             """,
-            lk.aside(
-                r"> $\leadsto$ &nbsp; $(\vec{\nabla} \times \vec{F})(\vec{x}) = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ -y & x & 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix}$",
-                r"flow rotates around $\vec{x}$ with axis<br>of rotation along the $z$-axis",
-            ),
             lk.interactive(lk.frame("L18-flow-F", 440), controls=[tf]),
         ]
     )
@@ -526,13 +520,10 @@ def _(lk):
 def _(lk):
     # module: gradients have zero curl
     # theorem: curl of a gradient
-    lk.theorem(
+    lk.proposition(
         [
             r"Gradient vector fields in $\mathbb{R}^3$ have zero curl!",
-            lk.aside(
-                r"$$\mathrm{Curl}(\vec{\nabla} f) = \vec{\nabla} \times (\vec{\nabla} f) = \mk{\vec{0}}$$",
-                r"$\vec{0}$ = constant vector field",
-            ),
+            r"$$\mathrm{Curl}(\vec{\nabla} f) = \vec{\nabla} \times (\vec{\nabla} f) = \vec{0} \qquad (\vec{0} = \text{zero vector field}).$$",
         ],
         label="thm-curl-gradient",
     )
@@ -544,10 +535,16 @@ def _(lk):
     # module: gradients have zero curl
     # proof
     lk.proof(
-        lk.aside(
-            r"$$\vec{\nabla} \times (\vec{\nabla} f) = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ \partial f / \partial x & \partial f / \partial y & \partial f / \partial z \end{bmatrix} = \mk{\begin{bmatrix} {\large\tfrac{\partial^2 f}{\partial y \partial z}} - {\large\tfrac{\partial^2 f}{\partial z \partial y}} \\[6pt] {\large\tfrac{\partial^2 f}{\partial z \partial x}} - {\large\tfrac{\partial^2 f}{\partial x \partial z}} \\[6pt] {\large\tfrac{\partial^2 f}{\partial x \partial y}} - {\large\tfrac{\partial^2 f}{\partial y \partial x}} \end{bmatrix}} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \qquad \square$$",
-            r"assuming $f$ is $C^2$-smooth…",
-        )
+        r"""
+        Assuming $f$ is $C^2$-smooth:
+
+        $$
+        \begin{aligned}
+        \vec{\nabla} \times (\vec{\nabla} f) &= \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ \partial f / \partial x & \partial f / \partial y & \partial f / \partial z \end{bmatrix} \\[6pt]
+        &= \begin{bmatrix} {\large\tfrac{\partial^2 f}{\partial y \partial z}} - {\large\tfrac{\partial^2 f}{\partial z \partial y}} \\[6pt] {\large\tfrac{\partial^2 f}{\partial z \partial x}} - {\large\tfrac{\partial^2 f}{\partial x \partial z}} \\[6pt] {\large\tfrac{\partial^2 f}{\partial x \partial y}} - {\large\tfrac{\partial^2 f}{\partial y \partial x}} \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}.
+        \end{aligned}
+        $$
+        """
     )
     return
 
@@ -564,7 +561,7 @@ def _(lk):
 def _(lk):
     # module: gradients have zero curl
     # corollary: non-zero curl
-    lk.corollary(r"If a vector field $\vec{F}$ has non-zero curl (scalar curl for $n = 2$), it cannot be a gradient!", label="cor-nonzero-curl")
+    lk.corollary(r"If a vector field $\vec{F}$ has nonzero curl in $\mathbb{R}^3$ (or nonzero scalar curl in $\mathbb{R}^2$), it cannot be a gradient!", label="cor-nonzero-curl")
     return
 
 
@@ -586,14 +583,8 @@ def _(lk):
 def _(lk):
     # module: gradients have zero curl
     # theorem: divergence of a curl
-    # the theorem on one line; its proof (the expansion) is the next cell
-    lk.theorem(
-        [
-            lk.aside(
-                r"$$\mathrm{Div}(\mathrm{Curl}(\vec{F})) = \vec{\nabla} \cdot (\vec{\nabla} \times \underbrace{\vec{F}}_{\text{assuming } C^2\text{-smooth}}) = \mk{0}$$",
-                r"$0$ = constant function",
-            ),
-        ],
+    lk.proposition(
+        r"$$\mathrm{div}(\mathrm{Curl}(\vec{F})) = \vec{\nabla} \cdot (\vec{\nabla} \times \underbrace{\vec{F}}_{\text{assuming } C^2\text{-smooth}}) = 0 \qquad (0 = \text{constant zero function}).$$",
         label="thm-div-curl",
     )
     return
@@ -606,7 +597,10 @@ def _(lk):
     lk.proof(
         r"""
         $$
-        \vec{\nabla} \cdot (\vec{\nabla} \times \vec{F}) = \frac{\partial}{\partial x}\left( \cancel{\frac{\partial R}{\partial y}} - \bcancel{\frac{\partial Q}{\partial z}} \right) + \frac{\partial}{\partial y}\left( \xcancel{\frac{\partial P}{\partial z}} - \cancel{\frac{\partial R}{\partial x}} \right) + \frac{\partial}{\partial z}\left( \bcancel{\frac{\partial Q}{\partial x}} - \xcancel{\frac{\partial P}{\partial y}} \right) = 0
+        \begin{aligned}
+        \vec{\nabla} \cdot (\vec{\nabla} \times \vec{F}) &= \frac{\partial}{\partial x}\left( \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} \right) + \frac{\partial}{\partial y}\left( \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} \right) + \frac{\partial}{\partial z}\left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right)\\[6pt]
+        &= \cancel{\frac{\partial^2 R}{\partial x \partial y}} - \bcancel{\frac{\partial^2 Q}{\partial x \partial z}} + \xcancel{\frac{\partial^2 P}{\partial y \partial z}} - \cancel{\frac{\partial^2 R}{\partial y \partial x}} + \bcancel{\frac{\partial^2 Q}{\partial z \partial x}} - \xcancel{\frac{\partial^2 P}{\partial z \partial y}} = 0.
+        \end{aligned}
         $$
         """
     )

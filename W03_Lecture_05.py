@@ -19,7 +19,7 @@ async def _():
 
         await micropip.install(str(mo.notebook_location() / "public" / "lecturekit-0.1.0-py3-none-any.whl"), deps=False)
     import lecturekit as lk
-    return Figure, lk, mo, np
+    return Figure, lk, np
 
 
 @app.cell(hide_code=True)
@@ -59,16 +59,18 @@ def _(lk):
 def _(lk):
     # module: recap
     # recap: determinants as signed area and signed volume
-    _A2 = r"A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \ \Longrightarrow \ \det A"
-    _A3 = r"A = \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix} \ \Longrightarrow \ \det A"
     lk.recap(
-        "$" + _A2 + r" = ad - bc$",
-        r"$\hphantom{" + _A2 + r"} = \text{signed area of parallelogram spanned by } \vec{A}_1 = \begin{bmatrix} a \\ c \end{bmatrix}, \ \vec{A}_2 = \begin{bmatrix} b \\ d \end{bmatrix}$",
-        lk.gap(),
-        "$" + _A3 + r" = a(ei - fh) - b(di - fg) + c(dh - eg)$",
-        r"$\hphantom{" + _A3 + r"} = \text{signed volume}$",
-        r"> $\leadsto$ &nbsp; need to interpret sign",
-        r"> $\leadsto$ &nbsp; need to understand angle between vectors and planes",
+        r"""
+        $$
+        \begin{aligned}
+        \det \begin{bmatrix} a & b \\ c & d \end{bmatrix} &= ad - bc = \text{signed area of parallelogram spanned by } \vec{A}_1, \vec{A}_2,\\[6pt]
+        \det \begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix} &= a(ei - fh) - b(di - fg) + c(dh - eg) = \text{signed volume}.
+        \end{aligned}
+        $$
+        """,
+        r"> $\leadsto$ &nbsp; need to interpret the sign",
+        r"> $\leadsto$ &nbsp; need to understand the angle between vectors and planes",
+        title="Last time",
         topic="Determinants",
     )
     return
@@ -117,13 +119,21 @@ def _(blank, lk):
                 Given $\vec{x}, \vec{v} \in \mathbb{R}^3$ with $\vec{v} \neq \vec{0}$, the **line** through $\vec{x}$ in the direction of $\vec{v}$ is the set
 
                 $$
-                L = \{ \gamma(t) = \vec{x} + t\vec{v} \in \mathbb{R}^3 \mid t \in \mathbb{R} \}.
+                L = \{ \vec{x} + t\vec{v} \in \mathbb{R}^3 \mid t \in \mathbb{R} \}.
                 $$
                 """,
-                lk.aside(
-                    r"We call $\gamma : \mathbb{R} \longrightarrow \mathbb{R}^3$, $t \longmapsto \gamma(t) = \vec{x} + t\vec{v}$ an <span class='lk-mark'>**affine**</span> **parameterization** of the line $L$",
-                    r"just a name for “linear plus constant”",
-                ),
+                r"""
+                We call the map
+
+                $$
+                \begin{aligned}
+                \gamma : \mathbb{R} &\longrightarrow \mathbb{R}^3,\\
+                t &\longmapsto \gamma(t) = \vec{x} + t\vec{v},
+                \end{aligned}
+                $$
+
+                an **affine parameterization** of the line $L$. Here “affine” means linear plus a constant.
+                """,
             ],
             label="def-line",
         ),
@@ -209,15 +219,17 @@ def _(lk):
     # remark: one line through two points, many parameterizations
     lk.remark(
         r"""
-        There exists a unique line through $\vec{x}, \vec{y} \in \mathbb{R}^3$ iff $\vec{y} - \vec{x}$ is non-zero.
+        There exists a unique line through $\vec{x}, \vec{y} \in \mathbb{R}^3$ iff $\vec{y} - \vec{x} \neq \vec{0}$.
 
         However, parameterizations are not unique!
 
-        > $\leadsto$ &nbsp; $L = \{ \gamma(t) = \vec{x} + t(\vec{y} - \vec{x}) \mid t \in \mathbb{R} \}$
-
-        > <span class='lk-ghost'>$\leadsto$ &nbsp; $L$</span> $= \{ \tilde{\gamma}(t) = \vec{y} + 2t(\vec{x} - \vec{y}) \mid t \in \mathbb{R} \}$
-
-        > <span class='lk-ghost'>$\leadsto$ &nbsp; $L$</span> $= \{ \hat{\gamma}(t) = \tfrac{1}{2}(\vec{x} + \vec{y}) + t(\vec{x} - \vec{y}) \mid t \in \mathbb{R} \}$
+        $$
+        \begin{aligned}
+        L &= \big\{ \gamma(t) = \vec{x} + t(\vec{y} - \vec{x}) \;\big|\; t \in \mathbb{R} \big\}\\
+        &= \big\{ \tilde{\gamma}(t) = \vec{y} + 2t(\vec{x} - \vec{y}) \;\big|\; t \in \mathbb{R} \big\}\\
+        &= \big\{ \hat{\gamma}(t) = \tfrac{1}{2}(\vec{x} + \vec{y}) + t(\vec{x} - \vec{y}) \;\big|\; t \in \mathbb{R} \big\}.
+        \end{aligned}
+        $$
         """
     )
     return
@@ -245,11 +257,25 @@ def _(lk):
     # definition: plane and affine parameterization
     lk.definition(
         [
-            r"Given $\vec{x}, \vec{u}, \vec{v} \in \mathbb{R}^3$, with $\vec{u}, \vec{v}$ not proportional, the **plane** through $\vec{x}$ in the directions of $\vec{u}$ and $\vec{v}$ is the set",
-            lk.aside(
-                r"$$ P = \{ \mk{\varphi(s, t) = \vec{x} + s\vec{u} + t\vec{v}} \mid s, t \in \mathbb{R} \}. $$",
-                r"affine parameterization of the plane<br>$\varphi : \mathbb{R}^2 \longrightarrow \mathbb{R}^3$",
-            ),
+            r"""
+            Given $\vec{x}, \vec{u}, \vec{v} \in \mathbb{R}^3$, with $\vec{u}, \vec{v}$ not proportional, the **plane** through $\vec{x}$ in the directions of $\vec{u}$ and $\vec{v}$ is the set
+
+            $$
+            P = \{ \vec{x} + s\vec{u} + t\vec{v} \in \mathbb{R}^3 \mid s, t \in \mathbb{R} \}.
+            $$
+            """,
+            r"""
+            We call the map
+
+            $$
+            \begin{aligned}
+            \varphi : \mathbb{R}^2 &\longrightarrow \mathbb{R}^3,\\
+            (s, t) &\longmapsto \varphi(s, t) = \vec{x} + s\vec{u} + t\vec{v},
+            \end{aligned}
+            $$
+
+            an **affine parameterization** of $P$.
+            """,
         ],
         label="def-plane",
     )
@@ -303,10 +329,10 @@ def _(lk):
     # remark: one plane through three points, many parameterizations
     lk.remark(
         r"""
-        There exists a unique plane through $\vec{x}, \vec{y}, \vec{z} \in \mathbb{R}^3$ iff $\vec{y} - \vec{x}$, $\vec{z} - \vec{x}$ are not proportional
+        There exists a unique plane through $\vec{x}, \vec{y}, \vec{z} \in \mathbb{R}^3$ iff $\vec{y} - \vec{x}$ and $\vec{z} - \vec{x}$ are not proportional:
 
         $$
-        P = \{ \varphi(s, t) = \vec{x} + s(\vec{y} - \vec{x}) + t(\vec{z} - \vec{x}) \mid s, t \in \mathbb{R} \}.
+        P = \{ \vec{x} + s(\vec{y} - \vec{x}) + t(\vec{z} - \vec{x}) \mid s, t \in \mathbb{R} \}.
         $$
 
         $\leadsto$ &nbsp; different parameterizations are also possible, with different starting points and directions
@@ -321,8 +347,8 @@ def _(lk):
     # definition: normal vector
     lk.definition(
         [
-            r"Given a plane $P = \{ \vec{x} + s\vec{u} + t\vec{v} \mid s, t \in \mathbb{R} \}$, a vector $\vec{n} \in \mathbb{R}^3$ is called **normal** to $P$ if",
-            lk.aside(r"$$ \vec{n} \cdot \vec{u} = \vec{n} \cdot \vec{v} = 0. $$", r"$\vec{n}$ is orthogonal to both directions in $P$"),
+            r"Given a plane $P = \{ \vec{x} + s\vec{u} + t\vec{v} \mid s, t \in \mathbb{R} \}$, a non-zero vector $\vec{n} \in \mathbb{R}^3$ is called **normal** to $P$ if",
+            r"$$ \vec{n} \cdot \vec{u} = \vec{n} \cdot \vec{v} = 0 \qquad (\text{orthogonal to both directions in } P). $$",
         ],
         label="def-normal",
     )
@@ -366,24 +392,23 @@ def _(lk, np):
     lk.module(
         lk.definition(
             [
-                r"Given two vectors $\vec{u} = \begin{bmatrix} u^1 \\ u^2 \\ u^3 \end{bmatrix}, \ \vec{v} = \begin{bmatrix} v^1 \\ v^2 \\ v^3 \end{bmatrix} \in \mathbb{R}^3$, the **cross&#8209;product** of $\vec{u}$ and $\vec{v}$ is the unique vector $\vec{w} = \vec{u} \times \vec{v} \in \mathbb{R}^3$ such that",
-                lk.aside(r"$$ \vec{u} \cdot \vec{w} = 0, \quad \vec{v} \cdot \vec{w} = 0. $$", r"orthogonal to both $\vec{u}, \vec{v}$"),
+                r"Given two non-proportional vectors $\vec{u} = \begin{bmatrix} u^1 \\ u^2 \\ u^3 \end{bmatrix}, \ \vec{v} = \begin{bmatrix} v^1 \\ v^2 \\ v^3 \end{bmatrix} \in \mathbb{R}^3$, the **cross&#8209;product** of $\vec{u}$ and $\vec{v}$ is the unique vector $\vec{w} = \vec{u} \times \vec{v} \in \mathbb{R}^3$ such that",
+                r"$$ \vec{u} \cdot \vec{w} = 0, \qquad \vec{v} \cdot \vec{w} = 0 \qquad (\text{orthogonal to both } \vec{u}, \vec{v}), $$",
                 r"""
                 $$
                 \begin{aligned}
                 \lVert \vec{w} \rVert^2 &= \lVert \vec{u} \rVert^2 \lVert \vec{v} \rVert^2 - (\vec{u} \cdot \vec{v})^2\\[4pt]
-                &= \Big( \underbrace{\lVert \vec{u} \rVert \lVert \vec{v} \rVert \sin\big(\theta(\vec{u}, \vec{v})\big)}_{"""
+                &= {\underbrace{\Big( \lVert \vec{u} \rVert \lVert \vec{v} \rVert \sin\big(\theta(\vec{u}, \vec{v})\big) \Big)}_{\mathclap{"""
                 + _area
-                + r"""} \Big)^2
+                + r"""}}}^2,
                 \end{aligned}
                 $$
                 """,
-                lk.aside(
-                    r"and &nbsp; $\vec{u}, \vec{v}, \vec{w}$ is <span class='lk-mark'>**right-handed**</span> (positively oriented)",
-                    r"with your right hand, rotating your fingers<br>from $\vec{u}$ to $\vec{v}$ points your thumb towards $\vec{w}$",
-                ),
-                r"algebraically: &nbsp; $\vec{u}, \vec{v}, \vec{w}$ is right-handed if",
+                r"and $\vec{u}, \vec{v}, \vec{w}$ is **right-handed** (positively oriented):",
+                r"> curling right-hand fingers from $\vec{u}$ to $\vec{v}$ points thumb towards $\vec{w}$",
+                r"algebraically:",
                 r"$$ \det \begin{bmatrix} \vec{u} & \vec{v} & \vec{w} \end{bmatrix} > 0. $$",
+                r"If $\vec{u}, \vec{v}$ are proportional, we set $\vec{u} \times \vec{v} = \vec{0}$.",
             ],
             label="def-cross",
         ),
@@ -440,24 +465,20 @@ def _(lk, np):
 def _(lk):
     # module: computing the cross-product
     # theorem: the cross-product as a formal determinant
-    lk.theorem(
+    lk.proposition(
         [
-            r"Given $\vec{u} = \begin{bmatrix} u^1 \\ u^2 \\ u^3 \end{bmatrix}$ and $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \\ v^3 \end{bmatrix}$ in $\mathbb{R}^3$",
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \vec{u} \times \vec{v} &= \mk{\det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ u^1 & u^2 & u^3 \\ v^1 & v^2 & v^3 \end{bmatrix}}\\[6pt]
-                &= \vec{e}_1 \det \begin{bmatrix} u^2 & u^3 \\ v^2 & v^3 \end{bmatrix} - \vec{e}_2 \det \begin{bmatrix} u^1 & u^3 \\ v^1 & v^3 \end{bmatrix} + \vec{e}_3 \det \begin{bmatrix} u^1 & u^2 \\ v^1 & v^2 \end{bmatrix}\\[6pt]
-                &= \vec{e}_1 (u^2 v^3 - u^3 v^2) - \vec{e}_2 (u^1 v^3 - u^3 v^1) + \vec{e}_3 (u^1 v^2 - u^2 v^1)\\[6pt]
-                &= \begin{bmatrix} u^2 v^3 - u^3 v^2 \\ u^3 v^1 - u^1 v^3 \\ u^1 v^2 - u^2 v^1 \end{bmatrix} = \vec{w}.
-                \end{aligned}
-                $$
-                """,
-                r"not an honest determinant!<br>1st row is made of vectors …",
-                at=1,
-                rows=4,
-            ),
+            r"Given $\vec{u} = \begin{bmatrix} u^1 \\ u^2 \\ u^3 \end{bmatrix}$ and $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \\ v^3 \end{bmatrix}$ in $\mathbb{R}^3$:",
+            r"""
+            $$
+            \begin{aligned}
+            \vec{u} \times \vec{v} &= \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ u^1 & u^2 & u^3 \\ v^1 & v^2 & v^3 \end{bmatrix}\\[6pt]
+            &= \vec{e}_1 \det \begin{bmatrix} u^2 & u^3 \\ v^2 & v^3 \end{bmatrix} - \vec{e}_2 \det \begin{bmatrix} u^1 & u^3 \\ v^1 & v^3 \end{bmatrix} + \vec{e}_3 \det \begin{bmatrix} u^1 & u^2 \\ v^1 & v^2 \end{bmatrix}\\[6pt]
+            &= \vec{e}_1 (u^2 v^3 - u^3 v^2) - \vec{e}_2 (u^1 v^3 - u^3 v^1) + \vec{e}_3 (u^1 v^2 - u^2 v^1)\\[6pt]
+            &= \begin{bmatrix} u^2 v^3 - u^3 v^2 \\ u^3 v^1 - u^1 v^3 \\ u^1 v^2 - u^2 v^1 \end{bmatrix} = \vec{w},
+            \end{aligned}
+            $$
+            """,
+            r"(not an honest determinant: 1st row is made of vectors).",
         ],
         label="thm-cross-formula",
     )
@@ -470,30 +491,27 @@ def _(lk):
     # proof
     lk.proof(
         [
-            r"$\vec{u} \cdot \vec{w} = u^1 (\cancel{u^2 v^3} - \cancel{u^3 v^2}) + u^2 (\cancel{u^3 v^1} - \cancel{u^1 v^3}) + u^3 (\cancel{u^1 v^2} - \cancel{u^2 v^1})$",
-            r"$\phantom{\vec{u} \cdot \vec{w}} = 0$",
+            r"""
+            $$
+            \begin{aligned}
+            \vec{u} \cdot \vec{w} &= u^1 (\cancel{u^2 v^3} - \cancel{u^3 v^2}) + u^2 (\cancel{u^3 v^1} - \cancel{u^1 v^3}) + u^3 (\cancel{u^1 v^2} - \cancel{u^2 v^1})\\
+            &= 0,
+            \end{aligned}
+            $$
+            """,
+            r"and similarly $\vec{v} \cdot \vec{w} = 0$.",
             lk.gap(),
-            r"$\vec{v} \cdot \vec{w} = 0$",
-            lk.gap(),
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \lVert \vec{w} \rVert^2 &= (u^2 v^3 - u^3 v^2)^2 + (u^3 v^1 - u^1 v^3)^2 + (u^1 v^2 - u^2 v^1)^2\\[4pt]
-                &= \big( (u^1)^2 + (u^2)^2 + (u^3)^2 \big) \big( (v^1)^2 + (v^2)^2 + (v^3)^2 \big)\\
-                &\phantom{=} \ - \big( u^1 v^1 + u^2 v^2 + u^3 v^3 \big)^2\\[4pt]
-                &= \lVert \vec{u} \rVert^2 \lVert \vec{v} \rVert^2 - (\vec{u} \cdot \vec{v})^2
-                \end{aligned}
-                $$
-                """,
-                "check!",
-                at=2.5,
-                rows=4,
-            ),
-            lk.aside(
-                r"$$ \det \begin{bmatrix} u^1 & v^1 & (u^2 v^3 - u^3 v^2) \\ u^2 & v^2 & (u^3 v^1 - u^1 v^3) \\ u^3 & v^3 & (u^1 v^2 - u^2 v^1) \end{bmatrix} \mk{{} = \lVert \vec{w} \rVert^2} \ge 0 $$",
-                "check!",
-            ),
+            r"""
+            $$
+            \begin{aligned}
+            \lVert \vec{w} \rVert^2 &= (u^2 v^3 - u^3 v^2)^2 + (u^3 v^1 - u^1 v^3)^2 + (u^1 v^2 - u^2 v^1)^2\\[4pt]
+            &= \big( (u^1)^2 + (u^2)^2 + (u^3)^2 \big) \big( (v^1)^2 + (v^2)^2 + (v^3)^2 \big)\\
+            &\phantom{=} \ - \big( u^1 v^1 + u^2 v^2 + u^3 v^3 \big)^2\\[4pt]
+            &= \lVert \vec{u} \rVert^2 \lVert \vec{v} \rVert^2 - (\vec{u} \cdot \vec{v})^2.
+            \end{aligned}
+            $$
+            """,
+            r"$$ \det \begin{bmatrix} u^1 & v^1 & (u^2 v^3 - u^3 v^2) \\ u^2 & v^2 & (u^3 v^1 - u^1 v^3) \\ u^3 & v^3 & (u^1 v^2 - u^2 v^1) \end{bmatrix} = \lVert \vec{w} \rVert^2 > 0. $$",
         ]
     )
     return
@@ -545,9 +563,20 @@ def _(lk, np, v1, v2, v3):
 
 
 @app.cell(hide_code=True)
-def _(lk, v1, v2, v3):
+def _(lk, np, v1, v2, v3):
     # module: computing the cross-product
     # example: a cross-product, checked against the definition
+    _u = np.array((1.0, 2.0, 0.0))
+    _v = np.array((v1.value, v2.value, v3.value), float)
+    _w = np.cross(_u, _v) + 0.0
+    _readout = lk.table(
+        [
+            (
+                r"$\vec{u} \times \vec{v}$",
+                rf"$\begin{{bmatrix}} {_w[0]:g} \\ {_w[1]:g} \\ {_w[2]:g} \end{{bmatrix}}$",
+            )
+        ]
+    )
     lk.example(
         [
             r"$\vec{u} = \begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix}, \quad \vec{v} = \begin{bmatrix} -1 \\ 3 \\ 0 \end{bmatrix}$",
@@ -555,7 +584,7 @@ def _(lk, v1, v2, v3):
             > $$
             > \begin{aligned}
             > \leadsto \quad \vec{u} \times \vec{v} &= \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ 1 & 2 & 0 \\ -1 & 3 & 0 \end{bmatrix}\\[6pt]
-            > &= 0 \, \vec{e}_1 + 0 \, \vec{e}_2 + \big( 1 \cdot 3 - 2 \cdot (-1) \big) \vec{e}_3 = 5 \, \vec{e}_3 = \begin{bmatrix} 0 \\ 0 \\ 5 \end{bmatrix}
+            > &= 0 \, \vec{e}_1 + 0 \, \vec{e}_2 + \big( 1 \cdot 3 - 2 \cdot (-1) \big) \vec{e}_3 = 5 \, \vec{e}_3 = \begin{bmatrix} 0 \\ 0 \\ 5 \end{bmatrix}.
             > \end{aligned}
             > $$
             """,
@@ -569,16 +598,13 @@ def _(lk, v1, v2, v3):
             \lVert \vec{u} \times \vec{v} \rVert^2 &= 25\\[4pt]
             &= \lVert \vec{u} \rVert^2 \lVert \vec{v} \rVert^2 - (\vec{u} \cdot \vec{v})^2\\[4pt]
             &= (1 + 4)(1 + 9) - (-1 + 6)^2\\[4pt]
-            &= 50 - 25
+            &= 50 - 25.
             \end{aligned}
             $$
             """,
             lk.gap(),
-            lk.aside(
-                r"$\det \begin{bmatrix} 1 & -1 & 0 \\ 2 & 3 & 0 \\ 0 & 0 & 5 \end{bmatrix} = 1 \, (3 \cdot 5 - 0 \cdot 0) - (-1) \, (2 \cdot 5 - 0 \cdot 0) + 0 \, (2 \cdot 0 - 3 \cdot 0) = \mk{25} > 0$",
-                r"$25 = \lVert \vec{u} \times \vec{v} \rVert^2$",
-            ),
-            lk.interactive(lk.frame("L05-cross", lk.H3D), controls=[v1, v2, v3]),
+            r"$$ \det \begin{bmatrix} 1 & -1 & 0 \\ 2 & 3 & 0 \\ 0 & 0 & 5 \end{bmatrix} = 1 \, (3 \cdot 5 - 0 \cdot 0) - (-1) \, (2 \cdot 5 - 0 \cdot 0) + 0 \, (2 \cdot 0 - 3 \cdot 0) = 25 = \lVert \vec{u} \times \vec{v} \rVert^2 > 0. $$",
+            lk.interactive(lk.frame("L05-cross", lk.H3D), controls=[v1, v2, v3], readout=_readout),
         ],
         label="ex-cross",
     )
@@ -611,14 +637,17 @@ def _(lk):
     # theorem: properties of the cross-product
     lk.theorem(
         [
-            r"Given $\vec{u}, \vec{v}, \vec{w} \in \mathbb{R}^3$, $\alpha, \beta \in \mathbb{R}$",
-            lk.aside(r"> • &nbsp; $\vec{u} \times \vec{v} = -\vec{v} \times \vec{u}$", "anti-commutativity"),
-            lk.aside(
-                r"> • &nbsp; $\begin{aligned} \vec{u} \times (\alpha\vec{v} + \beta\vec{w}) &= \alpha (\vec{u} \times \vec{v}) + \beta (\vec{u} \times \vec{w})\\ (\alpha\vec{u} + \beta\vec{v}) \times \vec{w} &= \alpha (\vec{u} \times \vec{w}) + \beta (\vec{v} \times \vec{w}) \end{aligned}$",
-                "bilinearity",
-            ),
+            r"Given $\vec{u}, \vec{v}, \vec{w} \in \mathbb{R}^3$ and $\alpha, \beta \in \mathbb{R}$:",
+            r"""
+            $$
+            \begin{aligned}
+            \text{i)}\quad &\vec{u} \times \vec{v} = -\vec{v} \times \vec{u}, && (\text{anti-commutativity})\\[8pt]
+            \text{ii)}\quad &\left\{\begin{aligned} \vec{u} \times (\alpha\vec{v} + \beta\vec{w}) &= \alpha (\vec{u} \times \vec{v}) + \beta (\vec{u} \times \vec{w}), \\ (\alpha\vec{u} + \beta\vec{v}) \times \vec{w} &= \alpha (\vec{u} \times \vec{w}) + \beta (\vec{v} \times \vec{w}). \end{aligned}\right. \qquad && (\text{bilinearity})
+            \end{aligned}
+            $$
+            """,
         ],
-        title="properties of the cross-product",
+        title="Properties of the Cross-Product",
         label="thm-cross-properties",
     )
     return
@@ -663,7 +692,7 @@ def _(lk):
 
         b) Verify that every vector $\vec{y} \in P = \{ \varphi(s, t) \mid s, t \in \mathbb{R} \}$ satisfies $(\vec{y} - \vec{x}) \cdot \vec{n} = 0$
 
-        c) Write $(\vec{y} - \vec{x}) \cdot \vec{n} = 0$ as equations on $y^1, y^2, y^3$ and decide if $\vec{y} = \begin{bmatrix} 2 \\ 1 \\ 2 \end{bmatrix}$ and $\vec{y} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$ are in $P$
+        c) Write $(\vec{y} - \vec{x}) \cdot \vec{n} = 0$ as an equation in $y^1, y^2, y^3$ and decide if $\vec{y} = \begin{bmatrix} 2 \\ 1 \\ 2 \end{bmatrix}$ and $\vec{y} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$ are in $P$
         """,
         label="ex-practice-2",
     )
@@ -679,7 +708,7 @@ def _(lk):
             r"Let $A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$.",
             "a) is $A$ invertible?",
             "b) what is the volume of the parallelepiped spanned by the columns of $A$?",
-            lk.aside(r"c) is $\vec{A}_1, \vec{A}_2, \vec{A}_3$ <span class='lk-mark'>right-handed</span>?", "positively oriented"),
+            r"c) is $\vec{A}_1, \vec{A}_2, \vec{A}_3$ right-handed (positively oriented)?",
         ],
         label="ex-practice-3",
     )

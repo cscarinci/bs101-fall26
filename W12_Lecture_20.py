@@ -102,71 +102,21 @@ def _(lk):
     # recap
     lk.recap(
         r"""
-        $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ or $\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$
-
-        $C = \gamma([a, b]) \subset D$ parameterized by $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$
-
-        path integral of $f$ over $C$
-
-        $$
-        \hphantom{\int_{\vec{C}} \vec{F} \cdot d\vec{s}}\mathllap{\int_C f \, ds} = \mathrlap{\int_a^b \underbrace{f(\gamma(t))}_{\footnotesize f} \, \underbrace{\lVert \gamma'(t) \rVert \, dt}_{\footnotesize ds}},\hphantom{\int_a^b f(\gamma(t)) \, \lVert \gamma'(t) \rVert \, dt}
-        $$
-
-        line integral of $\vec{F}$ over $\vec{C}$ (oriented from $\gamma(a)$ to $\gamma(b)$)
-
-        $$
-        \hphantom{\int_{\vec{C}} \vec{F} \cdot d\vec{s}}\mathllap{\int_{\vec{C}} \vec{F} \cdot d\vec{s}} = \mathrlap{\int_a^b \underbrace{\vec{F}(\gamma(t))}_{\footnotesize \vec{F}} \cdot \underbrace{\gamma'(t) \, dt}_{\footnotesize d\vec{s}}}.\hphantom{\int_a^b f(\gamma(t)) \, \lVert \gamma'(t) \rVert \, dt}
-        $$
-
-        $\leadsto$ &nbsp; independent of parameterization: given a change of variables
-
-        > $t = \varphi(\tilde{t}) \in [a, b]$ for $\tilde{t} \in [c, d]$, $\varphi'(\tilde{t}) \neq 0$
+        For a path $\gamma : [a, b] \longrightarrow D \subseteq \mathbb{R}^3$ parameterizing $C = \gamma([a, b])$:
 
         $$
         \begin{aligned}
-        \int_c^d f(\gamma(\varphi(\tilde{t}))) \, \lVert \gamma'(\varphi(\tilde{t})) \, \varphi'(\tilde{t}) \rVert \, d\tilde{t} &= \int_a^b f(\gamma(t)) \, \lVert \gamma'(t) \rVert \, dt\\[6pt]
-        \int_c^d \vec{F}(\gamma(\varphi(\tilde{t}))) \cdot \gamma'(\varphi(\tilde{t})) \, \varphi'(\tilde{t}) \, d\tilde{t} &= \pm \int_a^b \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt,
+        \int_C f \, ds &= \int_a^b f(\gamma(t)) \, \lVert \gamma'(t) \rVert \, dt,\\[4pt]
+        \int_{\vec{C}} \vec{F} \cdot d\vec{s} &= \int_a^b \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt.
         \end{aligned}
         $$
 
-        $$
-        \begin{array}{lll}
-        {+} & \text{if } \varphi'(\tilde{t}) > 0 & (\varphi \text{ preserves orientation})\\
-        {-} & \text{if } \varphi'(\tilde{t}) < 0 & (\varphi \text{ reverses orientation}).
-        \end{array}
-        $$
-        """,
-        lk.gap(),
-        r"""
-        If $\vec{F} = \vec{\nabla} f$, then
+        $\leadsto$ &nbsp; independent of reparameterization, up to sign for $\vec{C}$ when orientation reverses
 
-        $$
-        \int_{\vec{C}} \vec{F} \cdot d\vec{s} = \int_a^b \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt = \overset{\begin{array}{c}\footnotesize\text{end}\\[-2pt]\downarrow\end{array}}{f(\gamma(b))} - \overset{\begin{array}{c}\footnotesize\text{start}\\[-2pt]\downarrow\end{array}}{f(\gamma(a))},
-        $$
-
-        only depends on the (oriented) end points of $\vec{C}$
-
-        (in particular, $\int_{\vec{C}} \vec{F} \cdot d\vec{s} = 0$ over closed curves!)
-
-        $\leadsto$ &nbsp; in this case, we call $\vec{F} = \vec{\nabla} f$ a **conservative vector field** and $f$ a **potential function** for $\vec{F}$
+        $\leadsto$ &nbsp; if $\vec{F} = \vec{\nabla} f$ is conservative, $\displaystyle\int_{\vec{C}} \vec{F} \cdot d\vec{s} = f(\gamma(b)) - f(\gamma(a))$ depends only on the end points
         """,
         title="Last time",
-        topic="Integration of functions and vector fields along 1-dimensional curves in $\\mathbb{R}^3$",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        r"Multivariable integrals in $\mathbb{R}^n$ ($n = 2$)",
-        lk.aside(
-            r"> $\leadsto$ &nbsp; to be able to define integrals of vector fields <span class='lk-mark'>over surfaces in $\mathbb{R}^3$</span>",
-            "in a few weeks …",
-        ),
-        title="In this lecture",
+        topic=r"Integration along curves in $\mathbb{R}^3$",
     )
     return
 
@@ -183,7 +133,7 @@ def _(lk):
 def _(lk):
     # module: double integrals
     # section
-    lk.section("Double integrals")
+    lk.section("Double integrals over rectangles")
     return
 
 
@@ -262,12 +212,12 @@ def _(beside, drawing, lk, n1, np):
 @app.cell(hide_code=True)
 def _(beside, bracket, lk, mo, n2, np, plane):
     # module: double integrals
-    # prose: Riemann sums in R^2
+    # definition: double integral over a rectangle
     # the rectangle R = [a, b] x [c, d], with [a, b] marked on the x axis and [c, d] on the y axis, cut into N x N
-    # small rectangles [a_i, b_i] x [c_j, d_j] with the chosen point (x_i, y_j) (blue) in each; N moves with the slider
+    # small rectangles [a_i, b_i] x [c_j, d_j] with the chosen point (x_{ij}, y_{ij}) (blue) in each; N moves with the slider
     # of the boxes beside it
-    _a, _b, _c, _d, _n = 1.0, 3.4, 0.8, 2.2, int(n2.value)
-    _fig, _ax = plane((-0.7, 4.6), (-0.6, 3.1), 3.6)
+    _a, _b, _c, _d, _n = 0.6, 2.4, 0.6, 2.6, int(n2.value)
+    _fig, _ax = plane((-0.6, 3.4), (-0.6, 3.4), 3.4)
     _ax.fill([_a, _b, _b, _a], [_c, _c, _d, _d], color=lk.LIGHT, lw=0, zorder=0)
     for _k in range(1, _n):
         _ax.plot([_a + _k * (_b - _a) / _n] * 2, [_c, _d], color=lk.BLUE, lw=0.7, zorder=1)
@@ -289,32 +239,33 @@ def _(beside, bracket, lk, mo, n2, np, plane):
     for _e, _name in ((_c, "$c$"), (_d, "$d$")):
         beside(_ax, (0, _e), 180, _name, "black", 10, 14, gap=7)
     beside(_ax, (_b, (_c + _d) / 2), 0, "$R$", lk.BLUE, 12, 14, gap=6)
-    lk.prose(
-        r"""
-        How do we integrate functions in $\mathbb{R}^2$?
+    lk.module(
+        lk.definition(
+            r"""
+            Suppose $f : R = [a, b] \times [c, d] \longrightarrow \mathbb{R}$.
 
-        Suppose $f : R = [a, b] \times [c, d] \longrightarrow \mathbb{R}$
+            > • &nbsp; divide $[a, b] = \bigcup_{i=1}^N [a_i, b_i]$ and $[c, d] = \bigcup_{j=1}^N [c_j, d_j]$
 
-        > • divide $[a, b] = \bigcup_{i=1}^N [a_i, b_i]$ and $[c, d] = \bigcup_{j=1}^N [c_j, d_j]$
+            $$
+            \begin{aligned}
+            a = a_1, \ b_1 = a_2, \ \ldots, \ b_{N-1} = a_N, \ b_N = b, &\quad b_i - a_i = \frac{b - a}{N} = \Delta x,\\
+            c = c_1, \ d_1 = c_2, \ \ldots, \ d_{N-1} = c_N, \ d_N = d, &\quad d_j - c_j = \frac{d - c}{N} = \Delta y.
+            \end{aligned}
+            $$
 
-        $$
-        \begin{aligned}
-        a = a_1, \ b_1 = a_2, \ \ldots, \ b_{N-1} = a_N, \ b_N = b, &\quad b_i - a_i = \frac{b - a}{N} = \Delta x\\
-        c = c_1, \ d_1 = c_2, \ \ldots, \ d_{N-1} = c_N, \ d_N = d, &\quad d_j - c_j = \frac{d - c}{N} = \Delta y.
-        \end{aligned}
-        $$
+            > • &nbsp; choose $(x_{ij}, y_{ij}) \in [a_i, b_i] \times [c_j, d_j]$
 
-        > • choose $(x_i, y_j) \in [a_i, b_i] \times [c_j, d_j]$
+            $$
+            \iint_R f(x, y) \, dxdy = \lim_{N \to \infty} \sum_{j=1}^N \sum_{i=1}^N f(x_{ij}, y_{ij}) \, \Delta x \, \Delta y,
+            $$
 
-        $$
-        \iint_R f(x, y) \, dxdy = \lim_{N \to \infty} \sum_{j=1}^N \sum_{i=1}^N f(x_i, y_j) \, \Delta x \, \Delta y,
-        $$
+            if limit exists for every choice $(x_{ij}, y_{ij})$ and is independent of that choice!
 
-        if limit exists for every choice $(x_i, y_j)$ and is independent of that choice!
-
-        > $\Longrightarrow$ &nbsp; $\displaystyle\iint_R f(x, y) \, dxdy =$ &nbsp; signed volume between $\mathrm{graph}(f)$ and $xy$-plane
-        """,
-        lk.interactive(mo.hstack([_fig, lk.frame("L20-boxes", lk.H3D)], justify="center", align="center", gap=2), controls=[n2]),
+            > $\Longrightarrow$ &nbsp; $\displaystyle\iint_R f(x, y) \, dxdy =$ &nbsp; signed volume between $\mathrm{graph}(f)$ and $xy$-plane
+            """,
+            label="def-double-integral",
+        ),
+        lk.prose(lk.interactive(mo.hstack([_fig, lk.frame("L20-boxes", lk.H3D)], justify="center", align="center", gap=2), controls=[n2])),
     )
     return
 
@@ -368,17 +319,47 @@ def _(lk):
     # theorem: continuous functions are integrable
     lk.theorem(
         r"""
-        If $f : R \subset \mathbb{R}^2 \longrightarrow \mathbb{R}$ is continuous, then $\iint_R f(x, y) \, dxdy$ is well-defined!
+        If $f : R = [a, b] \times [c, d] \longrightarrow \mathbb{R}$ is continuous, then $\displaystyle\iint_R f(x, y) \, dxdy$ exists.
         """,
+        title="Integrability of Continuous Functions",
         label="thm-integrable",
     )
     return
 
 
 @app.cell(hide_code=True)
+def _(lk):
+    # module: fubini
+    # section
+    lk.section("Fubini's theorem")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: fubini
+    # theorem: Fubini
+    lk.theorem(
+        r"""
+        If $f : R = [a, b] \times [c, d] \longrightarrow \mathbb{R}$ is continuous (or its discontinuities are not too bad),
+
+        $$
+        \begin{aligned}
+        \iint_R f(x, y) \, dxdy &= \int_c^d \left( \int_a^b f(x, y) \, dx \right) dy\\
+        &= \int_a^b \left( \int_c^d f(x, y) \, dy \right) dx.
+        \end{aligned}
+        $$
+        """,
+        title="Fubini's Theorem",
+        label="thm-fubini",
+    )
+    return
+
+
+@app.cell(hide_code=True)
 def _(lk, np, sy):
-    # module: double integrals
-    # scene (no visible output; the proof below shows it)
+    # module: fubini
+    # scene (no visible output; the sketch below shows it)
     # the solid between the rectangle R = [a, b] x [c, d] of the xy-plane and the graph z = f(x, y); its slice at y
     # (green) has the area A(y), and y moves with the slider
     _a, _b, _c, _d = 0.6, 2.4, 0.6, 2.6
@@ -434,44 +415,19 @@ def _(lk, np, sy):
 
 @app.cell(hide_code=True)
 def _(lk, sy):
-    # module: double integrals
-    # proof sketch
+    # module: fubini
+    # proof sketch: slicing
     lk.sketch(
         [
             r"""
             $$
-            \text{area} = A(y) = \int_a^b f(x, y) \, dx \qquad \text{vol} = \int_c^d A(y) \, dy
+            \text{area} = A(y) = \int_a^b f(x, y) \, dx, \qquad \mathrm{vol} = \int_c^d A(y) \, dy = \int_c^d \left( \int_a^b f(x, y) \, dx \right) dy.
             $$
 
-            $f(x, y)$ continuous &nbsp; $\Longrightarrow$ &nbsp; $A(y)$ continuous &nbsp; $\Longrightarrow$ &nbsp; integrable
+            $f(x, y)$ continuous &nbsp; $\Longrightarrow$ &nbsp; $A(y)$ continuous &nbsp; $\Longrightarrow$ &nbsp; integrable.
             """,
             lk.interactive(lk.frame("L20-volume", lk.H3D), controls=[sy]),
         ],
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: double integrals
-    # theorem: Fubini
-    lk.theorem(
-        [
-            lk.aside(
-                r"If $f : R = [a, b] \times [c, d] \longrightarrow \mathbb{R}$ <span class='lk-mark'>continuous</span>",
-                "also works if discontinuities<br>are not too bad!",
-            ),
-            r"""
-            $$
-            \begin{aligned}
-            \iint_R f(x, y) \, dxdy &= \int_c^d \left( \int_a^b f(x, y) \, dx \right) dy\\
-            &= \int_a^b \left( \int_c^d f(x, y) \, dy \right) dx.
-            \end{aligned}
-            $$
-            """,
-        ],
-        title="Fubini",
-        label="thm-fubini",
     )
     return
 
@@ -488,9 +444,9 @@ def _(lk):
         \begin{aligned}
         &\begin{aligned}
         \int_0^3 \left( \int_0^2 (x^2 + y) \, dx \right) dy &= \int_0^3 \left( \frac{x^3}{3} + xy \right) \Bigg|_{x=0}^{x=2} dy\\
-        &= \int_0^3 \left( \frac{8}{3} + 2y \right) dy = 8 + 9 = 17\\[10pt]
+        &= \int_0^3 \left( \frac{8}{3} + 2y \right) dy = 8 + 9 = 17,\\[10pt]
         \int_0^2 \left( \int_0^3 (x^2 + y) \, dy \right) dx &= \int_0^2 \left( x^2 y + \frac{y^2}{2} \right) \Bigg|_{y=0}^{y=3} dx\\
-        &= \int_0^2 \left( 3x^2 + \frac{9}{2} \right) dx = 8 + 9 = 17
+        &= \int_0^2 \left( 3x^2 + \frac{9}{2} \right) dx = 8 + 9 = 17,
         \end{aligned}\\[6pt]
         &\Longrightarrow\quad \iint_R f(x, y) \, dxdy = 17.
         \end{aligned}
@@ -502,17 +458,20 @@ def _(lk):
 
 @app.cell(hide_code=True)
 def _(lk):
-    # module: double integrals
+    # module: fubini
     # consequence: order of integration, and more general regions
     lk.prose(
-        r"""
-        $\leadsto$ &nbsp; double integrals *over rectangles* = iterated integrals over intervals<br>are independent of the order of integration!
-        """,
-        lk.aside(
-            r"$\leadsto$ &nbsp; how about <span class='lk-mark'>more general regions</span>?",
-            "how to describe them?<br>how to integrate over them?",
-        ),
+        r"$\leadsto$ &nbsp; double integrals *over rectangles* equal iterated integrals over intervals and are independent of the order of integration!",
+        r"$\leadsto$ &nbsp; how about more general regions: how do we describe them, and how do we integrate over them?",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: simple regions
+    # section
+    lk.section("Double integrals over simple regions")
     return
 
 
@@ -579,7 +538,7 @@ def _(beside, bracket, lk, mo, np, plane):
                 D = \left\lbrace (x, y) \in \mathbb{R}^2 \mid a \le x \le b, \ \varphi_1(x) \le y \le \varphi_2(x) \right\rbrace,
                 $$
 
-                for continuous functions $\varphi_1, \varphi_2 : [a, b] \longrightarrow \mathbb{R}$
+                for continuous functions $\varphi_1, \varphi_2 : [a, b] \longrightarrow \mathbb{R}$.
                 """,
                 lk.gap(),
                 r"""
@@ -589,8 +548,10 @@ def _(beside, bracket, lk, mo, np, plane):
                 D = \left\lbrace (x, y) \in \mathbb{R}^2 \mid c \le y \le d, \ \psi_1(y) \le x \le \psi_2(y) \right\rbrace,
                 $$
 
-                for continuous functions $\psi_1, \psi_2 : [c, d] \longrightarrow \mathbb{R}$
+                for continuous functions $\psi_1, \psi_2 : [c, d] \longrightarrow \mathbb{R}$.
                 """,
+                lk.gap(),
+                r"A region $D$ is called **simple** if it is both $y$-simple and $x$-simple.",
             ],
             label="def-simple",
         ),
@@ -607,30 +568,28 @@ def _(lk):
         r"""
         Integration over $y$-simple / $x$-simple regions:
 
-        Given $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ continuous over $D$ $y$-simple
+        Given $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ continuous over a $y$-simple region $D$,
 
-        > $\leadsto$ &nbsp; take $R = [a, b] \times [\overbrace{c}^{\footnotesize\min\limits_{[a, b]}(\varphi_1)}, \underbrace{d}_{\footnotesize\max\limits_{[a, b]}(\varphi_2)}] \supseteq D$
+        > $\leadsto$ &nbsp; take $R = [a, b] \times [\overbrace{c}^{\mathclap{\footnotesize\min\limits_{[a, b]}(\varphi_1)}}, \underbrace{d}_{\mathclap{\footnotesize\max\limits_{[a, b]}(\varphi_2)}}] \supseteq D$,
 
         > $\leadsto$ &nbsp; define $f^* : R \longrightarrow \mathbb{R}$ via
-        """,
-        lk.aside(
-            r"""
-            > > $\mk{f^*(x, y)} = \begin{cases}
-            f(x, y), & \text{if } (x, y) \in D,\\
-            0, & \text{if } (x, y) \notin D
-            \end{cases}$
-            """,
-            "discontinuous, but<br>Fubini still works!",
-        ),
-        r"""
+
+        $$
+        f^*(x, y) = \begin{cases}
+        f(x, y), & \text{if } (x, y) \in D,\\
+        0, & \text{if } (x, y) \notin D,
+        \end{cases}
+        \qquad (\text{$f^*$ discontinuous, but Fubini still works})
+        $$
+
         $$
         \begin{aligned}
         \leadsto \quad \iint_D f(x, y) \, dxdy &= \iint_R f^*(x, y) \, dxdy\\[4pt]
-        &= \int_a^b \left( \int_c^d f^*(x, y) \, dy \right) dx = \int_a^b \left( \int_{\varphi_1(x)}^{\varphi_2(x)} f(x, y) \, dy \right) dx
+        &= \int_a^b \left( \int_c^d f^*(x, y) \, dy \right) dx = \int_a^b \left( \int_{\varphi_1(x)}^{\varphi_2(x)} f(x, y) \, dy \right) dx.
         \end{aligned}
         $$
 
-        Similarly, if $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ continuous over $D$ $x$-simple
+        Similarly, if $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ is continuous over an $x$-simple region $D$,
 
         $$
         \iint_D f(x, y) \, dxdy = \int_c^d \left( \int_{\psi_1(y)}^{\psi_2(y)} f(x, y) \, dx \right) dy.
@@ -655,9 +614,12 @@ def _(beside, lk, parabola, xs):
     lk.example(
         [
             r"""
-            $D = \left\lbrace (x, y) \mid x^2 \le y \le 1 \right\rbrace$
-
-            $\phantom{D} = \left\lbrace (x, y) \mid -1 \le x \le 1, \ x^2 \le y \le 1 \right\rbrace$
+            $$
+            \begin{aligned}
+            D &= \left\lbrace (x, y) \mid x^2 \le y \le 1 \right\rbrace \\
+            &= \left\lbrace (x, y) \mid -1 \le x \le 1, \ x^2 \le y \le 1 \right\rbrace
+            \end{aligned}
+            $$
 
             > $\leadsto$ &nbsp; $y$-simple!
 
@@ -666,7 +628,7 @@ def _(beside, lk, parabola, xs):
             \Longrightarrow \quad \iint_D (xy - 2y) \, dxdy &= \int_{-1}^1 \left( \int_{x^2}^1 (xy - 2y) \, dy \right) dx\\
             &= \int_{-1}^1 \left( x \, \frac{y^2}{2} - y^2 \, \Bigg|_{y=x^2}^{y=1} \right) dx\\
             &= \int_{-1}^1 \left( \frac{x}{2} - 1 - \frac{x^5}{2} + x^4 \right) dx\\
-            &= \left( \frac{x^2}{4} - x - \frac{x^6}{12} + \frac{x^5}{5} \right) \Bigg|_{x=-1}^{x=1} = -2 + \frac{2}{5} = -8/5
+            &= \left( \frac{x^2}{4} - x - \frac{x^6}{12} + \frac{x^5}{5} \right) \Bigg|_{x=-1}^{x=1} = -2 + \frac{2}{5} = -8/5.
             \end{aligned}
             $$
             """,
@@ -687,7 +649,7 @@ def _(beside, lk, math, parabola, ys):
     _ax.plot([-_r, _r], [_y, _y], color=lk.GREEN, lw=1.8)
     for _x in (-_r, 0, _r):
         _ax.plot(_x, _y, "o", color=lk.GREEN, ms=4.5, zorder=6)
-    beside(_ax, (-_r, _y), 180, "$y$", lk.GREEN, 10, 14, gap=6)
+    beside(_ax, (0, _y), 135, "$y$", lk.GREEN, 10, 14, gap=5)
     lk.example(
         [
             r"""
@@ -700,7 +662,7 @@ def _(beside, lk, math, parabola, ys):
             \Longrightarrow \quad \iint_D (xy - 2y) \, dxdy &= \int_0^1 \left( \int_{-\sqrt{y}}^{\sqrt{y}} (xy - 2y) \, dx \right) dy\\
             &= \int_0^1 \left( \frac{x^2 y}{2} - 2xy \, \Bigg|_{x=-\sqrt{y}}^{x=\sqrt{y}} \right) dy\\
             &= \int_0^1 -4 \sqrt{y} \, y \, dy\\
-            &= \int_0^1 -4 (y)^{3/2} \, dy = -4 \, \frac{2}{5} \, y^{5/2} \, \Bigg|_{y=0}^{y=1} = -8/5
+            &= \int_0^1 -4 (y)^{3/2} \, dy = -4 \, \frac{2}{5} \, y^{5/2} \, \Bigg|_{y=0}^{y=1} = -8/5.
             \end{aligned}
             $$
             """,
@@ -713,23 +675,16 @@ def _(beside, lk, math, parabola, ys):
 @app.cell(hide_code=True)
 def _(lk):
     # module: simple regions
-    # consequence: simple regions
-    lk.prose(r"$\leadsto$ &nbsp; $D$ is called **simple** if it is both $y$-simple and $x$-simple")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: simple regions
     # theorem: mean value
     lk.theorem(
         r"""
-        If $D$ is $y$-simple or $x$-simple and $f : D \longrightarrow \mathbb{R}$ is continuous,<br>then there exists $(x_0, y_0) \in D$ such that
+        If $D$ is $y$-simple or $x$-simple and $f : D \longrightarrow \mathbb{R}$ is continuous, then there exists $(x_0, y_0) \in D$ such that
 
         $$
-        \iint_D f(x, y) \, dxdy = f(x_0, y_0) \underbrace{\iint_D dxdy}_{\footnotesize \text{area of } D}.
+        \iint_D f(x, y) \, dxdy = f(x_0, y_0) \underbrace{\iint_D dxdy}_{\mathclap{\footnotesize \text{area of } D}}.
         $$
         """,
+        title="Mean Value Theorem for Double Integrals",
         label="thm-mean-value",
     )
     return

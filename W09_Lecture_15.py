@@ -63,7 +63,7 @@ def _(lk):
     bp1 = lk.slider(-0.3, 1.3, step=0.05, value=0.6, label="$p^1$")
     bp2 = lk.slider(-0.3, 1.3, step=0.05, value=0.8, label="$p^2$")
     br = lk.slider(0.05, 0.4, step=0.05, value=0.2, label="$r$")
-    st = lk.slider(0, 24, step=1, value=4, label="$k$")
+    st = lk.slider(0, 24, step=1, value=4, label=r"$t = k\pi/12$, $k$")
     pt = lk.slider(-1, 1, step=0.05, value=-0.6, label="$t$")
     return bp1, bp2, br, ga1, ga2, gx, pt, st
 
@@ -73,105 +73,19 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        "Local extrema via 2nd derivative test",
-        lk.gap(),
-        r"If $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is $C^2$-smooth at a critical point $\vec{x} = \vec{a}$ &nbsp; $\big( \vec{\nabla} f(\vec{a}) = \vec{0} \big)$",
-        lk.aside(
-            r"> • &nbsp; if $Hf(\vec{a})$ is <span class='lk-mark'>negative definite</span>, then $\vec{a}$ is local max",
-            r"$\det Hf(\vec{a}) > 0$ and $\dfrac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{a}) < 0$",
-        ),
-        lk.aside(
-            r"> • &nbsp; if $Hf(\vec{a})$ is <span class='lk-mark'>positive definite</span>, then $\vec{a}$ is local min",
-            r"$\det Hf(\vec{a}) > 0$ and $\dfrac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{a}) > 0$",
-        ),
-        lk.aside(
-            r"> • &nbsp; if $Hf(\vec{a})$ is <span class='lk-mark'>indefinite</span>, then $\vec{a}$ is a saddle point",
-            r"$\det Hf(\vec{a}) < 0$",
-        ),
-        lk.aside(
-            r"> • &nbsp; if $Hf(\vec{a})$ is <span class='lk-mark'>degenerate</span>, we <span class='lk-mark'>need more info</span>",
-            r"$\det Hf(\vec{a}) = 0$",
+        r"If $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is $C^2$-smooth at a critical point $\vec{a}$ with $\vec{\nabla} f(\vec{a}) = \vec{0}$, we classify the Hessian $Hf(\vec{a})$:",
+        lk.rows(
+            [
+                (r"•", r"negative definite:", r"$\det Hf(\vec{a}) > 0,\ \tfrac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{a}) < 0$", r"$\Longrightarrow$", r"$\vec{a}$ is a local max."),
+                (r"•", r"positive definite:", r"$\det Hf(\vec{a}) > 0,\ \tfrac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{a}) > 0$", r"$\Longrightarrow$", r"$\vec{a}$ is a local min."),
+                (r"•", r"indefinite:", r"$\det Hf(\vec{a}) < 0$", r"$\Longrightarrow$", r"$\vec{a}$ is a saddle point."),
+                (r"•", r"degenerate:", r"$\det Hf(\vec{a}) = 0$", r"$\Longrightarrow$", r"inconclusive."),
+            ],
+            indent=1,
         ),
         title="Last time",
+        topic="Local extrema via the second derivative test",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk, np):
-    # module: recap
-    # figure scene: graph of the example
-    def _f(x1, x2):
-        return x1**2 * np.exp(-(x1**2)) + x2**2
-
-    _L, _W = 2.2, 0.7
-    _u1, _u2 = np.meshgrid(np.linspace(-_L, _L, 89), np.linspace(-_W, _W, 29), indexing="ij")
-    _s1, _s2 = np.linspace(-_L, _L, 177), np.linspace(-_W, _W, 57)
-    _edges = [(_s1, np.full_like(_s1, _k), _f(_s1, _k), lk.BLUE, 1.4) for _k in (-_W, _W)]
-    _edges += [(np.full_like(_s2, _k), _s2, _f(_k, _s2), lk.BLUE, 1.4) for _k in (-_L, _L)]
-    lk.turntable(
-        -70,
-        42,
-        "graph of f with its two saddle points and its global minimum",
-        [
-            lk.panel(
-                1.0,
-                surfaces=[lk.sheet(_u1, _u2, _f(_u1, _u2), wire=[(0, 8, lk.BLUE, 0.6), (1, 4, lk.BLUE, 0.6)])],
-                lines=_edges + [(_s1, 0 * _s1, _f(_s1, 0), lk.BLUE, 2.0)],
-                points=[((-1, 0, _f(-1, 0)), lk.ORANGE), ((1, 0, _f(1, 0)), lk.ORANGE), ((0, 0, 0), lk.GREEN)],
-                axes=[((-2.35, 0, 0), (2.6, 0, 0), "x^1", -60), ((0, 0, 0), (0, 1.6, 0), "x^2", 0), ((0, 0, 0), (0, 0, 1.15), "y", 90)],
-                texts=[((-1, 0, _f(-1, 0)), r"\vec{a}", "black", 90, 7), ((1, 0, _f(1, 0)), r"\vec{b}", "black", 90, 7), ((0, 0, 0), r"\vec{0}", "black", 30, 12)],                box=((-2.3, 2.3), (-0.75, 0.75), (0, 0.9)),
-            )
-        ],
-        height=lk.H3D,
-        width=500,
-        key="L15-hess",
-        apart=True,
-        zoom=1.5,
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # example: second derivative test
-    lk.example(
-        [
-            r"""
-            $f\Big( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \Big) = (x^1)^2 e^{-(x^1)^2} + (x^2)^2$
-
-            > $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} 2x^1 e^{-(x^1)^2} - 2(x^1)^3 e^{-(x^1)^2} \\ 2x^2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$
-
-            > > $\Longleftrightarrow$ &nbsp; $x^2 = 0$, &nbsp; $x^1 \big( 1 - (x^1)^2 \big) e^{-(x^1)^2} = 0$
-
-            > > $\Longleftrightarrow$ &nbsp; $x^2 = 0$, &nbsp; $x^1 \in \{ -1, 0, 1 \}$
-
-            > $Hf(\vec{x}) = \begin{bmatrix} \big( 4(x^1)^4 - 10(x^1)^2 + 2 \big) e^{-(x^1)^2} & 0 \\ 0 & 2 \end{bmatrix}$
-            """,
-            lk.aside(
-                r"> at $\vec{a} = \begin{bmatrix} -1 \\ 0 \end{bmatrix}$ and $\vec{b} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$: &nbsp; $Hf(\vec{a}) = Hf(\vec{b}) = \begin{bmatrix} -4e^{-1} & 0 \\ 0 & 2 \end{bmatrix}$",
-                r"indefinite $\Longrightarrow$ saddle",
-            ),
-            lk.aside(
-                r"> at $\vec{0} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$: &nbsp; $Hf(\vec{0}) = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}$",
-                r"positive definite $\Longrightarrow$ minimum",
-            ),
-            r"""
-            $\leadsto$ &nbsp; global minimum: &nbsp; $f(\vec{0}) = 0 < f(\vec{x}) \quad \forall \, \vec{x} \neq \vec{0}$
-            """,
-            lk.figure(lk.frame("L15-hess", lk.H3D, width=500)),
-        ],
-        label="ex-hessian",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals("Global extrema", title="In this lecture")
     return
 
 
@@ -187,7 +101,7 @@ def _(lk):
 def _(lk):
     # module: global extrema
     # section
-    lk.section("Global extrema on closed and bounded domains")
+    lk.section("Global extrema")
     return
 
 
@@ -202,13 +116,13 @@ def _(lk):
         > • &nbsp; a **global maximum** of $f$ if
 
         $$
-        f(\vec{x}) \leqslant f(\vec{a}) \qquad \forall \, \vec{x} \in D.
+        f(\vec{x}) \le f(\vec{a}) \qquad \forall \, \vec{x} \in D.
         $$
 
         > • &nbsp; a **global minimum** of $f$ if
 
         $$
-        f(\vec{x}) \geqslant f(\vec{a}) \qquad \forall \, \vec{x} \in D.
+        f(\vec{x}) \ge f(\vec{a}) \qquad \forall \, \vec{x} \in D.
         $$
         """,
         label="def-global",
@@ -274,7 +188,7 @@ def _(ga1, ga2, gx, lk, np):
                     ((0.5, 1, _f(0.5, 1)), r"y = g(\vec{x})", lk.BLUE, 40, 10),
                     ((_R * np.cos(-2.1), _R * np.sin(-2.1), _R**2), r"y = f(\vec{x})", "#6b6b6b", 150, 6),
                     ((1, 0.5, 0), "D", lk.BLUE, -120, 6),
-                    ((1, 1, 2), r"g\left( \begin{bmatrix} 1 \\ 1 \end{bmatrix} \right) = 2", "black", 100, 10),
+                    ((1, 1, 2), r"g(1, 1) = 2", "black", 100, 10),
                 ],
             )
         ],
@@ -317,20 +231,20 @@ def _(BOX, Figure, cross_axes, ga1, ga2, gx, lk, mo, tip_label):
     _ax.text(1.1, 0.5, "$D$", ha="left", va="center", color=lk.BLUE, fontsize=13)
     tip_label(_ax, _a, 0, r"$\vec{a}$", "black", r=5)
     tip_label(_ax, _x, 180, r"$\vec{x}$", "black", r=5)
+    _ga = _a[0] ** 2 + _a[1] ** 2
+    _gx = _x[0] ** 2 + _x[1] ** 2
     lk.example(
         [
             r"""
-            $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $f\Big( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \Big) = (x^1)^2 + (x^2)^2$
+            $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $f(x^1, x^2) = (x^1)^2 + (x^2)^2$
 
-            > $\Longrightarrow$ &nbsp; $\begin{bmatrix} 0 \\ 0 \end{bmatrix}$ is global minimum and there is no global maximum
+            > $\Longrightarrow$ &nbsp; $(0, 0)$ is the global minimum and there is no global maximum
             """,
             lk.gap(),
             r"""
-            $g : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $g\Big( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \Big) = (x^1)^2 + (x^2)^2$ &nbsp; for $D = \Big\{ \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \in \mathbb{R}^2 \;\Big|\; 0 < x^1 \leqslant 1, \ 0 < x^2 \leqslant 1 \Big\}$
+            $g : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $g(x^1, x^2) = (x^1)^2 + (x^2)^2$ &nbsp; for $D = \{ (x^1, x^2) \in \mathbb{R}^2 \mid 0 < x^1 \le 1, \ 0 < x^2 \le 1 \}$
 
-            > $\Longrightarrow$ &nbsp; there is no global minimum
-
-            > <span class="lk-ghost">$\Longrightarrow$ &nbsp;</span>$\begin{bmatrix} 1 \\ 1 \end{bmatrix}$ is the global maximum!
+            > $\Longrightarrow$ &nbsp; there is no global minimum, and $(1, 1)$ is the global maximum!
             """,
             lk.gap(),
             r"""
@@ -344,12 +258,31 @@ def _(BOX, Figure, cross_axes, ga1, ga2, gx, lk, mo, tip_label):
 
             > • &nbsp; if $a^2 = 1$, can make $g(\vec{x}) > g(\vec{a})$ moving right, unless $a^1 = 1$
 
-            > > $\Longrightarrow$ &nbsp; $\vec{a} = \begin{bmatrix} 1 \\ 1 \end{bmatrix} \in D$ is the maximum!
+            > • &nbsp; if $a^1 = 1$, can make $g(\vec{x}) > g(\vec{a})$ moving up, unless $a^2 = 1$
+
+            > > $\Longrightarrow$ &nbsp; $\vec{a} = (1, 1) \in D$ is the global maximum!
             """,
-            lk.interactive(mo.Html('<div class="lk-pair">' f'<div>{mo.as_html(_fig).text}</div><div class="lk-pair-3d">{lk.frame("L15-g", lk.H3D, width=420).text}</div></div>'), controls=[ga1, ga2, gx]),
+            lk.interactive(
+                mo.Html('<div class="lk-pair">' f'<div>{lk.svg(_fig)}</div><div class="lk-pair-3d">{lk.frame("L15-g", lk.H3D, width=420).text}</div></div>'),
+                controls=[ga1, ga2, gx],
+                readout=lk.table(
+                    [
+                        (r"$g(\vec{a})$", f"${_ga:.3f}$"),
+                        (r"$g(\vec{x})$", f"${_gx:.3f}$"),
+                    ]
+                ),
+            ),
         ],
         label="ex-f-g",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: domains
+    # section
+    lk.section("Closed and bounded domains")
     return
 
 
@@ -395,7 +328,7 @@ def _(BOX, Figure, cross_axes, lk, np):
 
             > $\Longleftrightarrow$ &nbsp; it is contained in some ball of finite radius
 
-            > $\Longleftrightarrow$ &nbsp; there exists $B(\vec{0}, r) \supseteq D$
+            > $\Longleftrightarrow$ &nbsp; there exists $r > 0$ such that $D \subseteq B(\vec{0}, r)$
 
             $D \subseteq \mathbb{R}^2$ is **unbounded** if it cannot be contained in any ball of finite radius
             """,
@@ -404,9 +337,9 @@ def _(BOX, Figure, cross_axes, lk, np):
         lk.example(
             [
                 r"""
-            $D = \{ 0 \leqslant x^1 \leqslant a, \ 0 \leqslant x^2 \leqslant b \}$ is bounded: &nbsp; $B(\vec{0}, r) \supseteq D$ for $r^2 > a^2 + b^2$
+            $D = \{ 0 \le x^1 \le a, \ 0 \le x^2 \le b \}$ is bounded: &nbsp; $D \subseteq B(\vec{0}, r)$ for $r^2 > a^2 + b^2$
 
-            $D = \{ -\infty < x^1 < +\infty, \ a \leqslant x^2 \leqslant b \}$ is unbounded
+            $D = \{ -\infty < x^1 < +\infty, \ a \le x^2 \le b \}$ is unbounded
             """,
                 lk.figure(_fig),
             ],
@@ -463,20 +396,20 @@ def _(Figure, bp1, bp2, br, cross_axes, lk, math, np, tip_label):
             r"""
             Given $D \subseteq \mathbb{R}^2$, the **boundary** of $D$ is the set $\mathrm{Bd}(D)$ of points $\vec{a} \in \mathbb{R}^2$ such that
 
-            > any ball centered at $\vec{a}$ contains both points in $D$ *and* points not in $D$
+            > every open ball $B(\vec{a}, r)$ centered at $\vec{a}$ contains both points in $D$ *and* points not in $D$
             """,
             label="def-boundary",
         ),
         lk.example(
             [
                 r"""
-                $D = \{ -\infty < x^1 < +\infty, \ a \leqslant x^2 \leqslant b \}$
+                $D = \{ -\infty < x^1 < +\infty, \ a \le x^2 \le b \}$
 
                 > $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D) = \{ x^2 = a \} \cup \{ x^2 = b \}$
 
-                $D = \{ x^1 \geqslant 0, \ x^2 \geqslant 0, \ (x^1)^2 + (x^2)^2 < 1 \}$
+                $D = \{ x^1 \ge 0, \ x^2 \ge 0, \ (x^1)^2 + (x^2)^2 < 1 \}$
 
-                > $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D) = \{ x^1 \geqslant 0, \ x^2 \geqslant 0, \ (x^1)^2 + (x^2)^2 = 1 \} \cup \{ 0 \leqslant x^1 \leqslant 1, \ x^2 = 0 \} \cup \{ x^1 = 0, \ 0 \leqslant x^2 \leqslant 1 \}$
+                > $\Longrightarrow$ &nbsp; $\mathrm{Bd}(D) = \{ x^1 \ge 0, \ x^2 \ge 0, \ (x^1)^2 + (x^2)^2 = 1 \} \cup \{ 0 \le x^1 \le 1, \ x^2 = 0 \} \cup \{ x^1 = 0, \ 0 \le x^2 \le 1 \}$
                 """,
                 lk.interactive(
                     _fig,
@@ -529,18 +462,14 @@ def _(BOX, Figure, cross_axes, lk, np):
     _panels[0].plot(_a + 0.16 * np.cos(_t), _c + 0.16 * np.sin(_t), color=lk.RED, lw=1.0, zorder=2)
     lk.module(
         lk.definition(
-            r"A set $D \subseteq \mathbb{R}^2$ is called **closed** if it contains all of its boundary &nbsp; $\mathrm{Bd}(D) \subset D$.",
+            r"A set $D \subseteq \mathbb{R}^2$ is called **closed** if it contains all of its boundary: &nbsp; $\mathrm{Bd}(D) \subseteq D$.",
             label="def-closed",
         ),
         lk.example(
             [
-                r"""
-            $D = \{ a < x^1 < b, \ c < x^2 < d \}$ is not closed!
-
-            > $\begin{bmatrix} a \\ c \end{bmatrix} \in \mathrm{Bd}(D)$, but $\begin{bmatrix} a \\ c \end{bmatrix} \notin D$ &nbsp; (one missing point is enough!)
-
-            $D = \{ a \leqslant x^1 \leqslant b, \ c \leqslant x^2 \leqslant d \}$ is closed!
-            """,
+                r"$D = \{ a < x^1 < b, \ c < x^2 < d \}$ is not closed!",
+                r"> $(a, c) \in \mathrm{Bd}(D)$, &nbsp; but $(a, c) \notin D$: even one missing boundary point is enough!",
+                r"$D = \{ a \le x^1 \le b, \ c \le x^2 \le d \}$ is closed!",
                 lk.figure(_fig),
             ],
             label="ex-closed",
@@ -555,8 +484,9 @@ def _(lk):
     # theorem: extreme value theorem
     lk.theorem(
         r"""
-        If $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ is continuous over a closed and bounded domain $D$,<br>then $f$ must have both points of global maximum and global minimum!
+        If $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ is continuous over a closed and bounded domain $D$,<br>then $f$ must have both a global maximum and a global minimum on $D$.
         """,
+        title="Extreme Value Theorem",
         label="thm-extreme-value",
     )
     return
@@ -589,19 +519,13 @@ def _(Figure, cross_axes, lk):
     _ax.plot(0, 0, "o", color=lk.GREEN, ms=6, zorder=5)
     _ax.plot(1, 1, "o", color=lk.RED, ms=6, zorder=5)
     _ax.text(0.5, 0.5, r"$\bar{D}$", color=lk.BLUE, fontsize=13, ha="center", va="center")
-    _ax.text(0.06, -0.06, r"$h\left(\genfrac{[}{]}{0}{0}{0}{0}\right) = 0$", color="black", fontsize=12, ha="left", va="top")
-    _ax.text(1.06, 1.04, r"$h\left(\genfrac{[}{]}{0}{0}{1}{1}\right) = 2$", color="black", fontsize=12, ha="left", va="bottom")
+    _ax.text(0.06, -0.06, r"$h(0, 0) = 0$", color="black", fontsize=12, ha="left", va="top")
+    _ax.text(1.06, 1.04, r"$h(1, 1) = 2$", color="black", fontsize=12, ha="left", va="bottom")
     lk.remark(
         [
-            lk.aside(
-                r"$f\Big( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \Big) = (x^1)^2 + (x^2)^2$ over $\mathbb{R}^2$ has no global maximum",
-                r"$\mathbb{R}^2$ is unbounded",
-            ),
-            lk.aside(
-                r"$g\Big( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \Big) = (x^1)^2 + (x^2)^2$ over $D = (0, 1] \times (0, 1]$ has no global minimum",
-                r"$D$ is not closed",
-            ),
-            r"$h\Big( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \Big) = (x^1)^2 + (x^2)^2$ over $\bar{D} = [0, 1] \times [0, 1]$ has both global extrema!",
+            r"• &nbsp; $f(x^1, x^2) = (x^1)^2 + (x^2)^2$ over $\mathbb{R}^2$ has no global maximum, because $\mathbb{R}^2$ is unbounded.",
+            r"• &nbsp; $g(x^1, x^2) = (x^1)^2 + (x^2)^2$ over $D = (0, 1] \times (0, 1]$ has no global minimum, because $D$ is not closed.",
+            r"• &nbsp; $h(x^1, x^2) = (x^1)^2 + (x^2)^2$ over $\bar{D} = [0, 1] \times [0, 1]$ has both global extrema!",
             lk.figure(_fig),
         ]
     )
@@ -614,28 +538,26 @@ def _(lk):
     # prose: where can the global extrema be?
     lk.prose(
         r"""
-        Suppose $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ is continuous over a closed bounded domain $D$.
+        Suppose $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ is continuous over a closed and bounded domain $D$.
 
         How can we find the global extrema?
         """,
         lk.gap(),
         r"""
-        If $\vec{a} \in D$ is global extremum:
+        If $\vec{a} \in D$ is a global extremum:
 
-        > • &nbsp; $\vec{a} \in \mathrm{Bd}(D) \subset D$
+        > • &nbsp; $\vec{a} \in \mathrm{Bd}(D) \subseteq D$
 
         or
 
-        > • &nbsp; $\vec{a} \notin \mathrm{Bd}(D) \subset D$
+        > • &nbsp; $\vec{a} \in D \setminus \mathrm{Bd}(D)$
 
-        > > $\Longrightarrow$ &nbsp; there is some open ball $B(\vec{a}, r)$ which only contains points of $D$
-
-        > > $\Longrightarrow$ &nbsp; there exists $B(\vec{a}, r) \subset D$ with
+        > > $\Longrightarrow$ &nbsp; there is an open ball $B(\vec{a}, r) \subseteq D$ with
         """,
-        lk.aside(r"> > > $f(\vec{x}) \leqslant f(\vec{a}) \quad \forall \, \vec{x} \in B(\vec{a}, r)$", r"$\vec{a}$ is local maximum"),
+        r"> > > $f(\vec{x}) \le f(\vec{a}) \quad \forall \, \vec{x} \in B(\vec{a}, r)$, &nbsp; so $\vec{a}$ is a local maximum,",
         r"> > or",
-        lk.aside(r"> > > $f(\vec{x}) \geqslant f(\vec{a}) \quad \forall \, \vec{x} \in B(\vec{a}, r)$", r"$\vec{a}$ is local minimum"),
-        r"$\Longrightarrow$ &nbsp; for differentiable functions defined over closed and bounded domains we get a well-defined strategy to find global extrema!",
+        r"> > > $f(\vec{x}) \ge f(\vec{a}) \quad \forall \, \vec{x} \in B(\vec{a}, r)$, &nbsp; so $\vec{a}$ is a local minimum.",
+        r"$\Longrightarrow$ &nbsp; for functions differentiable on $D \setminus \mathrm{Bd}(D)$, we get a clear strategy to find global extrema!",
     )
     return
 
@@ -653,12 +575,9 @@ def _(lk):
     # module: strategy
     # prose: strategy
     lk.prose(
-        lk.aside(r"1\. &nbsp; find critical points on the <span class='lk-mark'>interior</span> $D - \mathrm{Bd}(D)$", "not on the boundary"),
-        lk.aside(
-            r"2\. &nbsp; find <span class='lk-mark'>global extrema in $\mathrm{Bd}(D)$</span>",
-            r"optimization problem in lower dimension<br>$\Longrightarrow$ easier once the boundary is parameterized",
-        ),
-        r"3\. &nbsp; compare the values of all candidate points",
+        r"1\. &nbsp; find critical points on the interior $D \setminus \mathrm{Bd}(D)$, not on the boundary;",
+        r"2\. &nbsp; find global extrema on $\mathrm{Bd}(D)$, which reduces to optimization in lower dimension once $\mathrm{Bd}(D)$ is parameterized;",
+        r"3\. &nbsp; compare the values of $f$ at all candidate points.",
     )
     return
 
@@ -760,33 +679,28 @@ def _(BOX, Figure, cross_axes, lk, math, np, st, tip_label):
     lk.example(
         [
             r"""
-            $f\Big( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \Big) = (x^1)^2 + (x^2)^2 - 2x^1$ &nbsp; on &nbsp; $D = \{ (x^1)^2 + (x^2)^2 \leqslant 4 \}$
-            """,
-            lk.aside(
-                r"> $\mathrm{Bd}(D) = \{ (x^1)^2 + (x^2)^2 = 4 \} = \mk{\Big\{ \begin{bmatrix} 2\cos(t) \\ 2\sin(t) \end{bmatrix} \;\Big|\; t \in [0, 2\pi] \Big\}}$",
-                r"parameterization of $\mathrm{Bd}(D)$",
-            ),
-            r"""
-            > $D - \mathrm{Bd}(D) = \{ (x^1)^2 + (x^2)^2 < 4 \}$
+            $f(x^1, x^2) = (x^1)^2 + (x^2)^2 - 2x^1$ &nbsp; on &nbsp; $D = \{ (x^1)^2 + (x^2)^2 \le 4 \}$
+
+            > $\mathrm{Bd}(D) = \{ (x^1)^2 + (x^2)^2 = 4 \}$, &nbsp; parameterized by $\gamma(t) = (2\cos(t), 2\sin(t))$ for $t \in [0, 2\pi)$
+
+            > $D \setminus \mathrm{Bd}(D) = \{ (x^1)^2 + (x^2)^2 < 4 \}$
             """,
             lk.gap(),
-            "1\\. &nbsp; Critical points in $D - \\mathrm{Bd}(D)$",
-            lk.aside(
-                r"> $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} 2x^1 - 2 \\ 2x^2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ &nbsp; $\Longleftrightarrow$ &nbsp; $\begin{bmatrix} x^1 \\ x^2 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \mk{\vec{a}}$",
-                "interior candidate for global extremum",
-            ),
+            r"""
+            1\. &nbsp; Critical points in $D \setminus \mathrm{Bd}(D)$
+
+            > $\vec{\nabla} f(x^1, x^2) = \begin{bmatrix} 2x^1 - 2 \\ 2x^2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ &nbsp; $\Longleftrightarrow$ &nbsp; $\vec{a} = (1, 0)$ &nbsp; (interior candidate)
+            """,
             lk.gap(),
             r"""
             2\. &nbsp; Restrict $f$ to $\mathrm{Bd}(D)$
 
-            > $f\Big( \begin{bmatrix} 2\cos(t) \\ 2\sin(t) \end{bmatrix} \Big) = 4 - 4\cos(t) = g(t)$
+            > $g(t) = f(\gamma(t)) = f(2\cos(t), 2\sin(t)) = 4 - 4\cos(t)$, &nbsp; $t \in [0, 2\pi)$
 
             > > $\leadsto$ &nbsp; $g'(t) = 4\sin(t) = 0$ &nbsp; $\Longleftrightarrow$ &nbsp; $t = 0$ or $t = \pi$
+
+            > > > $\Longrightarrow$ &nbsp; boundary candidates $\vec{b} = \gamma(0) = (2, 0)$, &emsp; $\vec{c} = \gamma(\pi) = (-2, 0)$
             """,
-            lk.aside(
-                r"> > > $\Longrightarrow$ &nbsp; $\begin{cases} \mk{\vec{b}} = \begin{bmatrix} 2\cos(0) \\ 2\sin(0) \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \end{bmatrix} \\[14pt] \mk{\vec{c}} = \begin{bmatrix} 2\cos(\pi) \\ 2\sin(\pi) \end{bmatrix} = \begin{bmatrix} -2 \\ 0 \end{bmatrix} \end{cases}$",
-                "boundary candidates",
-            ),
             lk.gap(),
             r"""
             3\. &nbsp; Compare
@@ -866,15 +780,15 @@ def _(lk, np):
                 + [(np.linspace(_p[0], _q[0], 20), np.linspace(_p[1], _q[1], 20), np.linspace(_p[2], _q[2], 20), "#555555", 1.3, [1, 3], 0.3) for _p, _q in _drops]
                 + _border + _mesh,
                 points=[(_a, "#000000"), (_b, "#000000"), (_c, "#000000"), ((2, 0, 0), "#000000")],
-                axes=[((0, 0, 0), (2.7, 0, 0), "x^1", -120), ((0, 0, 0), (0, 0.85, 0), "x^2", 0), ((0, 0, 0), (0, 0, 1.8), "y", 90)],
+                axes=[((0, 0, 0), (2.7, 0, 0), "x^1", -120), ((0, 0, 0), (0, 1.25, 0), "x^2", 0), ((0, 0, 0), (0, 0, 1.8), "y", 90)],
                 texts=[
-                    ((2, 0, 0), r"\begin{matrix} \vec{\nabla} f\left( \begin{bmatrix} 2 \\ 0 \end{bmatrix} \right) = \vec{0}, \\ \text{not a candidate} \end{matrix}", "#000000", 90, 50),
+                    ((2, 0, 0), r"\begin{matrix} \vec{\nabla} f(2, 0) = \vec{0}, \\ \text{not a candidate} \end{matrix}", "#000000", 90, 50),
                     ((0.55, 0.75, 0), "D", lk.BLUE, 90, 0),
                     ((0.75, 0.5625, -0.703), r"f(\gamma(t))", lk.RED, 160, 18),
                     ((0, 1, -2), r"f(\sigma(t))", lk.ORANGE, -100, 60),
                     ((-1.15, 0.5, -1.65), r"y = f(\vec{x})", "#000000", 150, 22),
                 ],
-                box=((-1.2, 2.2), (-0.3, 1.2), (-2.9, 1.1)),
+                box=((-1.2, 2.2), (-0.3, 1.35), (-2.9, 1.1)),
             )
         ],
         height=lk.H3D,
@@ -911,7 +825,7 @@ def _(BOX, Figure, cross_axes, lk, math, mo, np, pt, tip_label):
     _aa.text(1.42, 1.69, "$x^2 = (x^1)^2$", color=lk.RED, fontsize=12, ha="left", va="center")
     _aa.text(1.6, 1.0, "$x^2 = 1$", color=lk.ORANGE, fontsize=12, ha="left", va="center")
     _aa.plot(2, 0, "o", color="black", ms=5, zorder=5)
-    _aa.annotate(r"$\genfrac{[}{]}{0}{0}{2}{0}$ not a candidate!", (2, 0), textcoords="offset points", xytext=(-3, 5), ha="left", va="bottom", fontsize=12, zorder=6)
+    _aa.annotate(r"$(2, 0)$ not a candidate!", (2, 0), textcoords="offset points", xytext=(-3, 5), ha="left", va="bottom", fontsize=12, zorder=6)
     # b) the parabola gamma(t) = (t, t^2) and the segment sigma(t) = (t, 1), -1 <= t <= 1, with D faintly
     _t = round(pt.value, 10) + 0.0
     _fb = Figure(figsize=(lk.FULL, 2.3), layout="constrained")
@@ -968,65 +882,56 @@ def _(BOX, Figure, cross_axes, lk, math, mo, np, pt, tip_label):
     lk.example(
         [
             r"""
-            $f(\vec{x}) = x^2 (x^1 - 2)$ on $D = \Big\{ \vec{x} \;\Big|\; \overbrace{(x^1)^2 \leqslant \mathrlap{\underbrace{\phantom{x^2 \leqslant 1}}_{D_2}} x^2}^{D_1} \leqslant 1 \Big\} = D_1 \cap D_2$
+            $f(x^1, x^2) = x^2 (x^1 - 2)$ on $D = \{(x^1, x^2) \mid (x^1)^2 \le x^2 \le 1\}$
             """,
             lk.gap(),
             r"""
-            a) &nbsp; Critical points in $D - \mathrm{Bd}(D)$
+            a) &nbsp; Critical points in $D \setminus \mathrm{Bd}(D)$
 
-            > $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} x^2 \\ x^1 - 2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ &nbsp; $\Longleftrightarrow$ &nbsp; $x^1 = 2, \ x^2 = 0$
+            > $\vec{\nabla} f(x^1, x^2) = \begin{bmatrix} x^2 \\ x^1 - 2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$ &nbsp; $\Longleftrightarrow$ &nbsp; $x^1 = 2, \ x^2 = 0$
 
-            > > $\leadsto$ &nbsp; $\begin{bmatrix} 2 \\ 0 \end{bmatrix} \notin D - \mathrm{Bd}(D)$
+            > > $\leadsto$ &nbsp; $(2, 0) \notin D \setminus \mathrm{Bd}(D)$
             """,
             lk.figure(_fa),
             lk.gap(),
-        r"""
-        b) &nbsp; Parameterization of $\mathrm{Bd}(D)$
+            r"""
+            b) &nbsp; Parameterization of $\mathrm{Bd}(D)$
 
-        > parabola: &nbsp; $\gamma(t) = \begin{bmatrix} t \\ t^2 \end{bmatrix}$, &nbsp; $-1 \leqslant t \leqslant 1$
+            > parabola: &nbsp; $\gamma(t) = (t, t^2)$, &nbsp; $-1 \le t \le 1$
 
-        > straight segment: &nbsp; $\sigma(t) = \begin{bmatrix} t \\ 1 \end{bmatrix}$, &nbsp; $-1 \leqslant t \leqslant 1$
-        """,
+            > straight segment: &nbsp; $\sigma(t) = (t, 1)$, &nbsp; $-1 \le t \le 1$
+            """,
             lk.interactive(_fb, controls=[pt]),
             lk.gap(),
-        r"""
-        c) &nbsp; Global extrema of $f \circ \gamma$ and $f \circ \sigma$
+            r"""
+            c) &nbsp; Global extrema of $f \circ \gamma$ and $f \circ \sigma$
 
-        > $f \circ \gamma(t) = t^2 (t - 2)$, &nbsp; $t \in [-1, 1]$<br>
-        > $f \circ \sigma(t) = t - 2$, &nbsp; $t \in [-1, 1]$
+            > $f \circ \gamma(t) = t^2 (t - 2)$, &nbsp; $t \in [-1, 1]$<br>
+            > $f \circ \sigma(t) = t - 2$, &nbsp; $t \in [-1, 1]$
 
-        > > $\Longrightarrow$ &nbsp; $t \in (-1, 1)$ &nbsp; or &nbsp; $t = -1$ or $1$
+            > > $\Longrightarrow$ &nbsp; $t \in (-1, 1)$ &nbsp; or &nbsp; $t = \pm 1$
 
-        > • &nbsp; critical points in $(-1, 1)$
-        """,
-        lk.aside(
+            > • &nbsp; critical points in $(-1, 1)$
+            """,
             r"""
             > > $\leadsto$ &nbsp; $(f \circ \gamma)'(t) = 3t^2 - 4t = 0$ &nbsp; $\Longleftrightarrow$ &nbsp; $t = 0$ &nbsp; or &nbsp; $t = {\large\tfrac{4}{3}} > 1$
 
-            > > <span class="lk-ghost">$\leadsto$ &nbsp;</span>$\vec{a} = \gamma(0) = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \in \mathrm{Bd}(D)$
+            > > > $\Longrightarrow$ &nbsp; one candidate: &nbsp; $\vec{a} = \gamma(0) = (0, 0) \in \mathrm{Bd}(D)$
+
+            > > $\leadsto$ &nbsp; $(f \circ \sigma)'(t) = 1 \neq 0$ &nbsp; $\forall \, t \in (-1, 1)$: &nbsp; no candidates
+
+            > • &nbsp; corner points: two candidates
+
+            > > $\gamma(-1) = \sigma(-1) = (-1, 1) = \vec{b} \in \mathrm{Bd}(D)$
+
+            > > $\gamma(1) = \sigma(1) = (1, 1) = \vec{c} \in \mathrm{Bd}(D)$
             """,
-            "one candidate",
-            at="last",
-        ),
-        lk.aside(
-            r"> > $\leadsto$ &nbsp; $(f \circ \sigma)'(t) = 1 \neq 0$ &nbsp; $\forall t \in (-1, 1)$",
-            "no candidates",
-        ),
-        r"> • &nbsp; corner points",
-        lk.aside(
+            lk.gap(),
             r"""
-            > > $\gamma(-1) = \sigma(-1) = \begin{bmatrix} -1 \\ 1 \end{bmatrix} = \vec{b} \in \mathrm{Bd}(D)$
+            d) &nbsp; Compare
 
-            > > $\gamma(1) = \sigma(1) = \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \vec{c} \in \mathrm{Bd}(D)$
+            > $\underbrace{f(\vec{a}) = 0}_{\footnotesize \text{global max}}$, &emsp; $\underbrace{f(\vec{b}) = -3}_{\footnotesize \text{global min}}$, &emsp; $f(\vec{c}) = -1$
             """,
-            "two candidates",
-        ),
-        lk.gap(),
-        r"""
-        d) &nbsp; Compare
-
-        > $\underbrace{f(\vec{a}) = 0}_{\footnotesize \text{global max}}$, &emsp; $\underbrace{f(\vec{b}) = -3}_{\footnotesize \text{global min}}$, &emsp; $f(\vec{c}) = -1$
-        """,
             lk.figure(mo.Html('<div class="lk-pair">' f'<div class="lk-pair-3d">{lk.frame("L15-ex", lk.H3D, width=500).text}</div><div>{mo.as_html(_fd).text}</div></div>')),
         ],
         label="ex-candidates",
@@ -1064,13 +969,13 @@ def _(BOX, Figure, cross_axes, lk):
     lk.exercise(
         [
             r"""
-            $f\Big( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \Big) = (x^1)^3 + (x^2)^2 - 3x^1 - 2x^2$
+            $f(x^1, x^2) = (x^1)^3 + (x^2)^2 - 3x^1 - 2x^2$
 
             a) find all critical points in $\mathbb{R}^2$
 
-            b) decide their type (via 2nd derivative test)
+            b) decide their type via the 2nd derivative test
 
-            c) find the global maximum and global minimum over $D = [0, 2] \times [0, 3] = \{ 0 \leqslant x^1 \leqslant 2, \ 0 \leqslant x^2 \leqslant 3 \}$
+            c) find the global maximum and global minimum over $D = [0, 2] \times [0, 3] = \{ 0 \le x^1 \le 2, \ 0 \le x^2 \le 3 \}$
 
             > $\leadsto$ &nbsp; parameterize the boundary with 4 different line segments
             """,

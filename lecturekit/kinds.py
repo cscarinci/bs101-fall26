@@ -23,7 +23,7 @@ KINDS = {
     "recall": ("remark", "Recall", "Recall"),
     "warning": ("remark", "Warning", "Warn"),
     "proof": ("argument", "Proof", "Pf"),
-    "sketch": ("argument", "Proof sketch", "Sketch"),
+    "sketch": ("argument", "Proof (sketch)", "Pf (sketch)"),
     "solution": ("solution", "Solution", "Sol"),
 }
 

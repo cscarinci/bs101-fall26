@@ -6,7 +6,6 @@ app = marimo.App(width="medium", app_title="BS101 · Lecture 6 · Multivariable 
 
 @app.cell(hide_code=True)
 async def _():
-    import math
     import sys
 
     import marimo as mo
@@ -20,7 +19,7 @@ async def _():
 
         await micropip.install(str(mo.notebook_location() / "public" / "lecturekit-0.1.0-py3-none-any.whl"), deps=False)
     import lecturekit as lk
-    return Figure, lk, math, mo, np
+    return Figure, lk, mo, np
 
 
 @app.cell(hide_code=True)
@@ -75,21 +74,10 @@ def _(lk):
     # recap: Euclidean geometry
     lk.recap(
         r"> $\leadsto$ &nbsp; vectors, lines, planes",
-        lk.aside(
-            r"> $\leadsto$ &nbsp; <span class='lk-mark'>dot products</span> and cross-products (in $\mathbb{R}^3$)",
-            "lengths, angles, areas, volumes",
-        ),
+        r"> $\leadsto$ &nbsp; dot products and cross-products in $\mathbb{R}^3$: lengths, angles, areas, and volumes",
+        title="Last time",
         topic="Euclidean Geometry",
-        title="So far",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals("Multivariable functions", title="In this lecture")
     return
 
 
@@ -138,9 +126,9 @@ def _(lk):
 
         $$
         \begin{aligned}
-        \mathrm{Dom}(f) &= A = \text{set of allowed inputs}\\
-        \mathrm{Codom}(f) &= B = \text{set of desired outputs}\\
-        \vec{x} &\longmapsto f(\vec{x}) \quad \text{the rule of assignment}
+        \mathrm{Dom}(f) &= A = \text{set of allowed inputs},\\
+        \mathrm{Codom}(f) &= B = \text{set of desired outputs},\\
+        \vec{x} &\longmapsto f(\vec{x}) \quad \text{the rule of assignment}.
         \end{aligned}
         $$
 
@@ -157,16 +145,15 @@ def _(lk):
     lk.remark(
         [
             "Sometimes we will call",
-            lk.aside(
-                r"> • &nbsp; $f : A \subseteq \mathbb{R}^n \longrightarrow B \subseteq \mk{\mathbb{R}}$ &nbsp; a **scalar function** on $\mathbb{R}^n$ (or scalar-valued function)",
-                "$m = 1$",
+            lk.rows(
+                [
+                    (r"•", r"$m = 1$:", r"$f : A \subseteq \mathbb{R}^n \longrightarrow B \subseteq \mathbb{R}$", r"a **scalar function**, or scalar-valued function, on $\mathbb{R}^n$"),
+                    (r"•", r"$n = 1$:", r"$f : A \subseteq \mathbb{R} \longrightarrow B \subseteq \mathbb{R}^m$", r"a **path** in $\mathbb{R}^m$"),
+                    (r"•", r"$n = 2$:", r"$f : A \subseteq \mathbb{R}^2 \longrightarrow B \subseteq \mathbb{R}^m$", r"a **parameterized surface** in $\mathbb{R}^m$"),
+                    (r"•", r"general:", r"$f : A \subseteq \mathbb{R}^n \longrightarrow B \subseteq \mathbb{R}^m$", r"a **map** from $A \subseteq \mathbb{R}^n$ to $B \subseteq \mathbb{R}^m$"),
+                ],
+                indent=1,
             ),
-            lk.aside(r"> • &nbsp; $f : A \subseteq \mk{\mathbb{R}} \longrightarrow B \subseteq \mathbb{R}^m$ &nbsp; a **path** in $\mathbb{R}^m$", "$n = 1$"),
-            lk.aside(
-                r"> • &nbsp; $f : A \subseteq \mk{\mathbb{R}^2} \longrightarrow B \subseteq \mathbb{R}^m$ &nbsp; a **parameterized surface** in $\mathbb{R}^m$",
-                "$n = 2$",
-            ),
-            r"> • &nbsp; $f : A \subseteq \mathbb{R}^n \longrightarrow B \subseteq \mathbb{R}^m$ &nbsp; a **map** from $A \subseteq \mathbb{R}^n$ to $B \subseteq \mathbb{R}^m$",
         ]
     )
     return
@@ -232,7 +219,7 @@ def _(lk):
 def _(lk):
     # module: image and graph
     # section
-    lk.section("Basic properties")
+    lk.section("Image and graph")
     return
 
 
@@ -242,14 +229,11 @@ def _(lk):
     # definition: image and graph
     lk.definition(
         [
-            r"Given $f : A \subseteq \mathbb{R}^n \longrightarrow B \subseteq \mathbb{R}^m$",
-            r"> • &nbsp; **image** of $f$ is",
-            lk.aside(
-                r"$$ \mathrm{Im}(f) = \big\{ \vec{y} \in \mathbb{R}^m \;\big|\; \exists \, \vec{x} \in A, \ f(\vec{x}) = \vec{y} \big\} \mk{{} \subseteq B}. $$",
-                r"not necessarily equal!<br>$\mathrm{Im}(f) \subseteq \mathrm{Codom}(f)$",
-            ),
+            r"Given $f : A \subseteq \mathbb{R}^n \longrightarrow B \subseteq \mathbb{R}^m$:",
+            r"> • &nbsp; the **image** of $f$ is",
+            r"$$ \mathrm{Im}(f) = \big\{ \vec{y} \in \mathbb{R}^m \;\big|\; \exists \, \vec{x} \in A, \ f(\vec{x}) = \vec{y} \big\} \subseteq B \qquad (\text{not necessarily equal; } \mathrm{Im}(f) \subseteq \mathrm{Codom}(f)). $$",
             r"""
-            > • &nbsp; **graph** of $f$ is
+            > • &nbsp; the **graph** of $f$ is
 
             $$
             \mathrm{graph}(f) = \big\{ (\vec{x}, \vec{y}) \in \mathbb{R}^n \times \mathbb{R}^m \;\big|\; \vec{x} \in A, \ \vec{y} = f(\vec{x}) \big\} \subseteq A \times B.
@@ -334,17 +318,11 @@ def _(blank, lk, mo, t_path):
             r"""
             $\gamma : \mathbb{R} \longrightarrow \mathbb{R}^2$ affine parameterization
 
-            > $\gamma(t) = \vec{x} + t\vec{v}$ &nbsp; (with $\vec{v} \neq \vec{0}$)
+            > $\gamma(t) = \vec{x} + t\vec{v}$, &nbsp; with $\vec{v} \neq \vec{0}$
             """,
-            lk.aside(
-                r"> > $\leadsto$ &nbsp; $\mathrm{Im}(\gamma) = \big\{ \vec{y} \in \mathbb{R}^2 \;\big|\; \exists \, t \in \mathbb{R}, \ \vec{y} = \gamma(t) \big\}$",
-                r"line in $\mathbb{R}^2$ through $\vec{x}$<br>in the direction of $\vec{v}$",
-            ),
-            lk.aside(
-                r"> > $\leadsto$ &nbsp; $\mathrm{graph}(\gamma) = \big\{ (t, \vec{y}) \in \mathbb{R} \times \mathbb{R}^2 \;\big|\; t \in \mathbb{R}, \ \vec{y} = \gamma(t) \big\}$",
-                r"subset of $\mathbb{R} \times \mathbb{R}^2 \approx \mathbb{R}^3$",
-            ),
-            r"$$ (0, \vec{x}) = \begin{bmatrix} 0 \\ x^1 \\ x^2 \end{bmatrix}, \qquad (t, \vec{x} + t\vec{v}) = \begin{bmatrix} t \\ x^1 + t v^1 \\ x^2 + t v^2 \end{bmatrix} $$",
+            r"> > $\leadsto$ &nbsp; $\mathrm{Im}(\gamma) = \big\{ \vec{y} \in \mathbb{R}^2 \;\big|\; \exists \, t \in \mathbb{R}, \ \vec{y} = \gamma(t) \big\}$, the line in $\mathbb{R}^2$ through $\vec{x}$ in the direction of $\vec{v}$,",
+            r"> > $\leadsto$ &nbsp; $\mathrm{graph}(\gamma) = \big\{ (t, \vec{y}) \in \mathbb{R} \times \mathbb{R}^2 \;\big|\; t \in \mathbb{R}, \ \vec{y} = \gamma(t) \big\} \subseteq \mathbb{R} \times \mathbb{R}^2 \approx \mathbb{R}^3$.",
+            r"$$ (0, \vec{x}) = \begin{bmatrix} 0 \\ x^1 \\ x^2 \end{bmatrix}, \qquad (t, \vec{x} + t\vec{v}) = \begin{bmatrix} t \\ x^1 + t v^1 \\ x^2 + t v^2 \end{bmatrix}. $$",
             lk.interactive(mo.vstack([_fig, lk.frame("L06-graph-line", lk.H3D, width=460)], align="center", gap=0.5), controls=[t_path]),
         ],
         label="ex-line",
@@ -358,12 +336,9 @@ def _(lk):
     # remark: image and graph help us visualize
     lk.remark(
         [
-            r"$\mathrm{Im}(f)$ and $\mathrm{graph}(f)$ let us see $f$ as a set of points (very useful in low dimensions)",
-            r"> $\leadsto$ &nbsp; we might have many functions with same image",
-            lk.aside(
-                r"> $\leadsto$ &nbsp; graph determines the function <span class='lk-mark'>completely</span>! (but it lives in higher dimensions)",
-                "except for the codomain",
-            ),
+            r"$\mathrm{Im}(f)$ and $\mathrm{graph}(f)$ let us see $f$ as a set of points, especially useful in low dimensions.",
+            r"> $\leadsto$ &nbsp; many different functions can have the same image",
+            r"> $\leadsto$ &nbsp; the graph determines the function completely up to its codomain, though it lives in higher dimensions",
         ]
     )
     return
@@ -426,11 +401,14 @@ def _(lk, np):
     lk.example(
         [
             r"""
-            $f : \mathbb{R}^3 \longrightarrow \mathbb{R}$, &nbsp; $\vec{x} \longmapsto \lVert \vec{x} \rVert$
+            $f : \mathbb{R}^3 \longrightarrow \mathbb{R}$, &nbsp; $\vec{x} \longmapsto \lVert \vec{x} \rVert$. Fixing $r = 2$,
 
-            fix $r = 2$ &nbsp; $\Longrightarrow$ &nbsp; $f^{-1}(2) = \big\{ \vec{x} \in \mathbb{R}^3 \;\big|\; \lVert \vec{x} \rVert = 2 \big\}$
-
-            <span class='lk-ghost'>fix $r = 2$ &nbsp; $\Longrightarrow$ &nbsp; $f^{-1}(2)$</span> $=$ sphere centered at $\vec{0}$ with radius $r = 2$
+            $$
+            \begin{aligned}
+            f^{-1}(2) &= \big\{ \vec{x} \in \mathbb{R}^3 \;\big|\; \lVert \vec{x} \rVert = 2 \big\}\\[4pt]
+            &= \text{sphere centered at } \vec{0} \text{ with radius } 2.
+            \end{aligned}
+            $$
             """,
             lk.figure(_fig),
         ],
@@ -446,16 +424,13 @@ def _(lk):
     lk.remark(
         [
             r"""
-            Here $f^{-1}(\vec{b})$ is not the value of the inverse function of $f$ ($f$ may not even have one).
+            Here $f^{-1}(\vec{b})$ is not the value of the inverse function of $f$; $f$ may not even have one.
 
-            $f^{-1}(\vec{b})$ is the set of points in the domain of $f$ which gives the value “$\vec{b}$” as an output!
+            $f^{-1}(\vec{b})$ is the set of points in the domain of $f$ that give the output $\vec{b}$.
 
             > $\leadsto$ &nbsp; if $f$ is invertible then, for each $\vec{b} \in B$,
             """,
-            lk.aside(
-                r"> > $f^{-1}(\vec{b}) = \big\{ \vec{x} \in A \;\big|\; f(\vec{x}) = \vec{b} \big\}$ <span class='lk-mark'>has a single element</span>",
-                r"which we also call “$f^{-1}(\vec{b})$”",
-            ),
+            r"> > $f^{-1}(\vec{b}) = \big\{ \vec{x} \in A \;\big|\; f(\vec{x}) = \vec{b} \big\}$ has a single element, which we also denote $f^{-1}(\vec{b})$.",
         ]
     )
     return
@@ -498,30 +473,32 @@ def _(blank, lk, np, quadric):
     lk.example(
         [
             r"""
-            $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $\begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \longmapsto (x^1)^2 - (x^2)^2$
+            $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $(x^1, x^2) \longmapsto (x^1)^2 - (x^2)^2$
 
-            what are the level sets with values $1, 0, -4$?
+            What are the level sets with values $1, 0, -4$?
 
             $$
-            f^{-1}(b) = \left\{ \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \;\middle|\; (x^1)^2 - (x^2)^2 = b \right\}
+            f^{-1}(b) = \big\{ (x^1, x^2) \in \mathbb{R}^2 \;\big|\; (x^1)^2 - (x^2)^2 = b \big\}
             $$
-
-            > $f^{-1}(0) \iff \lvert x^1 \rvert = \lvert x^2 \rvert$ &nbsp; (a cone)
-
-            > $f^{-1}(1) \iff (x^1)^2 - (x^2)^2 = 1$ &nbsp; (a hyperbola)
-
-            > $f^{-1}(-4) \iff (x^1)^2 - (x^2)^2 = -4$ &nbsp; (also a hyperbola)
             """,
+            lk.rows(
+                [
+                    (r"•", r"$\vec{x} \in f^{-1}(0)$", r"$\Longleftrightarrow$", r"$\lvert x^1 \rvert = \lvert x^2 \rvert$", "cone"),
+                    (r"•", r"$\vec{x} \in f^{-1}(1)$", r"$\Longleftrightarrow$", r"$(x^1)^2 - (x^2)^2 = 1$", "hyperbola"),
+                    (r"•", r"$\vec{x} \in f^{-1}(-4)$", r"$\Longleftrightarrow$", r"$(x^1)^2 - (x^2)^2 = -4$", "hyperbola"),
+                ],
+                indent=1,
+            ),
             lk.figure(_fig),
-            r"""
-            $g : \mathbb{R}^3 \longrightarrow \mathbb{R}$, &nbsp; $\begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} \longmapsto (x^1)^2 + (x^2)^2 - (x^3)^2$
-
-            > $g^{-1}(0)$ &nbsp; (cone)
-
-            > $g^{-1}(1)$ &nbsp; (hyperboloid of one sheet)
-
-            > $g^{-1}(-4)$ &nbsp; (hyperboloid of two sheets)
-            """,
+            r"$g : \mathbb{R}^3 \longrightarrow \mathbb{R}$, &nbsp; $(x^1, x^2, x^3) \longmapsto (x^1)^2 + (x^2)^2 - (x^3)^2$",
+            lk.rows(
+                [
+                    (r"•", r"$g^{-1}(0)$:", "cone"),
+                    (r"•", r"$g^{-1}(1)$:", "hyperboloid of one sheet"),
+                    (r"•", r"$g^{-1}(-4)$:", "hyperboloid of two sheets"),
+                ],
+                indent=1,
+            ),
             lk.figure(_fig2),
         ],
         label="ex-quadrics",
@@ -603,25 +580,22 @@ def _(lk):
         lk.definition(
             [
                 r"""
-            For $p : \mathbb{R}^3 \longrightarrow \mathbb{R}$ an **affine scalar function**
+                An **affine scalar function** $p : \mathbb{R}^3 \longrightarrow \mathbb{R}$ is given by
 
-            $$
-            p\left( \begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} \right) = a x^1 + b x^2 + c x^3 + d.
-            $$
-            """,
-            lk.aside(
-                r"> $p^{-1}(r)$ is a <span class='lk-mark'>plane in $\mathbb{R}^3$</span>",
-                r"starting point $\begin{bmatrix} {\large\tfrac{r - d}{a}} \\ 0 \\ 0 \end{bmatrix}$ if $a \neq 0$<br>normal vector $\begin{bmatrix} a \\ b \\ c \end{bmatrix}$",
-            ),
+                $$
+                p(x^1, x^2, x^3) = a x^1 + b x^2 + c x^3 + d.
+                $$
+                """,
+                r"> $p^{-1}(r)$ is a plane in $\mathbb{R}^3$ with normal vector $\begin{bmatrix} a \\ b \\ c \end{bmatrix}$ and starting point $\left(\tfrac{r - d}{a}, 0, 0\right)$ if $a \neq 0$.",
             ],
             label="def-affine",
         ),
         lk.definition(
             r"""
-            For $q : \mathbb{R}^3 \longrightarrow \mathbb{R}$ a **quadratic scalar function**
+            A **quadratic scalar function** $q : \mathbb{R}^3 \longrightarrow \mathbb{R}$ is given by
 
             $$
-            \begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} \longmapsto
+            (x^1, x^2, x^3) \longmapsto
             \begin{aligned}
             &a (x^1)^2 + b (x^2)^2 + c (x^3)^2\\
             &+ d \, x^1 x^2 + e \, x^2 x^3 + f \, x^3 x^1\\
@@ -644,7 +618,7 @@ def _(lk):
             \end{array}
             $$
             """,
-            label="ex-quadrics",
+            label="ex-quadrics-3d",
         ),
     )
     return
@@ -678,13 +652,11 @@ def _(lk):
     # exercise: ln(x^2 - (x^1)^2)
     lk.exercise(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \ln\big( x^2 - (x^1)^2 \big)$
+        $f(x^1, x^2) = \ln\big( x^2 - (x^1)^2 \big)$
 
-        a) Find the largest possible domain and codomain
+        a) Find the largest possible domain and the image of $f$
 
-        b) For those, find the image
-
-        c) Sketch the level sets $f^{-1}(0)$, $f^{-1}(\ln 4)$
+        b) Sketch the level sets $f^{-1}(0)$ and $f^{-1}(\ln 4)$
         """,
         label="ex-practice-1",
     )
@@ -697,11 +669,11 @@ def _(lk):
     # exercise: the map T
     lk.exercise(
         r"""
-        Let $T : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$ be given by &nbsp; $\begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \longmapsto \begin{bmatrix} x^1 + x^2 \\ (x^1 + x^2)^2 \end{bmatrix}$.
+        Let $T : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$ be given by &nbsp; $T(x^1, x^2) = \big( x^1 + x^2, \, (x^1 + x^2)^2 \big)$.
 
         a) Sketch $\mathrm{Im}(T)$
 
-        b) Describe $T^{-1}\left( \begin{bmatrix} 1 \\ 1 \end{bmatrix} \right)$ and $T^{-1}\left( \begin{bmatrix} 1 \\ 2 \end{bmatrix} \right)$
+        b) Describe $T^{-1}(1, 1)$ and $T^{-1}(1, 2)$
         """,
         label="ex-practice-2",
     )
@@ -717,7 +689,7 @@ def _(lk):
         Consider the surface
 
         $$
-        S = \left\{ \begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} \in \mathbb{R}^3 \;\middle|\; (x^1)^2 + (x^2)^2 - x^3 = 1 \right\}.
+        S = \big\{ (x^1, x^2, x^3) \in \mathbb{R}^3 \;\big|\; (x^1)^2 + (x^2)^2 - x^3 = 1 \big\}.
         $$
 
         Find

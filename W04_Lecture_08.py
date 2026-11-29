@@ -70,7 +70,7 @@ def _(Figure, lk, np):
 def _(lk):
     # Controls of the interactive figures. They are shown inside their figures, so modules can be moved freely.
     eps = lk.slider(0.3, 2, step=0.1, value=1, label=r"$\varepsilon$")
-    theta = lk.slider(0, 180, step=5, value=0, label=r"$\theta$")
+    theta = lk.slider(0, 180, step=5, value=0, label=r"$\theta^\circ$")
     return eps, theta
 
 
@@ -104,33 +104,22 @@ def _(Figure, cross_axes, lk, math, np):
     _ax2.text(1.08, -0.08, r"$\lim_{t \to 0} \sigma(t)$", color=lk.GREEN, fontsize=13, ha="left", va="top")
 
     lk.recap(
-        lk.aside(
-            r"$\gamma : \mathbb{R} \longrightarrow \mathbb{R}^m$, &nbsp; $\gamma(t) = \mk{\begin{bmatrix} \gamma^1(t) \\ \vdots \\ \gamma^m(t) \end{bmatrix}}$",
-            "components",
-        ),
-        r"> $\leadsto$ &nbsp; $\displaystyle\lim_{t \to a} \gamma(t) = \lim_{t \to a} \begin{bmatrix} \gamma^1(t) \\ \vdots \\ \gamma^m(t) \end{bmatrix} = \begin{bmatrix} \lim_{t \to a} \gamma^1(t) \\ \vdots \\ \lim_{t \to a} \gamma^m(t) \end{bmatrix}$",
-        lk.aside(
-            r"> $\leadsto$ &nbsp; $\gamma$ continuous at $t = a$ if $\displaystyle\lim_{t \to a} \gamma(t) \mk{{} = \gamma(a)}$",
-            r"$\gamma(a)$: position of $\gamma$ at $t = a$<br>$\gamma$ does not jump between positions at $t = a$",
-        ),
-        lk.aside(
-            r"> $\leadsto$ &nbsp; $\gamma$ differentiable at $t = a$ if $\displaystyle\mk{\lim_{t \to a} \frac{\gamma(t) - \gamma(a)}{t - a}}$ exists",
-            r"$\gamma'(a)$: velocity of $\gamma$ at $t = a$",
-        ),
+        r"$\gamma : A \subseteq \mathbb{R} \longrightarrow \mathbb{R}^m$, &nbsp; $\gamma(t) = \begin{bmatrix} \gamma^1(t) \\ \vdots \\ \gamma^m(t) \end{bmatrix}$ with components $\gamma^1, \dots, \gamma^m$.",
+        r"> $\leadsto$ &nbsp; $\displaystyle\lim_{t \to a} \gamma(t) = \begin{bmatrix} \lim_{t \to a} \gamma^1(t) \\ \vdots \\ \lim_{t \to a} \gamma^m(t) \end{bmatrix}$",
+        r"> $\leadsto$ &nbsp; $\gamma$ continuous at $t = a$ if $\displaystyle\lim_{t \to a} \gamma(t) = \gamma(a)$ (no jump at position $\gamma(a)$)",
+        r"> $\leadsto$ &nbsp; $\gamma$ differentiable at $t = a$ if velocity $\gamma'(a) = \displaystyle\lim_{t \to a} \frac{\gamma(t) - \gamma(a)}{t - a}$ exists",
         lk.gap(),
         r"""
         $\gamma(t) = \begin{cases} \begin{bmatrix} t \\ t^2 \end{bmatrix}, & t \neq 0\\[12pt] \begin{bmatrix} 0 \\ 1 \end{bmatrix}, & t = 0 \end{cases}$ &emsp;&emsp; $\sigma(t) = \begin{cases} \begin{bmatrix} \cos(t) \\ \sin(t) \end{bmatrix}, & t \neq 0\\[12pt] \begin{bmatrix} 0 \\ 1 \end{bmatrix}, & t = 0 \end{cases}$
         """,
         lk.figure(_fig),
-        lk.aside(
-            r"$\displaystyle\lim_{t \to 0} \begin{bmatrix} \cos(t) \\ \sin(t) \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} \cos(2\pi) \\ \sin(2\pi) \end{bmatrix} = \begin{bmatrix} \cos(4\pi) \\ \sin(4\pi) \end{bmatrix}$",
-            r"also in $\mathrm{Im}(\sigma)$",
-        ),
+        r"$$ \lim_{t \to 0} \begin{bmatrix} \cos(t) \\ \sin(t) \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} \cos(2\pi) \\ \sin(2\pi) \end{bmatrix} = \begin{bmatrix} \cos(4\pi) \\ \sin(4\pi) \end{bmatrix} \in \mathrm{Im}(\sigma). $$",
         r"""
         $\leadsto$ &nbsp; discontinuity is a “jump” in the parameterization of the image, not necessarily a hole in $\mathrm{Im}(\sigma)$
 
         $\leadsto$ &nbsp; discontinuity is a hole in $\mathrm{graph}(\gamma)$!
         """,
+        title="Last time",
         topic="Local properties of paths",
     )
     return
@@ -139,16 +128,16 @@ def _(Figure, cross_axes, lk, math, np):
 @app.cell(hide_code=True)
 def _(lk):
     # module: recap
-    # goals
-    lk.goals("Local properties of scalar functions and maps", title="In this lecture")
+    # references
+    lk.references("MT 2.2")
     return
 
 
 @app.cell(hide_code=True)
 def _(lk):
-    # module: recap
-    # references
-    lk.references("MT 2.2")
+    # module: operations
+    # section
+    lk.section("From paths to maps")
     return
 
 
@@ -208,12 +197,9 @@ def _(blank, lk, np):
     lk.module(
         lk.definition(
             [
-                r"Given $\vec{a} \in \mathbb{R}^n$ and $\delta > 0$",
-                lk.aside(
-                    r"$$ B(\vec{a}, \delta) = \big\{ \vec{x} \in \mathbb{R}^n \;\big|\; \mk{\lVert \vec{x} - \vec{a} \rVert < \delta} \big\}, $$",
-                    r"distance of $\vec{x}$ from $\vec{a}$<br>is smaller than $\delta$",
-                ),
-                r"is the **open ball** in $\mathbb{R}^n$ centered at $\vec{a}$ with radius $\delta$.",
+                r"Given $\vec{a} \in \mathbb{R}^n$ and $\delta > 0$, the **open ball** in $\mathbb{R}^n$ centered at $\vec{a}$ with radius $\delta$ is",
+                r"$$ B(\vec{a}, \delta) = \big\{ \vec{x} \in \mathbb{R}^n \;\big|\; \lVert \vec{x} - \vec{a} \rVert < \delta \big\}, $$",
+                r"the set of points whose distance from $\vec{a}$ is strictly smaller than $\delta$.",
             ],
             label="def-open-ball",
         ),
@@ -228,16 +214,13 @@ def _(lk):
     # remark: the boundary is not included; sphere and closed ball
     lk.remark(
         [
-            r"""
-            The “boundary” is not included!
-
-            > Only “interior” points are part of $B(\vec{a}, \delta)$.
-
-            > $\leadsto$ &nbsp; $S(\vec{a}, \delta) = \big\{ \vec{x} \in \mathbb{R}^n \;\big|\; \lVert \vec{x} - \vec{a} \rVert = \delta \big\}$ &nbsp; (**sphere** centered at $\vec{a}$ with radius $\delta$)
-            """,
-            lk.aside(
-                r"> $\leadsto$ &nbsp; $\mk{\overline{B(\vec{a}, \delta)}} = B(\vec{a}, \delta) \cup S(\vec{a}, \delta)$ &nbsp; (**closed ball** centered at $\vec{a}$ with radius $\delta$)",
-                r"$\lVert \vec{x} - \vec{a} \rVert \leq \delta$",
+            r"The “boundary” is not included: only “interior” points belong to $B(\vec{a}, \delta)$.",
+            lk.rows(
+                [
+                    (r"•", r"**sphere** centered at $\vec{a}$ with radius $\delta$:", r"$S(\vec{a}, \delta) = \big\{ \vec{x} \in \mathbb{R}^n \;\big|\; \lVert \vec{x} - \vec{a} \rVert = \delta \big\}$"),
+                    (r"•", r"**closed ball** centered at $\vec{a}$ with radius $\delta$:", r"$\overline{B(\vec{a}, \delta)} = B(\vec{a}, \delta) \cup S(\vec{a}, \delta) = \big\{ \vec{x} \in \mathbb{R}^n \;\big|\; \lVert \vec{x} - \vec{a} \rVert \leq \delta \big\}$"),
+                ],
+                indent=1,
             ),
         ]
     )
@@ -250,19 +233,17 @@ def _(lk):
     # definition: limit of a map
     lk.definition(
         [
-            r"Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$, $\vec{a} \in \mathbb{R}^n$, $\vec{b} \in \mathbb{R}^m$, we say",
-            lk.aside(
-                r"$$ \lim_{\vec{x} \to \vec{a}} f(\vec{x}) \mk{{} = \vec{b}}, $$",
-                r"the limit of $f(\vec{x})$ as $\vec{x}$ approaches $\vec{a}$<br>exists and is equal to $\vec{b}$",
-            ),
+            r"Given $f : A \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}^m$ defined near $\vec{a} \in \mathbb{R}^n$ (possibly excluding $\vec{a}$), and $\vec{b} \in \mathbb{R}^m$, we say that the limit of $f(\vec{x})$ as $\vec{x}$ approaches $\vec{a}$ exists and is equal to $\vec{b}$, written",
+            r"$$ \lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}, $$",
             r"""
             if for every choice of $\varepsilon > 0$
 
             > we can make $f(\vec{x})$ $\varepsilon$-close to $\vec{b}$
 
             by finding $\delta > 0$ and
+
+            > taking $\vec{x}$ $\delta$-close to $\vec{a}$ (different from $\vec{a}$).
             """,
-            lk.aside(r"> taking $\vec{x}$ $\mk{\delta\text{-close to } \vec{a}}$", r"different from $\vec{a}$"),
         ],
         label="def-limit",
     )
@@ -287,21 +268,20 @@ def _(blank, lk, mo, np):
     lk.arrow(_ax, (3.7, 2.2), (5.0, 2.2), "black", connectionstyle="arc3,rad=-0.3")
     _ax.text(4.35, 2.55, "$f$", fontsize=13, ha="center", va="bottom")
 
-    # R^m: the ball about b, see-through (light red, a few grey circles), b, and the image of the punctured ball, a small
-    # flat disk inside the ball, upper left of b
-    _c, _r = np.array((0.5, 1.9, 1.7)), 1.1
-    _b = _c + (0.0, 0.25, 0.12)
+    # R^m: the ball centered at b, see-through (light red, a few grey circles), b, and the image of the punctured ball,
+    # a small flat disk inside the ball reaching b
+    _b, _r = np.array((0.5, 1.9, 1.7)), 1.1
     _u, _w = np.meshgrid(np.linspace(0, np.pi, 25), np.linspace(0, 2 * np.pi, 49), indexing="ij")
-    _ball = lk.sheet(_c[0] + _r * np.sin(_u) * np.cos(_w), _c[1] + _r * np.sin(_u) * np.sin(_w), _c[2] + _r * np.cos(_u),
+    _ball = lk.sheet(_b[0] + _r * np.sin(_u) * np.cos(_w), _b[1] + _r * np.sin(_u) * np.sin(_w), _b[2] + _r * np.cos(_u),
                      wire=[(0, 12, lk.GREY, 1.0), (1, 12, lk.GREY, 0.5)], flat="#f4e4e1", alpha=0.5)
-    _g = _c + (0.0, -0.35, 0.42)
+    _g = _b + (0.0, -0.22, 0.0)
     _s2, _w2 = np.meshgrid(np.linspace(0, 1, 4), np.linspace(0, 2 * np.pi, 37), indexing="ij")
-    _d1, _d2 = _g[0] + 0.3 * _s2 * np.cos(_w2), _g[1] + 0.3 * _s2 * np.sin(_w2)
+    _d1, _d2 = _g[0] + 0.38 * _s2 * np.cos(_w2), _g[1] + 0.38 * _s2 * np.sin(_w2)
     _image = lk.sheet(_d1, _d2, np.full_like(_d1, _g[2]), flat="#bcd5c2", alpha=0.95)
     _ball3d = lk.turntable(
         25,
         20,
-        "the ball about b in R^m, the point b, and the image of the punctured ball about a, a small region inside the ball",
+        "the ball centered at b in R^m, the point b, and the image of the punctured ball about a, a small region inside the ball reaching b",
         [
             lk.panel(
                 1.0,
@@ -309,8 +289,8 @@ def _(blank, lk, mo, np):
                 lines=[(_d1[-1], _d2[-1], np.full(37, _g[2]), lk.GREEN, 1.0)],
                 points=[(tuple(_b), lk.RED, 4.0)],
                 axes=[((0, 0, 0), (2.2, 0, 0), "", 0), ((0, 0, 0), (0, 3.6, 0), "", 0), ((0, 0, 0), (0, 0, 3.3), r"\mathbb{R}^m", 150)],
-                texts=[(tuple(_c + (0, _r, 0)), r"B(\vec{b}, \varepsilon)", lk.RED, 0, 8), (tuple(_b), r"\vec{b}", "#000000", 0, 6),
-                       (tuple(_c + (0, 0, _r)), r"f(B(\vec{a}, \delta) - \{\vec{a}\})", lk.GREEN, 90, 8)],
+                texts=[(tuple(_b + (0, _r, 0)), r"B(\vec{b}, \varepsilon)", lk.RED, 0, 8), (tuple(_b), r"\vec{b}", "#000000", 0, 6),
+                       (tuple(_b + (0, 0, _r)), r"f(B(\vec{a}, \delta) \setminus \{\vec{a}\})", lk.GREEN, 90, 8)],
             )
         ],
         height=300,
@@ -321,13 +301,13 @@ def _(blank, lk, mo, np):
         r"""
         $\leadsto$ &nbsp; for every $\varepsilon > 0$, we can find $\delta > 0$ such that
 
-        > $\vec{x} \in B(\vec{a}, \delta) - \{\vec{a}\}$ guarantees that $f(\vec{x}) \in B(\vec{b}, \varepsilon)$
+        > $\vec{x} \in B(\vec{a}, \delta) \setminus \{\vec{a}\}$ guarantees that $f(\vec{x}) \in B(\vec{b}, \varepsilon)$
 
-        > > $\Longleftrightarrow$ &nbsp; $f\big( B(\vec{a}, \delta) - \{\vec{a}\} \big) \subseteq B(\vec{b}, \varepsilon)$
+        > > $\Longleftrightarrow$ &nbsp; $f\big( B(\vec{a}, \delta) \setminus \{\vec{a}\} \big) \subseteq B(\vec{b}, \varepsilon)$
         """,
         lk.figure(mo.hstack([_fig, _ball3d], justify="center", align="center", gap=1)),
         r"""
-        choose $B(\vec{b}, \varepsilon)$ &nbsp; $\leadsto$ &nbsp; can we find $B(\vec{a}, \delta)$ such that $f\big( B(\vec{a}, \delta) - \{\vec{a}\} \big) \subseteq B(\vec{b}, \varepsilon)$?
+        choose $B(\vec{b}, \varepsilon)$ &nbsp; $\leadsto$ &nbsp; can we find $B(\vec{a}, \delta)$ such that $f\big( B(\vec{a}, \delta) \setminus \{\vec{a}\} \big) \subseteq B(\vec{b}, \varepsilon)$?
 
         > if yes for every $\varepsilon > 0$
 
@@ -369,10 +349,10 @@ def _(Figure, cross_axes, eps, lk, np):
     _right.plot(0.6, 0, "o", color=lk.GREEN, ms=5, zorder=4)
     _right.plot(0.6, _e, "o", color=lk.GREEN, ms=5, mfc="white", mew=1.1, zorder=4)
     _right.plot(0, 5, "o", color="black", ms=5, zorder=4)
-    _left.text(_d * 0.71 + 0.05, _d * 0.71 + 0.05, r"$B(\vec{0}, \delta) - \{\vec{0}\}$", color=lk.BLUE, fontsize=13, ha="left", va="bottom")
+    _left.text(_d * 0.71 + 0.05, _d * 0.71 + 0.05, r"$B(\vec{0}, \delta) \setminus \{\vec{0}\}$", color=lk.BLUE, fontsize=13, ha="left", va="bottom")
     _left.text(-0.06, -0.06, r"$\vec{0}$", fontsize=13, ha="right", va="top")
     _right.text(0.22, -_e - 0.15, r"$B(0, \varepsilon)$", color=lk.RED, fontsize=13, ha="left", va="top")
-    _right.text(0.5, _e + 0.15, r"$f(B(\vec{0}, \delta) - \{\vec{0}\})$", color=lk.GREEN, fontsize=13, ha="left", va="bottom")
+    _right.text(0.5, _e + 0.15, r"$f(B(\vec{0}, \delta) \setminus \{\vec{0}\})$", color=lk.GREEN, fontsize=13, ha="left", va="bottom")
     _right.text(0.12, 5, r"$f(\vec{0})$", fontsize=13, ha="left", va="center")
 
     lk.example(
@@ -396,41 +376,32 @@ def _(lk):
     lk.proof(
         [
             r"""
-            To show this
+            To show this:
 
-            > 1\. &nbsp; choose $\varepsilon > 0$ &nbsp; (let's say $\varepsilon = 1$)
+            > 1\. &nbsp; choose $\varepsilon > 0$, say $\varepsilon = 1$;
 
             > 2\. &nbsp; look for $\delta > 0$ such that
             """,
-            lk.aside(
-                r"""
-                $$
-                \underbrace{0 < \lVert \vec{x} - \vec{0} \rVert < \delta}_{\begin{array}{c} \scriptstyle \text{whenever } \vec{x} \text{ is} \\ \scriptstyle \delta\text{-close to } \vec{a} = \vec{0} \end{array}} \qquad \underbrace{\Longrightarrow}_{\begin{array}{c} \scriptstyle \text{we} \\ \scriptstyle \text{guarantee} \end{array}} \qquad \underbrace{\lvert f(\vec{x}) - 0 \rvert < \varepsilon = 1}_{\begin{array}{c} \scriptstyle f(\vec{x}) \text{ is } \mk{1\text{-close}} \\ \scriptstyle \text{to } b = 0 \end{array}}\rule[-2.4em]{0pt}{0pt}.
-                $$
-                """,
-                "1-close: as close as we want it",
-            ),
             r"""
-            For $\vec{x} \neq \vec{0}$
+            $$
+            \underbrace{0 < \lVert \vec{x} - \vec{0} \rVert < \delta}_{\begin{array}{c} \scriptstyle \text{whenever } \vec{x} \text{ is} \\ \scriptstyle \delta\text{-close to } \vec{a} = \vec{0} \end{array}} \qquad \underbrace{\Longrightarrow}_{\begin{array}{c} \scriptstyle \text{we} \\ \scriptstyle \text{guarantee} \end{array}} \qquad \underbrace{\lvert f(\vec{x}) - 0 \rvert < \varepsilon = 1}_{\begin{array}{c} \scriptstyle f(\vec{x}) \text{ is } 1\text{-close} \\ \scriptstyle \text{to } b = 0 \end{array}}\rule[-2.4em]{0pt}{0pt}.
+            $$
+            """,
+            r"""
+            For $\vec{x} \neq \vec{0}$:
 
             $$
             \begin{aligned}
-            &\lvert f(\vec{x}) - 0 \rvert = \frac{2 (x^1)^2}{\lVert \vec{x} \rVert} \leq \frac{2 (x^1)^2}{\lVert \vec{x} \rVert} + \frac{2 (x^2)^2}{\lVert \vec{x} \rVert} = 2 \, \frac{\lVert \vec{x} \rVert^2}{\lVert \vec{x} \rVert} = 2 \lVert \vec{x} \rVert\\[6pt]
-            &\Longrightarrow\quad \lvert f(\vec{x}) - 0 \rvert \leq 2 \lVert \vec{x} \rVert = 2 \lVert \vec{x} - \vec{0} \rVert.
+            \lvert f(\vec{x}) - 0 \rvert &= \frac{2 (x^1)^2}{\lVert \vec{x} \rVert} \leq \frac{2 (x^1)^2}{\lVert \vec{x} \rVert} + \frac{2 (x^2)^2}{\lVert \vec{x} \rVert} = 2 \, \frac{\lVert \vec{x} \rVert^2}{\lVert \vec{x} \rVert} = 2 \lVert \vec{x} \rVert,\\[6pt]
+            \Longrightarrow \quad \lvert f(\vec{x}) - 0 \rvert &\leq 2 \lVert \vec{x} \rVert = 2 \lVert \vec{x} - \vec{0} \rVert.
             \end{aligned}
             $$
 
-            > $\Longrightarrow$ &nbsp; making $0 < \lVert \vec{x} - \vec{0} \rVert < 1/2 = \delta$ &nbsp; (for $\varepsilon = 1$) guarantees $\lvert f(\vec{x}) - 0 \rvert < 1$
+            > $\Longrightarrow$ &nbsp; taking $0 < \lVert \vec{x} - \vec{0} \rVert < \delta = 1/2$ guarantees $\lvert f(\vec{x}) - 0 \rvert < 1$.
             """,
-            lk.aside(
-                r"now repeat the argument for every $\varepsilon > 0$",
-                r"$\varepsilon = 1/2 \leadsto \delta = 1/4$<br>$\varepsilon = 1/3 \leadsto \delta = 1/6$<br>$\vdots$",
-            ),
-            lk.aside(
-                r"$\therefore$ &nbsp; if $0 < \lVert \vec{x} - \vec{0} \rVert < \mk{\varepsilon / 2}$",
-                r"$\varepsilon / 2 = \delta$",
-            ),
-            r"> $\Longrightarrow$ &nbsp; $\lvert f(\vec{x}) - 0 \rvert \leq 2 \lVert \vec{x} \rVert < 2 \cdot \varepsilon / 2 = \varepsilon$",
+            r"Now repeat the same argument for every $\varepsilon > 0$: $\varepsilon = 1/2 \leadsto \delta = 1/4$, $\varepsilon = 1/3 \leadsto \delta = 1/6$, and in general $\delta = \varepsilon / 2$.",
+            r"$\therefore$ &nbsp; if $0 < \lVert \vec{x} - \vec{0} \rVert < \delta = \varepsilon / 2$,",
+            r"> $\Longrightarrow$ &nbsp; $\lvert f(\vec{x}) - 0 \rvert \leq 2 \lVert \vec{x} \rVert < 2 \cdot \varepsilon / 2 = \varepsilon$.",
         ]
     )
     return
@@ -439,16 +410,24 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: uniqueness
-    # theorem: limits are unique
-    lk.theorem(
-        [
-            r"""
-            $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ and $\vec{a} \in \mathbb{R}^n$
+    # section
+    lk.section("Uniqueness and algebra of limits")
+    return
 
-            > if $\displaystyle\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}_1 \in \mathbb{R}^m$ and $\displaystyle\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}_2 \in \mathbb{R}^m$
-            """,
-            lk.aside(r"> then $\mk{\vec{b}_1 = \vec{b}_2}$", "limits are unique!<br>⇝ when they exist"),
-        ],
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: uniqueness
+    # theorem: limits are unique
+    lk.proposition(
+        r"""
+        Given $f : A \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}^m$ defined near $\vec{a} \in \mathbb{R}^n$ (possibly excluding $\vec{a}$):
+
+        > if $\displaystyle\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}_1 \in \mathbb{R}^m$ and $\displaystyle\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}_2 \in \mathbb{R}^m$,
+
+        > then $\vec{b}_1 = \vec{b}_2$ &nbsp; (limits are unique whenever they exist).
+        """,
+        title="Uniqueness of Limits",
         label="thm-unique-limit",
     )
     return
@@ -481,32 +460,23 @@ def _(blank, blob, lk, np):
         _ax.text(_c + 0.55, 1.55, r"$\varepsilon$", color=lk.GREY, fontsize=13, ha="center", va="bottom")
         _ax.text(_c, 1.42, rf"$\vec{{b}}_{_i}$", fontsize=13, ha="center", va="top")
         _ax.text(_c, 0.32, rf"$B(\vec{{b}}_{_i}, \varepsilon)$", color=_col, fontsize=13, ha="center", va="top")
-    _ax.text(5.15, 2.68, r"$f(B(\vec{a}, \delta) - \{\vec{a}\})$", color=lk.GREEN, fontsize=13, ha="center", va="bottom")
+    _ax.text(5.15, 2.68, r"$f(B(\vec{a}, \delta) \setminus \{\vec{a}\})$", color=lk.GREEN, fontsize=13, ha="center", va="bottom")
 
     lk.proof(
         [
-            r"Given $\vec{b}_1 \neq \vec{b}_2 \in \mathbb{R}^m$ let $\varepsilon = \dfrac{\lVert \vec{b}_2 - \vec{b}_1 \rVert}{2}$",
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; $B(\vec{b}_1, \varepsilon) \cap B(\vec{b}_2, \varepsilon) \mk{{} = \emptyset}$",
-                "remember: the sphere is not part of the ball<br>to be more precise we need to use<br>the triangle inequality",
-            ),
-            lk.figure(_fig),
+            r"Given $\vec{b}_1 \neq \vec{b}_2 \in \mathbb{R}^m$, let $\varepsilon = \dfrac{\lVert \vec{b}_2 - \vec{b}_1 \rVert}{2}$.",
             r"""
-            > $\Longrightarrow$ &nbsp; if $\displaystyle\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}_1$, then there is a $\delta_1 > 0$ such that
+            > $\Longrightarrow$ &nbsp; $B(\vec{b}_1, \varepsilon) \cap B(\vec{b}_2, \varepsilon) = \emptyset$ by the triangle inequality.
+
+            > $\Longrightarrow$ &nbsp; if $\displaystyle\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}_1$, then there is $\delta_1 > 0$ with $f\big( B(\vec{a}, \delta_1) \setminus \{\vec{a}\} \big) \subseteq B(\vec{b}_1, \varepsilon)$.
+
+            > $\Longrightarrow$ &nbsp; for any $\delta_2 > 0$, let $\delta = \min(\delta_1, \delta_2)$: then $f\big( B(\vec{a}, \delta) \setminus \{\vec{a}\} \big) \subseteq B(\vec{b}_1, \varepsilon)$, so
 
             $$
-            f\big( B(\vec{a}, \delta_1) - \{\vec{a}\} \big) \subset B(\vec{b}_1, \varepsilon)
-            $$
-
-            > $\Longrightarrow$ &nbsp; for any $\delta_2 < \delta_1$
-
-            $$
-            \begin{aligned}
-            &f\big( B(\vec{a}, \delta_2) - \{\vec{a}\} \big) \not\subset B(\vec{b}_2, \varepsilon)\\[6pt]
-            &\Longrightarrow\quad \lim_{\vec{x} \to \vec{a}} f(\vec{x}) \neq \vec{b}_2.
-            \end{aligned}
+            f\big( B(\vec{a}, \delta_2) \setminus \{\vec{a}\} \big) \not\subseteq B(\vec{b}_2, \varepsilon) \quad \Longrightarrow \quad \lim_{\vec{x} \to \vec{a}} f(\vec{x}) \neq \vec{b}_2.
             $$
             """,
+            lk.figure(_fig),
         ]
     )
     return
@@ -545,12 +515,9 @@ def _(Figure, cross_axes, lk, math, np, theta):
 
     lk.example(
         [
-            r"$f(\vec{x}) = \dfrac{(x^1)^2}{\lVert \vec{x} \rVert^2} = \dfrac{(x^1)^2}{(x^1)^2 + (x^2)^2}$",
-            lk.aside(
-                r"Claim: &nbsp; $\displaystyle\lim_{\vec{x} \to \vec{0}} f(\vec{x})$ $\mk{\text{does not exist}}$!",
-                "it is not well-defined",
-            ),
-            lk.interactive(_fig, controls=[theta]),
+            r"$f : \mathbb{R}^2 \setminus \{\vec{0}\} \longrightarrow \mathbb{R}$, &nbsp; $f(\vec{x}) = \dfrac{(x^1)^2}{\lVert \vec{x} \rVert^2} = \dfrac{(x^1)^2}{(x^1)^2 + (x^2)^2}$",
+            r"Claim: &nbsp; $\displaystyle\lim_{\vec{x} \to \vec{0}} f(\vec{x})$ **does not exist**, i.e., is not well-defined.",
+            lk.interactive(_fig, controls=[theta], readout=lk.table([(r"$f(\vec{x}) = \cos^2\theta$", f"${_val:.2f}$")])),
         ],
         label="ex-no-limit",
     )
@@ -563,36 +530,23 @@ def _(lk):
     # proof of the claim: two ways of approaching 0
     lk.proof(
         [
-            r"Let's consider two different ways $\vec{x}$ can approach $\vec{0}$",
-            lk.aside(
-                r"> 1\. &nbsp; along $\vec{x} = t\vec{e}_1 = \begin{bmatrix} t \\ 0 \end{bmatrix}$ for $t \neq 0$",
-                r"since $\vec{x} \neq \vec{0}$",
-            ),
-            lk.aside(r"> > $f(t\vec{e}_1) = \dfrac{t^2}{t^2 + 0^2} = \mk{1}$", "constant"),
-            r"> > For any chosen $\varepsilon > 0$",
-            lk.aside(
-                r"> > > $0 < \lVert t\vec{e}_1 - \vec{0} \rVert \mk{{} < \delta}$ &nbsp; $\Longrightarrow$ &nbsp; $\lVert f(t\vec{e}_1) - 1 \rVert = 0 < \varepsilon$",
-                r"for every $\delta > 0$!<br>since $f(t\vec{e}_1) = 1$ is constant!",
-            ),
+            r"Let's consider two different ways $\vec{x}$ can approach $\vec{0}$:",
+            r"> 1\. &nbsp; along $\vec{x} = t\vec{e}_1 = \begin{bmatrix} t \\ 0 \end{bmatrix}$ for $t \neq 0$, since $\vec{x} \neq \vec{0}$:",
+            r"> > $f(t\vec{e}_1) = \dfrac{t^2}{t^2 + 0^2} = 1$ is constant for all $t \neq 0$.",
+            r"> > For any chosen $\varepsilon > 0$ and every $\delta > 0$,",
+            r"> > > $0 < \lVert t\vec{e}_1 - \vec{0} \rVert < \delta$ &nbsp; $\Longrightarrow$ &nbsp; $\lvert f(t\vec{e}_1) - 1 \rvert = 0 < \varepsilon$.",
             r"> > $\therefore$ &nbsp; $\displaystyle\lim_{\substack{\vec{x} \to \vec{0} \\ \vec{x} = t\vec{e}_1}} f(\vec{x}) = 1$.",
             lk.gap(),
-            r"""
-            > 2\. &nbsp; along $\vec{x} = s\vec{e}_2 = \begin{bmatrix} 0 \\ s \end{bmatrix}$ for $s \neq 0$
-
-            > > $f(s\vec{e}_2) = \dfrac{0^2}{0^2 + s^2} = 0 \quad \forall \, s \neq 0$
-
-            > > For any $\varepsilon > 0$
-            """,
-            lk.aside(
-                r"> > > $0 < \lVert s\vec{e}_2 - \vec{0} \rVert \mk{{} < \delta}$ &nbsp; $\Longrightarrow$ &nbsp; $\lVert f(s\vec{e}_2) - 0 \rVert = 0 < \varepsilon$",
-                r"for every $\delta > 0$!",
-            ),
-            r"> > $\therefore$ &nbsp; $\displaystyle\lim_{\substack{\vec{x} \to \vec{0} \\ \vec{x} = s\vec{e}_2}} f(\vec{x}) = 0$",
+            r"> 2\. &nbsp; along $\vec{x} = s\vec{e}_2 = \begin{bmatrix} 0 \\ s \end{bmatrix}$ for $s \neq 0$:",
+            r"> > $f(s\vec{e}_2) = \dfrac{0^2}{0^2 + s^2} = 0$ for all $s \neq 0$.",
+            r"> > For any $\varepsilon > 0$ and every $\delta > 0$,",
+            r"> > > $0 < \lVert s\vec{e}_2 - \vec{0} \rVert < \delta$ &nbsp; $\Longrightarrow$ &nbsp; $\lvert f(s\vec{e}_2) - 0 \rvert = 0 < \varepsilon$.",
+            r"> > $\therefore$ &nbsp; $\displaystyle\lim_{\substack{\vec{x} \to \vec{0} \\ \vec{x} = s\vec{e}_2}} f(\vec{x}) = 0$.",
             lk.gap(),
             r"""
-            two possible values for the limit
+            Since these two approaches yield different limit values,
 
-            > $\Longrightarrow$ &nbsp; limit is not well-defined!
+            > $\Longrightarrow$ &nbsp; the limit is not well-defined!
             """,
         ]
     )
@@ -603,9 +557,9 @@ def _(lk):
 def _(lk):
     # module: algebra of limits
     # theorem: limits of sums and products
-    lk.theorem(
+    lk.proposition(
         r"""
-        Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$, $g : \mathbb{R}^n \longrightarrow \mathbb{R}^m$, $\lambda : \mathbb{R}^n \longrightarrow \mathbb{R}$
+        Given $f : A \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}^m$, $g : A \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}^m$, $\lambda : A \subseteq \mathbb{R}^n \longrightarrow \mathbb{R}$
 
         > if $\displaystyle\lim_{\vec{x} \to \vec{a}} f(\vec{x}) = \vec{b}_1$, &nbsp; $\displaystyle\lim_{\vec{x} \to \vec{a}} g(\vec{x}) = \vec{b}_2$, &nbsp; $\displaystyle\lim_{\vec{x} \to \vec{a}} \lambda(\vec{x}) = \beta$
 
@@ -615,6 +569,7 @@ def _(lk):
 
         > > • &nbsp; $\displaystyle\lim_{\vec{x} \to \vec{a}} (f \cdot g)(\vec{x}) = \vec{b}_1 \cdot \vec{b}_2$
         """,
+        title="Limit Laws",
         label="thm-limit-algebra",
     )
     return

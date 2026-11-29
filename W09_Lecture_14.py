@@ -48,7 +48,7 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # Controls of the interactive figures. They are shown inside their figures, so modules can be moved freely.
-    theta = lk.slider(0, 180, step=5, value=30, label=r"$\theta$")
+    theta = lk.slider(0, 180, step=5, value=30, label=r"$\theta^\circ$")
     level = lk.slider(-1.2, 0.8, step=0.1, value=-0.5, label="$c$")
     return level, theta
 
@@ -58,48 +58,23 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        r"Higher derivatives of $f : \mathbb{R}^n \longrightarrow \mathbb{R}$",
-        lk.gap(),
-        lk.aside(
-            r"If $f$ is <span class='lk-mark'>$C^2$-smooth at $\vec{x} = \vec{a}$</span>",
-            r"continuous 2nd order partial<br>derivatives at $\vec{a}$",
-        ),
-        lk.aside(
-            r"""
-            $$
-            \Longrightarrow \quad f(\vec{x}) = \underbrace{f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a}) + \frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a})}_{\text{good quadratic approximation}} + \mk{o\big( \lVert \vec{x} - \vec{a} \rVert^2 \big)},
-            $$
-            """,
-            r"error goes to zero<br>faster than $\lVert \vec{x} - \vec{a} \rVert^2$",
-        ),
-        r"where",
-        lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            Df(\vec{a}) &= \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathrm{Mat}(1 \times n)\\[8pt]
-            Hf(\vec{a}) &= \begin{bmatrix} {\large\tfrac{\partial^2 f}{\partial x^1 \partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial^2 f}{\partial x^1 \partial x^n}}(\vec{a})\\ \vdots & \ddots & \vdots\\ {\large\tfrac{\partial^2 f}{\partial x^n \partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial^2 f}{\partial x^n \partial x^n}}(\vec{a}) \end{bmatrix} \in \mathrm{Mat}(n \times n).
-            \end{aligned}
-            $$
-            """,
-            [(1, "derivative matrix"), (2.6, "Hessian matrix")],
-            rows=3,
-        ),
+        r"If $f$ is $C^2$-smooth at $\vec{x} = \vec{a}$, meaning its 2nd-order partial derivatives are continuous at $\vec{a}$,",
+        r"""
+        $$
+        f(\vec{x}) = \underbrace{f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a}) + \frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a})}_{\text{quadratic approximation}} + o\big( \lVert \vec{x} - \vec{a} \rVert^2 \big),
+        $$
+        """,
+        r"where $o\big( \lVert \vec{x} - \vec{a} \rVert^2 \big)$ denotes an error going to zero faster than $\lVert \vec{x} - \vec{a} \rVert^2$, and",
+        r"""
+        $$
+        \begin{aligned}
+        Df(\vec{a}) &= \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathrm{Mat}(1 \times n), && (\text{derivative matrix})\\[8pt]
+        Hf(\vec{a}) &= \begin{bmatrix} {\large\tfrac{\partial^2 f}{\partial x^1 \partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial^2 f}{\partial x^1 \partial x^n}}(\vec{a})\\ \vdots & \ddots & \vdots\\ {\large\tfrac{\partial^2 f}{\partial x^n \partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial^2 f}{\partial x^n \partial x^n}}(\vec{a}) \end{bmatrix} \in \mathrm{Mat}(n \times n). && (\text{Hessian matrix})
+        \end{aligned}
+        $$
+        """,
         title="Last time",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        lk.aside(
-            r"Application to <span class='lk-mark'>optimization</span>",
-            "finding maximal / minimal values<br>of scalar valued functions",
-        ),
-        title="In this lecture",
+        topic=r"Higher derivatives of $f : \mathbb{R}^n \longrightarrow \mathbb{R}$",
     )
     return
 
@@ -129,18 +104,19 @@ def _(lk):
             r"""
             Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$, a point $\vec{a} \in \mathbb{R}^n$ is
 
-            > • &nbsp; a **local maximum** of $f$ if there is some open ball $B(\vec{a}, \delta)$ centered at $\vec{a}$ such that
-            """,
-            lk.aside(
-                r"$$ \mk{f(\vec{x}) \leq f(\vec{a})} \quad \forall \, \vec{x} \in B(\vec{a}, \delta). $$",
-                r"the value of $f$ at $\vec{a}$ is the<br>largest value nearby $\vec{x} = \vec{a}$",
-            ),
-            r"""
-            > • &nbsp; a **local minimum** of $f$ if there is some open ball $B(\vec{a}, \delta)$ centered at $\vec{a}$ such that
+            > • &nbsp; a **local maximum** of $f$ if there is an open ball $B(\vec{a}, \delta)$ centered at $\vec{a}$ such that
 
             $$
-            f(\vec{x}) \geq f(\vec{a}) \quad \forall \, \vec{x} \in B(\vec{a}, \delta).
+            f(\vec{x}) \leq f(\vec{a}) \quad \forall \, \vec{x} \in B(\vec{a}, \delta) \qquad (\text{largest value near } \vec{a}).
             $$
+
+            > • &nbsp; a **local minimum** of $f$ if there is an open ball $B(\vec{a}, \delta)$ centered at $\vec{a}$ such that
+
+            $$
+            f(\vec{x}) \geq f(\vec{a}) \quad \forall \, \vec{x} \in B(\vec{a}, \delta) \qquad (\text{smallest value near } \vec{a}).
+            $$
+
+            A local maximum or local minimum of $f$ is called a **local extremum** of $f$.
             """,
         ],
         label="def-local-extrema",
@@ -153,16 +129,8 @@ def _(lk):
     # module: local extrema
     # theorem: gradient at a local extremum
     lk.theorem(
-        [
-            lk.aside(
-                r"If $f$ is differentiable at $\vec{a}$ and $\vec{a}$ is <span class='lk-mark'>a local maximum or a local minimum of $f$</span>",
-                r"a local extremum of $f$",
-            ),
-            lk.aside(
-                r"then $\mk{\vec{\nabla} f(\vec{a}) = \vec{0}} \in \mathbb{R}^n$",
-                r"equivalently, $Df(\vec{a}) \in \mathrm{Mat}(1 \times n)$<br>is the zero matrix",
-            ),
-        ],
+        r"If $f$ is differentiable at $\vec{a}$ and $\vec{a}$ is a local extremum of $f$, then $\vec{\nabla} f(\vec{a}) = \vec{0} \in \mathbb{R}^n$ (equivalently, $Df(\vec{a}) = 0 \in \mathrm{Mat}(1 \times n)$).",
+        title="First Derivative Test",
         label="thm-critical",
     )
     return
@@ -222,7 +190,7 @@ def _(lk, np):
 def _(Figure, cross_axes, lk, np):
     # module: local extrema
     # proof: gradient at a local extremum
-    # y = g(t) with its local maximum at t = 0 and the line y = g(0) touching it there
+    # y = g(t) with its local maximum at t = 0 and the horizontal tangent line y = g(0)
     _fig = Figure(figsize=(2.6, 1.7), layout="constrained")
     _ax = _fig.add_axes((0, 0, 1, 1))
     _ax.set_xlim(-1.3, 2.4)
@@ -231,9 +199,9 @@ def _(Figure, cross_axes, lk, np):
     _ax.axis("off")
     cross_axes(_ax, (-1.25, 2.3), (-0.45, 1.85), "$t$")
     _t = np.linspace(-1.2, 2.2, 300)
-    _g = 1.25 * np.exp(-2.2 * _t**2) + 0.9 * np.exp(-2.5 * (_t - 1.7) ** 2) - 0.25 + 0.15 * _t
+    _g = 1.25 * np.exp(-2.2 * _t**2) + 0.9 * np.exp(-2.5 * (_t - 1.7) ** 2) - 0.25
     _ax.plot(_t, _g, color=lk.GREEN, lw=1.6)
-    _g0 = 1.25 * np.exp(0) + 0.9 * np.exp(-2.5 * 1.7**2) - 0.25
+    _g0 = 1.25 + 0.9 * np.exp(-2.5 * 1.7**2) - 0.25
     _ax.plot([-0.55, 0.55], [_g0, _g0], color=lk.RED, lw=1.4)
     _ax.plot(0, _g0, "o", color="black", ms=3.5, zorder=5)
     _ax.text(2.2, 0.42, "$y = g(t)$", color=lk.GREEN, fontsize=12, ha="right", va="top")
@@ -241,37 +209,32 @@ def _(Figure, cross_axes, lk, np):
     lk.proof(
         [
             r"""
-            Let's assume $\vec{a}$ is a local maximum of $f$.
+            Consider $g : \mathbb{R} \longrightarrow \mathbb{R}$, &nbsp; $g(t) = f(\vec{a} + t\vec{e}_1)$.
 
-            Consider $g : \mathbb{R} \longrightarrow \mathbb{R}$, &nbsp; $t \longmapsto g(t) = f(\vec{a} + t\vec{e}_1)$.
-
-            Since $\vec{x} = \vec{a}$ is local maximum of $f$, $t = 0$ is local maximum of $g$
+            If $\vec{a}$ is a local maximum of $f$, then $t = 0$ is a local maximum of $g$:
 
             > $f(\vec{a}) \geq f(\vec{x}) \quad \forall \, \vec{x} \in B(\vec{a}, \delta)$
 
             > > $\Longrightarrow$ &nbsp; $g(0) = f(\vec{a}) \geq g(t) = f(\vec{a} + t\vec{e}_1) \quad \forall \, t \in (-\delta, \delta)$
+
+            Since $f$ is differentiable at $\vec{a}$, $g$ is differentiable at $t = 0$:
+
+            $$
+            g'(0) = \lim_{t \to 0} \frac{g(t) - g(0)}{t} = \lim_{t \to 0} \frac{f(\vec{a} + t\vec{e}_1) - f(\vec{a})}{t} = \frac{\partial f}{\partial x^1}(\vec{a}).
+            $$
+
+            From single-variable calculus:
+
+            > $\Longrightarrow$ &nbsp; $\displaystyle g'(0) = \frac{\partial f}{\partial x^1}(\vec{a}) = 0$.
+
+            Repeating with $g(t) = f(\vec{a} + t\vec{e}_i)$ for each $i = 1, \dots, n$ gives
+
+            $$
+            \vec{\nabla} f(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\ \vdots \\ {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} = \vec{0}.
+            $$
             """,
             lk.figure(lk.frame("L14-max", lk.H3D, width=520)),
-            r"""
-            Since $f$ is differentiable at $\vec{x} = \vec{a}$, $g$ is differentiable at $t = 0$.
-
-            > $$
-            > g'(0) = \lim_{t \to 0} \frac{g(t) - g(0)}{t} = \lim_{t \to 0} \frac{f(\vec{a} + t\vec{e}_1) - f(\vec{a})}{t} = \frac{\partial f}{\partial x^1}(\vec{a})
-            > $$
-            """,
-            lk.side(
-                r"""
-                From single variable calculus
-
-                > $\Longrightarrow$ &nbsp; $\displaystyle g'(0) = \frac{\partial f}{\partial x^1}(\vec{a}) = 0$
-                """,
-                _fig,
-            ),
-            r"""
-            Repeat with $g(t) = f(\vec{a} + t\vec{e}_i)$ for each $i = 1, \dots, n$
-
-            > $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\ \vdots \\ {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} = \begin{bmatrix} 0 \\ \vdots \\ 0 \end{bmatrix} = \vec{0}$
-            """,
+            lk.figure(_fig),
         ]
     )
     return
@@ -293,13 +256,12 @@ def _(lk):
     # module: local extrema
     # remark: critical points and local extrema
     lk.remark(
-        r"""
-        Local extremum where $f$ is differentiable
-
-        > $\Longrightarrow$ &nbsp; critical point!
-
-        Critical point &nbsp; $\not\Longrightarrow$ &nbsp; local extremum!
-        """
+        lk.rows(
+            [
+                ("Local extremum", r"$\Rightarrow$", "critical point", r"*(where $f$ is differentiable)*"),
+                ("Critical point", r"$\nRightarrow$", "local extremum", ""),
+            ]
+        )
     )
     return
 
@@ -367,19 +329,22 @@ def _(lk, theta):
     lk.example(
         [
             r"""
-            $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = -(x^1)^2 + (x^2)^2$
+            $f(x^1, x^2) = -(x^1)^2 + (x^2)^2$
 
-            > $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} -2x^1 \\ 2x^2 \end{bmatrix}$ &nbsp; $\Longrightarrow$ &nbsp; $\vec{x} = \vec{0}$ is a critical point!
-
-            > $f(\vec{0}) = -0^2 + 0^2 = 0$, but
-
-            > > <span class="lk-tab" style="--lk-tab: 23em">$f(\vec{x}) = -t^2 < 0$ for $\vec{x} = t\vec{e}_1 = \begin{bmatrix} t \\ 0 \end{bmatrix}$, with $t \neq 0$</span>$\leadsto$ &nbsp; $\vec{0}$ not min!
-
-            > and
-
-            > > <span class="lk-tab" style="--lk-tab: 23em">$f(\vec{x}) = s^2 > 0$ for $\vec{x} = s\vec{e}_2 = \begin{bmatrix} 0 \\ s \end{bmatrix}$, with $s \neq 0$</span>$\leadsto$ &nbsp; $\vec{0}$ not max!
+            > $\vec{\nabla} f(x^1, x^2) = \begin{bmatrix} -2x^1 \\ 2x^2 \end{bmatrix} = \vec{0}$ &nbsp; $\Longrightarrow$ &nbsp; $\vec{0} = (0, 0)$ is a critical point, with $f(0, 0) = 0$.
             """,
-            lk.aside(lk.interactive(lk.frame("L14-saddle", lk.H3D, width=520), controls=[theta]), "looks like a horse saddle"),
+            lk.rows(
+                [
+                    (r"•", r"$f(t, 0) = -t^2 < 0$, &nbsp; $t \neq 0$", r"$\leadsto$", r"$(0, 0)$ is not a local min"),
+                    (r"•", r"$f(0, s) = s^2 > 0$, &nbsp; $s \neq 0$", r"$\leadsto$", r"$(0, 0)$ is not a local max"),
+                ],
+                indent=1,
+            ),
+            lk.interactive(
+                lk.frame("L14-saddle", lk.H3D, width=520),
+                controls=[theta],
+                caption=r"Horse saddle: sections along $\vec{e}_1$, $\vec{e}_2$, and $\vec{u} = (\cos\theta, \sin\theta)^T$.",
+            ),
         ],
         label="ex-saddle",
     )
@@ -399,20 +364,13 @@ def _(lk):
     # module: second derivative test
     # prose: the Hessian matrix decides
     lk.prose(
-        r"Given a critical point, how do we distinguish its type (local max, local min, saddle)?",
-        r"> $\leadsto$ &nbsp; look at the Hessian matrix!",
-        lk.aside(
-            r"> $\leadsto$ &nbsp; if $\vec{a}$ is <span class='lk-mark'>critical point</span> of $f$",
-            r"$Df(\vec{a}) = 0 \in \mathrm{Mat}(1 \times n)$",
-        ),
-        lk.aside(
-            r"""
-            $$
-            f(\vec{x}) \mathrel{\mk{\approx}} f(\vec{a}) + \underbrace{\frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a})}_{\begin{array}{c} \text{determines the behavior} \\ \text{of } f \text{ near } \vec{x} = \vec{a} \end{array}}
-            $$
-            """,
-            r"$\approx$ near $\vec{x} = \vec{a}$",
-        ),
+        r"Given a critical point $\vec{a}$, how do we classify its type: local max, local min, or saddle?",
+        r"> $\leadsto$ &nbsp; look at the Hessian matrix $Hf(\vec{a})$: since $\vec{a}$ is a critical point, $Df(\vec{a}) = 0 \in \mathrm{Mat}(1 \times n)$, so near $\vec{x} = \vec{a}$,",
+        r"""
+        $$
+        f(\vec{x}) \approx f(\vec{a}) + \underbrace{\frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a})}_{\mathclap{\begin{array}{c} \text{determines the behavior} \\ \text{of } f \text{ near } \vec{x} = \vec{a} \end{array}}}.
+        $$
+        """,
     )
     return
 
@@ -451,38 +409,16 @@ def _(Figure, cross_axes, lk, np):
         _ax.set_title(_name, fontsize=13, y=-0.16)
     lk.recall(
         [
-            r"""
-            $f : \mathbb{R} \longrightarrow \mathbb{R}$ $C^2$-smooth with $f'(a) = 0$
-
-            > • &nbsp; <span class="lk-tab" style="--lk-tab: 6.5em">$f''(a) < 0$</span>$\Longrightarrow$ &nbsp; local maximum
-
-            > • &nbsp; <span class="lk-tab" style="--lk-tab: 6.5em">$f''(a) > 0$</span>$\Longrightarrow$ &nbsp; local minimum
-
-            > • &nbsp; <span class="lk-tab" style="--lk-tab: 6.5em">$f''(a) = 0$</span>$\Longrightarrow$ &nbsp; need more information
-
-            because near $x = a$
-            """,
-            lk.aside(
-                r"$$ f(x) = f(a) + f'(a)(x - a) + \frac{1}{2} f''(a)(x - a)^2 + \mk{o\big( (x - a)^2 \big)} $$",
-                r"error goes to zero<br>faster than $(x - a)^2$",
+            r"For $f : \mathbb{R} \longrightarrow \mathbb{R}$ $C^2$-smooth with $f'(a) = 0$, near $x = a$:",
+            r"$$ f(x) = f(a) + \frac{1}{2} f''(a)(x - a)^2 + o\big( (x - a)^2 \big). $$",
+            lk.rows(
+                [
+                    (r"•", r"$f''(a) < 0$", r"$\leadsto$", "parabola opens downwards", r"$\Longrightarrow$", "local maximum"),
+                    (r"•", r"$f''(a) > 0$", r"$\leadsto$", "parabola opens upwards", r"$\Longrightarrow$", "local minimum"),
+                    (r"•", r"$f''(a) = 0$", r"$\leadsto$", "degenerates to a horizontal line", r"$\Longrightarrow$", "inconclusive"),
+                ],
+                indent=1,
             ),
-            r"""
-            and if $a$ is critical point
-
-            > $\Longrightarrow$ &nbsp; $\displaystyle f(x) \approx f(a) + \frac{1}{2} f''(a)(x - a)^2$
-
-            > > • &nbsp; if $f''(a) < 0$ &nbsp; $\leadsto$ &nbsp; parabola opens downwards
-
-            > > > $\Longrightarrow$ &nbsp; $a$ is local max
-
-            > > • &nbsp; if $f''(a) > 0$ &nbsp; $\leadsto$ &nbsp; parabola opens upwards
-
-            > > > $\Longrightarrow$ &nbsp; $a$ is local min
-
-            > > • &nbsp; if $f''(a) = 0$ &nbsp; $\leadsto$ &nbsp; parabola degenerates to a horizontal line …
-
-            > > > $\Longrightarrow$ &nbsp; not sufficient info
-            """,
             lk.figure(_fig),
         ]
     )
@@ -495,7 +431,7 @@ def _(lk):
     # prose: towards two variables
     lk.prose(
         r"""
-        $\leadsto$ &nbsp; we will generalize this for $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$
+        $\leadsto$ &nbsp; we generalize this to $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$
 
         $\leadsto$ &nbsp; for $n > 2$ we need tools from Linear Algebra
         """
@@ -566,69 +502,41 @@ def _(lk, np):
     )
     lk.prose(
         r"""
-        For $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, $C^2$-smooth at a critical point $\vec{a}$
-
-        > $\displaystyle f(\vec{x}) \approx f(\vec{a}) + \frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a}) = q(\vec{x})$
-        """,
-        lk.aside(
-            r"Let's write $Hf(\vec{a}) = \begin{bmatrix} A & B \\ \mk{C} & D \end{bmatrix} \in \mathrm{Mat}(2 \times 2)$, that is, let",
-            r"$C = B$",
-        ),
-        r"""
-        > $$
-        > \begin{aligned}
-        > A &= \frac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{a}) & \qquad B &= \frac{\partial^2 f}{\partial x^1 \partial x^2}(\vec{a})\\[6pt]
-        > C &= \frac{\partial^2 f}{\partial x^2 \partial x^1}(\vec{a}) = B & \qquad D &= \frac{\partial^2 f}{\partial x^2 \partial x^2}(\vec{a})
-        > \end{aligned}
-        > $$
+        For $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ $C^2$-smooth at a critical point $\vec{a}$,
 
         $$
-        \Longrightarrow \quad q(\vec{x}) = f(\vec{a}) + \frac{1}{2} \Big( A \underbrace{(x^1 - a^1)^2}_{(v^1)^2} + 2B \underbrace{(x^1 - a^1)(x^2 - a^2)}_{v^1 v^2} + D \underbrace{(x^2 - a^2)^2}_{(v^2)^2} \Big)
+        f(\vec{x}) \approx q(\vec{x}) = f(\vec{a}) + \frac{1}{2} (\vec{x} - \vec{a}) \cdot Hf(\vec{a})(\vec{x} - \vec{a}).
+        $$
+        """,
+        r"Write $Hf(\vec{a}) = \begin{bmatrix} A & B \\ C & D \end{bmatrix} \in \mathrm{Mat}(2 \times 2)$, where $C = B$ by symmetry:",
+        r"""
+        $$
+        \begin{aligned}
+        A &= \frac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{a}), & \qquad B &= \frac{\partial^2 f}{\partial x^1 \partial x^2}(\vec{a}),\\[6pt]
+        C &= \frac{\partial^2 f}{\partial x^2 \partial x^1}(\vec{a}) = B, & \qquad D &= \frac{\partial^2 f}{\partial x^2 \partial x^2}(\vec{a}),
+        \end{aligned}
+        $$
+
+        $$
+        \Longrightarrow \quad q(\vec{x}) = f(\vec{a}) + \frac{1}{2} \Big( A \underbrace{(x^1 - a^1)^2}_{(v^1)^2} + 2B \underbrace{(x^1 - a^1)(x^2 - a^2)}_{v^1 v^2} + D \underbrace{(x^2 - a^2)^2}_{(v^2)^2} \Big).
         $$
         """,
         lk.gap(),
         r"""
-        if $A \neq 0$ &nbsp; $\leadsto$ &nbsp; complete the square
+        **Case $A \neq 0$:** complete the square
 
-        > $\Longrightarrow$ &nbsp; $\displaystyle q(\vec{x}) = f(\vec{a}) + \frac{1}{2} \left( A \left( v^1 + \frac{B}{A} v^2 \right)^2 + \frac{AD - B^2}{A} (v^2)^2 \right)$
+        $$
+        q(\vec{x}) = f(\vec{a}) + \frac{1}{2} \left( A \left( v^1 + \frac{B}{A} v^2 \right)^2 + \frac{AD - B^2}{A} (v^2)^2 \right).
+        $$
         """,
-        lk.aside(
-            r"> • &nbsp; if <span class='lk-mark'>$A < 0$ and $AD - B^2 > 0$</span>, then $\mathrm{graph}(q)$ is a paraboloid opening downwards",
-            "negative definite",
-        ),
-        lk.aside(
-            r"> • &nbsp; if <span class='lk-mark'>$A > 0$ and $AD - B^2 > 0$</span>, then $\mathrm{graph}(q)$ is a paraboloid opening upwards",
-            "positive definite",
-        ),
-        lk.aside(
-            r"> • &nbsp; if <span class='lk-mark'>$A \neq 0$ and $AD - B^2 < 0$</span>, then $\mathrm{graph}(q)$ is a horse saddle",
-            "indefinite",
-        ),
-        lk.aside(
-            r"> • &nbsp; if $A \neq 0$ and <span class='lk-mark'>$AD - B^2 = 0$</span>",
-            "degenerate",
-        ),
-        r"> > $\Longrightarrow$ &nbsp; $\displaystyle q(\vec{x}) = f(\vec{a}) + \frac{1}{2} A \left( v^1 + \frac{B}{A} v^2 \right)^2$",
-        lk.aside(
-            r"> > $\Longrightarrow$ &nbsp; $\mathrm{graph}(q)$ contains a <span class='lk-mark'>horizontal line</span> …",
-            r"$\mathrm{graph}(q)$ is degenerate",
-        ),
+        r"> • &nbsp; $A < 0$ and $AD - B^2 > 0$ &nbsp; $\Longrightarrow$ &nbsp; $\mathrm{graph}(q)$ is a paraboloid opening downwards: **negative definite**.",
+        r"> • &nbsp; $A > 0$ and $AD - B^2 > 0$ &nbsp; $\Longrightarrow$ &nbsp; $\mathrm{graph}(q)$ is a paraboloid opening upwards: **positive definite**.",
+        r"> • &nbsp; $A \neq 0$ and $AD - B^2 < 0$ &nbsp; $\Longrightarrow$ &nbsp; $\mathrm{graph}(q)$ is a horse saddle: **indefinite**.",
+        r"> • &nbsp; $A \neq 0$ and $AD - B^2 = 0$ &nbsp; $\Longrightarrow$ &nbsp; $q(\vec{x}) = f(\vec{a}) + \tfrac{1}{2} A \big( v^1 + \tfrac{B}{A} v^2 \big)^2$, so $\mathrm{graph}(q)$ contains a horizontal line: **degenerate**.",
         lk.figure(_four),
-        r"""
-        if $A = 0$
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 7em">$B \neq 0$</span>$\Longrightarrow$ &nbsp; $\displaystyle q(\vec{x}) = f(\vec{a}) + \frac{1}{2} (2B v^1 + D v^2) v^2$
-
-        > <span class='lk-ghost'>• &nbsp; </span><span class="lk-tab" style="--lk-tab: 7em">&nbsp;&nbsp;&nbsp;&nbsp;$\Updownarrow$</span>
-
-        > <span class='lk-ghost'>• &nbsp; </span><span class="lk-tab" style="--lk-tab: 7em">$AD - B^2 < 0$</span>$\Longrightarrow$ &nbsp; $\mathrm{graph}(q)$ is a horse saddle
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 7em">$B = 0$</span>$\Longrightarrow$ &nbsp; $\displaystyle q(\vec{x}) = f(\vec{a}) + \frac{1}{2} D (v^2)^2$
-
-        > <span class='lk-ghost'>• &nbsp; </span><span class="lk-tab" style="--lk-tab: 7em">&nbsp;&nbsp;&nbsp;&nbsp;$\Updownarrow$</span>
-
-        > <span class='lk-ghost'>• &nbsp; </span><span class="lk-tab" style="--lk-tab: 7em">$AD - B^2 = 0$</span>$\Longrightarrow$ &nbsp; $\mathrm{graph}(q)$ contains a horizontal line
-        """,
+        r"**Case $A = 0$:**",
+        r"> • &nbsp; $B \neq 0$ &nbsp; $\Longleftrightarrow$ &nbsp; $AD - B^2 < 0$ &nbsp; $\Longrightarrow$ &nbsp; $q(\vec{x}) = f(\vec{a}) + \tfrac{1}{2}(2B v^1 + D v^2) v^2$, so $\mathrm{graph}(q)$ is a horse saddle: **indefinite**.",
+        r"> • &nbsp; $B = 0$ &nbsp; $\Longleftrightarrow$ &nbsp; $AD - B^2 = 0$ &nbsp; $\Longrightarrow$ &nbsp; $q(\vec{x}) = f(\vec{a}) + \tfrac{1}{2} D (v^2)^2$, so $\mathrm{graph}(q)$ contains a horizontal line: **degenerate**.",
     )
     return
 
@@ -638,17 +546,18 @@ def _(lk):
     # module: second derivative test
     # definition: definite, indefinite, degenerate
     lk.definition(
-        r"""
-        $H = \begin{bmatrix} A & B \\ B & D \end{bmatrix} \in \mathrm{Mat}(2 \times 2)$ is called
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 9.5em">**negative definite**</span>if $\det H > 0$ and $A < 0$
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 9.5em">**positive definite**</span>if $\det H > 0$ and $A > 0$
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 9.5em">**indefinite**</span>if $\det H < 0$
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 9.5em">**degenerate**</span>if $\det H = 0$
-        """,
+        [
+            r"A symmetric matrix $H = \begin{bmatrix} A & B \\ B & D \end{bmatrix} \in \mathrm{Mat}(2 \times 2)$ is called",
+            lk.rows(
+                [
+                    (r"•", r"**negative definite**", r"if $\det H > 0$ and $A < 0$,",),
+                    (r"•", r"**positive definite**", r"if $\det H > 0$ and $A > 0$,",),
+                    (r"•", r"**indefinite**", r"if $\det H < 0$,",),
+                    (r"•", r"**degenerate**", r"if $\det H = 0$.",),
+                ],
+                indent=1,
+            ),
+        ],
         label="def-definite",
     )
     return
@@ -659,18 +568,19 @@ def _(lk):
     # module: second derivative test
     # theorem: second derivative test
     lk.theorem(
-        r"""
-        $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$, $C^2$-smooth at a critical point $\vec{a}$
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 15em">if $Hf(\vec{a})$ is negative definite</span>$\Longrightarrow$ &nbsp; $\vec{a}$ is local max
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 15em">if $Hf(\vec{a})$ is positive definite</span>$\Longrightarrow$ &nbsp; $\vec{a}$ is local min
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 15em">if $Hf(\vec{a})$ is indefinite</span>$\Longrightarrow$ &nbsp; $\vec{a}$ is a saddle
-
-        > • &nbsp; <span class="lk-tab" style="--lk-tab: 15em">if $Hf(\vec{a})$ is degenerate</span>$\Longrightarrow$ &nbsp; not sufficient info …
-        """,
-        title="second derivative test",
+        [
+            r"Let $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ be $C^2$-smooth at a critical point $\vec{a}$.",
+            lk.rows(
+                [
+                    (r"•", r"$Hf(\vec{a})$ negative definite", r"$\Longrightarrow$", r"$\vec{a}$ is a local max."),
+                    (r"•", r"$Hf(\vec{a})$ positive definite", r"$\Longrightarrow$", r"$\vec{a}$ is a local min."),
+                    (r"•", r"$Hf(\vec{a})$ indefinite", r"$\Longrightarrow$", r"$\vec{a}$ is a saddle point."),
+                    (r"•", r"$Hf(\vec{a})$ degenerate", r"$\Longrightarrow$", r"inconclusive."),
+                ],
+                indent=1,
+            ),
+        ],
+        title="Second Derivative Test",
         label="thm-second-derivative-test",
     )
     return
@@ -716,8 +626,8 @@ def _(level, lk, np):
                 points=[((0, 0, 0), "#000000"), ((1, 1, -1), "#000000")],
                 axes=[((0, 0, 0), (2.4, 0, 0), "x^1", 90), ((0, 0, 0), (0, 2.4, 0), "x^2", 90), ((0, 0, 0), (0, 0, 2.6), "y", 90)],
                 texts=[
-                    ((0, 0, 0), r"\vec{a}", "#000000", -90, 8),
-                    ((1, 1, -1), r"\vec{b}", "#000000", 0, 9),
+                    ((0, 0, 0), r"(\vec{a}, f(\vec{a}))", "#000000", -90, 8),
+                    ((1, 1, -1), r"(\vec{b}, f(\vec{b}))", "#000000", 0, 9),
                     ((_top[0], _top[1], _f(*_top)), r"y = f(\vec{x})", lk.BLUE, 0, 6),
                     (_plane[3], r"y = c", lk.GREY, 180, 6),
                 ],
@@ -740,33 +650,102 @@ def _(level, lk):
     lk.example(
         [
             r"""
-            $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = (x^1)^3 - 3x^1 x^2 + (x^2)^3$
+            $f(x^1, x^2) = (x^1)^3 - 3x^1 x^2 + (x^2)^3$
 
-            > $\leadsto$ &nbsp; critical points: &nbsp; $\vec{\nabla} f(\vec{x}) = \begin{bmatrix} 3(x^1)^2 - 3x^2 \\ -3x^1 + 3(x^2)^2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$
+            > $\leadsto$ &nbsp; critical points: &nbsp; $\vec{\nabla} f(x^1, x^2) = \begin{bmatrix} 3(x^1)^2 - 3x^2 \\ -3x^1 + 3(x^2)^2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$
 
-            > > $\Longleftrightarrow$ &nbsp; $\begin{cases} x^2 = (x^1)^2 \\ x^1 = (x^2)^2 \end{cases}$ &nbsp; $\Longleftrightarrow$ &nbsp; $\begin{bmatrix} x^1 \\ x^2 \end{bmatrix} = \underbrace{\begin{bmatrix} 0 \\ 0 \end{bmatrix}}_{\vec{a}}$ or $\underbrace{\begin{bmatrix} 1 \\ 1 \end{bmatrix}}_{\vec{b}}$
+            > > $\Longleftrightarrow$ &nbsp; $\left\{\begin{aligned} x^2 &= (x^1)^2, \\ x^1 &= (x^2)^2 \end{aligned}\right.$ &nbsp; $\Longleftrightarrow$ &nbsp; $(x^1, x^2) = \underbrace{(0, 0)}_{\vec{a}}$ or $\underbrace{(1, 1)}_{\vec{b}}$
 
-            > $\leadsto$ &nbsp; Hessian matrix: &nbsp; $Hf(\vec{x}) = \begin{bmatrix} 6x^1 & -3 \\ -3 & 6x^2 \end{bmatrix}$
+            > $\leadsto$ &nbsp; Hessian matrix: &nbsp; $Hf(x^1, x^2) = \begin{bmatrix} 6x^1 & -3 \\ -3 & 6x^2 \end{bmatrix}$
             """,
-            lk.aside(
-                r"at $\vec{a} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$: &nbsp; $Hf(\vec{a}) = \begin{bmatrix} 0 & -3 \\ -3 & 0 \end{bmatrix}$ &nbsp; $\Longrightarrow$ &nbsp; $\mk{\det Hf(\vec{a}) = -9 < 0}$",
-                "indefinite",
-            ),
             r"""
-            <span class='lk-ghost'>at $\vec{a} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$: &nbsp; $Hf(\vec{a}) = \begin{bmatrix} 0 & -3 \\ -3 & 0 \end{bmatrix}$ &nbsp; </span>$\Longrightarrow$ &nbsp; $\vec{a}$ is a saddle
+            At $\vec{a} = (0, 0)$: &nbsp; $Hf(\vec{a}) = \begin{bmatrix} 0 & -3 \\ -3 & 0 \end{bmatrix}$, &nbsp; $\det Hf(\vec{a}) = -9 < 0$
+
+            > $\Longrightarrow$ &nbsp; $Hf(\vec{a})$ is indefinite, so $\vec{a}$ is a saddle point.
             """,
-            lk.aside(
-                r"""
-                at $\vec{b} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$: &nbsp; $Hf(\vec{b}) = \begin{bmatrix} 6 & -3 \\ -3 & 6 \end{bmatrix}$ &nbsp; $\Longrightarrow$ &nbsp; $\mk{\det Hf(\vec{b}) = 27 > 0}$, &nbsp; $\mk{\dfrac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{b}) = 6 > 0}$
-                """,
-                "positive definite",
-            ),
             r"""
-            <span class='lk-ghost'>at $\vec{b} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$: &nbsp; $Hf(\vec{b}) = \begin{bmatrix} 6 & -3 \\ -3 & 6 \end{bmatrix}$ &nbsp; </span>$\Longrightarrow$ &nbsp; $\vec{b}$ is local min
+            At $\vec{b} = (1, 1)$: &nbsp; $Hf(\vec{b}) = \begin{bmatrix} 6 & -3 \\ -3 & 6 \end{bmatrix}$, &nbsp; $\det Hf(\vec{b}) = 27 > 0$, &nbsp; $\dfrac{\partial^2 f}{\partial x^1 \partial x^1}(\vec{b}) = 6 > 0$
+
+            > $\Longrightarrow$ &nbsp; $Hf(\vec{b})$ is positive definite, so $\vec{b}$ is a local min.
             """,
-            lk.interactive(lk.frame("L14-level", lk.H3D, width=520), controls=[level]),
+            lk.interactive(
+                lk.frame("L14-level", lk.H3D, width=520),
+                controls=[level],
+                caption=r"Graph of $f$ cut by the horizontal plane $y = c$ along the level set $f = c$.",
+            ),
         ],
         label="ex-second-derivative-test",
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk, np):
+    # module: second derivative test
+    # figure scene: graph of f with two saddle points and a global minimum
+    def _f(x1, x2):
+        return x1**2 * np.exp(-(x1**2)) + x2**2
+
+    _L, _W = 2.2, 0.7
+    _u1, _u2 = np.meshgrid(np.linspace(-_L, _L, 89), np.linspace(-_W, _W, 29), indexing="ij")
+    _s1, _s2 = np.linspace(-_L, _L, 177), np.linspace(-_W, _W, 57)
+    _edges = [(_s1, np.full_like(_s1, _k), _f(_s1, _k), lk.BLUE, 1.4) for _k in (-_W, _W)]
+    _edges += [(np.full_like(_s2, _k), _s2, _f(_k, _s2), lk.BLUE, 1.4) for _k in (-_L, _L)]
+    lk.turntable(
+        -70,
+        42,
+        "graph of f with its two saddle points and its global minimum",
+        [
+            lk.panel(
+                1.0,
+                surfaces=[lk.sheet(_u1, _u2, _f(_u1, _u2), wire=[(0, 8, lk.BLUE, 0.6), (1, 4, lk.BLUE, 0.6)])],
+                lines=_edges + [(_s1, 0 * _s1, _f(_s1, 0), lk.BLUE, 2.0)],
+                points=[((-1, 0, _f(-1, 0)), lk.ORANGE), ((1, 0, _f(1, 0)), lk.ORANGE), ((0, 0, 0), lk.GREEN)],
+                axes=[((-2.35, 0, 0), (2.6, 0, 0), "x^1", -60), ((0, 0, 0), (0, 1.6, 0), "x^2", 0), ((0, 0, 0), (0, 0, 1.15), "y", 90)],
+                texts=[
+                    ((-1, 0, _f(-1, 0)), r"(\vec{a}, f(\vec{a}))", "black", 90, 7),
+                    ((1, 0, _f(1, 0)), r"(\vec{b}, f(\vec{b}))", "black", 90, 7),
+                    ((0, 0, 0), r"(\vec{0}, 0)", "black", 30, 12),
+                ],
+                box=((-2.3, 2.3), (-0.75, 0.75), (0, 0.9)),
+            )
+        ],
+        height=lk.H3D,
+        width=500,
+        key="L14-hess",
+        apart=True,
+        zoom=1.5,
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: second derivative test
+    # example: two saddle points and a global minimum
+    lk.example(
+        [
+            r"""
+            $f(x^1, x^2) = (x^1)^2 e^{-(x^1)^2} + (x^2)^2$
+
+            > $\leadsto$ &nbsp; critical points: &nbsp; $\vec{\nabla} f(x^1, x^2) = \begin{bmatrix} 2x^1 e^{-(x^1)^2} - 2(x^1)^3 e^{-(x^1)^2} \\ 2x^2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$
+
+            > > $\Longleftrightarrow$ &nbsp; $x^2 = 0$, &nbsp; $x^1 \big( 1 - (x^1)^2 \big) e^{-(x^1)^2} = 0$
+
+            > > $\Longleftrightarrow$ &nbsp; $x^2 = 0$, &nbsp; $x^1 \in \{ -1, 0, 1 \}$
+
+            > $\leadsto$ &nbsp; Hessian matrix: &nbsp; $Hf(x^1, x^2) = \begin{bmatrix} \big( 4(x^1)^4 - 10(x^1)^2 + 2 \big) e^{-(x^1)^2} & 0 \\ 0 & 2 \end{bmatrix}$
+            """,
+            r"> at $\vec{a} = (-1, 0)$ and $\vec{b} = (1, 0)$: &nbsp; $Hf(\vec{a}) = Hf(\vec{b}) = \begin{bmatrix} -4e^{-1} & 0 \\ 0 & 2 \end{bmatrix}$",
+            r"> > $\Longrightarrow$ &nbsp; indefinite $\Longrightarrow$ saddle points",
+            r"> at $\vec{0} = (0, 0)$: &nbsp; $Hf(\vec{0}) = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}$",
+            r"> > $\Longrightarrow$ &nbsp; positive definite $\Longrightarrow$ local min",
+            r"""
+            $\leadsto$ &nbsp; global minimum: &nbsp; $f(\vec{0}) = 0 < f(\vec{x}) \quad \forall \, \vec{x} \neq \vec{0}$
+            """,
+            lk.figure(lk.frame("L14-hess", lk.H3D, width=500)),
+        ],
+        label="ex-hessian",
     )
     return
 

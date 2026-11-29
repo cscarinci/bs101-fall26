@@ -20,8 +20,7 @@ async def _():
 
         await micropip.install(str(mo.notebook_location() / "public" / "lecturekit-0.1.0-py3-none-any.whl"), deps=False)
     import lecturekit as lk
-    from lecturekit.blocks import as_html
-    return Figure, as_html, lk, math, mo, np
+    return Figure, lk, math, np
 
 
 @app.cell(hide_code=True)
@@ -31,9 +30,8 @@ def _(lk):
 
 
 @app.cell(hide_code=True)
-def _(Figure, as_html, lk, math, mo, np):
-    # Helpers of this lecture: 2D sketches (bare axes, names beside points), arrowheads along a space curve, a walking
-    # figure standing on a curve in 3D, and a row of figures joined by maps that point either way
+def _(Figure, lk, math, np):
+    # Helpers of this lecture: 2D sketches (bare axes, names beside points), arrowheads along a space curve, and a walking figure in 3D
 
     def drawing(xlim, ylim, width):
         """A figure with one bare axis (no frame) filling it, its height set by the ranges."""
@@ -95,20 +93,7 @@ def _(Figure, as_html, lk, math, mo, np):
             seg((-0.16, 0), (0, 0.36), (0.16, 0)),
         ]
 
-    def maps_both(*parts):
-        """Figures in a row joined by maps, as lk.maps; a map name given as ("<", name) points to the left."""
-        cells = []
-        for i, part in enumerate(parts):
-            if i % 2:
-                left = isinstance(part, tuple)
-                name = part[1] if left else part
-                arrow = rf"$\xleftarrow{{\quad {name} \quad}}$" if left else rf"$\xrightarrow{{\quad {name} \quad}}$"
-                cells.append(f'<div class="lk-map">{mo.md(arrow).text}</div>')
-            else:
-                cells.append(f'<div class="lk-map-item">{as_html(part)}</div>')
-        return mo.Html(f'<div class="lk-maps">{"".join(cells)}</div>')
-
-    return beside, drawing, heads, maps_both, plane, walker3d
+    return beside, heads, plane, walker3d
 
 
 @app.cell(hide_code=True)
@@ -125,7 +110,7 @@ def _(heads, lk, np, walker3d):
     # module: recap
     # recap
     # an oriented dome S (blue) with its normal vectors (green) pointing in, and its boundary curve C = Bd(S) (red), run
-    # clockwise seen from above, with a walking figure standing along the normal
+    # clockwise seen from above, with a walking figure standing upside down on it
     _a = np.linspace(0, 2 * np.pi, 400)
     _bx, _by = 1.6 * np.cos(_a) * (1 + 0.08 * np.cos(3 * _a)), 1.2 * np.sin(_a) * (1 + 0.08 * np.cos(3 * _a))
     _r, _k = np.meshgrid(np.linspace(0, 1, 16), np.arange(400), indexing="ij")
@@ -136,13 +121,12 @@ def _(heads, lk, np, walker3d):
         _p = np.array([_rr * _bx[_kk], _rr * _by[_kk], 1.5 * np.sqrt(1 - _rr**2)])
         _g = np.array([_p[0] / 1.6**2, _p[1] / 1.2**2, _p[2] / 1.5**2])
         _n.append((_p, _p - 0.5 * _g / np.linalg.norm(_g), lk.GREEN, 1.3))
-    _i = 333
-    _ahead = np.array([_bx[_i - 1] - _bx[_i + 1], _by[_i - 1] - _by[_i + 1], 0.0])
-    _walk = walker3d((_bx[_i], _by[_i], 0.0), np.cross(_ahead, (0, 0, 1)), (0, 0, 1), h=0.6)
+    _i = 40
+    _walk = walker3d((_bx[_i] * 1.08, _by[_i] * 1.08, 0.0), (0, 0, -1), (np.sin(_a[_i]), -np.cos(_a[_i]), 0.0), h=0.5)
     _fig = lk.turntable(
         30,
-        26,
-        "a dome S with its normal vectors pointing in, and its boundary curve C run clockwise seen from above, with a walking figure standing along the normal",
+        18,
+        "a dome S with its normal vectors pointing in, and its boundary curve C run clockwise seen from above, with a walking figure upside down on it",
         [
             lk.panel(
                 1.0,
@@ -160,33 +144,15 @@ def _(heads, lk, np, walker3d):
     )
     lk.recap(
         r"""
-        $\vec{S}$ oriented surface
-
-        $\vec{C} = \mathrm{Bd}(\vec{S})$ boundary curve with positive orientation
+        $\vec{S}$ oriented surface, &nbsp; $\vec{C} = \mathrm{Bd}(\vec{S})$ boundary curve with positive orientation
 
         $$
         \int_{\vec{C}} \vec{F} \cdot d\vec{s} = \iint_{\vec{S}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A}
         $$
         """,
         lk.figure(_fig),
+        title="Last time",
         topic="Stokes' theorem",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        r"""
-        Why is Stokes' theorem useful?
-
-        Change of coordinates in $\mathbb{R}^2$
-
-        Triple integrals over simple 3d regions
-        """,
-        title="In this lecture",
     )
     return
 
@@ -196,6 +162,14 @@ def _(lk):
     # module: recap
     # references
     lk.references("MT 8.2, 6.2, 5.5")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: Stokes
+    # section
+    lk.section("Application of Stokes' theorem")
     return
 
 
@@ -238,40 +212,28 @@ def _(heads, lk, np):
     lk.example(
         [
             r"$\vec{F}(x, y, z) = \begin{bmatrix} e^{x^2} - y \\ x + z\cos(y) \\ xyz \end{bmatrix}$",
-            lk.aside(r"$\mk{S} = \lbrace x^2 + y^2 + {\large\tfrac{z^2}{4}} = 1, \ z \geqslant 0 \rbrace$", "ellipsoid"),
-            lk.aside(
-                r"$\displaystyle\iint_{\mk{\vec{S}}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} = \ ?$ &nbsp; $\leadsto$ &nbsp; $\vec{\nabla} \times \vec{F} = \begin{bmatrix} xz - \cos(y) \\ -yz \\ 2 \end{bmatrix}$",
-                "orient up",
-            ),
+            r"$S = \lbrace x^2 + y^2 + {\large\tfrac{z^2}{4}} = 1, \ z \geqslant 0 \rbrace$ (ellipsoid, oriented up).",
+            r"$\displaystyle\iint_{\vec{S}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} = \ ?$ &nbsp; $\leadsto$ &nbsp; $\vec{\nabla} \times \vec{F} = \begin{bmatrix} xz - \cos(y) \\ -yz \\ 2 \end{bmatrix}$.",
             r"""
             > $\leadsto$ &nbsp; $\vec{S} = \Phi(D)$, $\Phi(x, y) = \begin{bmatrix} x \\ y \\ 2\sqrt{1 - x^2 - y^2} \end{bmatrix}$ with $D = \lbrace (x, y) \mid x^2 + y^2 \leqslant 1 \rbrace$
+
+            $$
+            \begin{aligned}
+            \iint_{\vec{S}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} &= \iint_D \cdots && (\text{very messy!}) \\
+            &= \int_{\vec{C}} \vec{F} \cdot d\vec{s}. && (\text{by Stokes})
+            \end{aligned}
+            $$
+
+            $$
+            \begin{aligned}
+            \int_{\vec{C}} \vec{F} \cdot d\vec{s} &= \int_0^{2\pi} \underbrace{\vec{F}\!\left( \begin{bmatrix} \cos(t) \\ \sin(t) \\ 0 \end{bmatrix} \right)}_{\text{still messy}\ldots} \cdot \begin{bmatrix} -\sin(t) \\ \cos(t) \\ 0 \end{bmatrix} dt && \begin{array}{l} (\vec{C}\text{: circle on }xy\text{-plane,} \\ \ \text{counter-clockwise}) \end{array} \\[6pt]
+            &= \iint_{\vec{D}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} && \begin{array}{l} (\vec{D}\text{: disk on }xy\text{-plane,} \\ \ \text{use Stokes again!}) \end{array} \\[4pt]
+            &= \iint_D \begin{bmatrix} xz - \cos(y) \\ -yz \\ 2 \end{bmatrix} \cdot \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} dxdy \\[4pt]
+            &= 2 \iint_D dxdy = 2 \int_{-1}^{1} \left( \int_{-\sqrt{1 - x^2}}^{\sqrt{1 - x^2}} dy \right) dx \\
+            &= 2\pi && \begin{array}{l} (\text{2 times the area of} \\ \ \text{disk of radius } 1). \end{array}
+            \end{aligned}
+            $$
             """,
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \iint_{\vec{S}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} &= \iint_D \cdots \\
-                &= \int_{\vec{C}} \vec{F} \cdot d\vec{s}
-                \end{aligned}
-                $$
-                """,
-                [(1, "very messy!"), (2, r"$\leadsto$ use Stokes!")],
-                rows=2,
-            ),
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \int_{\mk{\vec{C}}} \vec{F} \cdot d\vec{s} &= \int_0^{2\pi} \underbrace{\vec{F}\left( \begin{bmatrix} \cos(t) \\ \sin(t) \\ 0 \end{bmatrix} \right)}_{\text{still messy}\ldots} \cdot \begin{bmatrix} -\sin(t) \\ \cos(t) \\ 0 \end{bmatrix} dt \\[6pt]
-                &= \iint_{\mk{\vec{D}}} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} \\
-                &= \iint_D \begin{bmatrix} xz - \cos(y) \\ -yz \\ 2 \end{bmatrix} \cdot \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} dxdy \\
-                &= 2 \iint_D dxdy = 2 \int_{-1}^{1} \left( \int_{-\sqrt{1 - x^2}}^{\sqrt{1 - x^2}} dy \right) dx = \mk{2\pi}
-                \end{aligned}
-                $$
-                """,
-                [(1, "circle on $xy$-plane<br>counter-clockwise"), (2, r"disk on $xy$-plane<br>$\leadsto$ use Stokes again!"), (4, "2 times the area of disk of radius 1")],
-                rows=4,
-            ),
             lk.figure(_fig),
         ],
         label="ex-ellipsoid",
@@ -283,7 +245,7 @@ def _(heads, lk, np):
 def _(lk):
     # module: change of coordinates
     # section
-    lk.section(r"Change of coordinates in $\mathbb{R}^2$")
+    lk.section(r"Polar coordinates in $\mathbb{R}^2$")
     return
 
 
@@ -299,7 +261,7 @@ def _(lk):
 def _(lk, np, pr, pth):
     # module: change of coordinates
     # scene (no visible output; the prose below shows it)
-    # the disk S of radius R in the xy-plane with its normal n (orange); the circle of radius r (red, the image of the
+    # the disk S of radius R in the xy-plane with its normal n (green); the circle of radius r (red, the image of the
     # segment r = r0), the radius at the angle theta (orange, the image of the segment theta = theta0) and the point
     # (s, t, 0) = (r cos theta, r sin theta, 0) (black). r and theta move with the sliders. R is drawn as 2
     _r0, _t0 = float(pr.value), float(pth.value)
@@ -336,12 +298,12 @@ def _(lk, np, pr, pth):
 
 
 @app.cell(hide_code=True)
-def _(beside, lk, maps_both, np, plane, pr, pth):
+def _(beside, lk, np, plane, pr, pth):
     # module: change of coordinates
     # text: two parameterizations of the disk
-    # left: the disk D in the (s, t)-plane with the point (s, t); right: the rectangle [0, R] x [0, 2 pi] in the
-    # (r, theta)-plane with the segment r = r0 (red), the segment theta = theta0 (orange) and the point (r, theta). R is
-    # drawn as 2, and theta / pi on the vertical axis
+    # left: the rectangle [0, R] x [0, 2 pi] in the (r, theta)-plane with the segment r = r0 (red), the segment
+    # theta = theta0 (orange) and the point (r, theta); middle: the disk D in the (s, t)-plane with the point (s, t).
+    # R is drawn as 2, and theta / pi on the vertical axis
     _r0, _t0 = float(pr.value), float(pth.value)
     _a = np.linspace(0, 2 * np.pi, 200)
     _fd, _ad = plane((-2.8, 3.2), (-2.8, 3.2), 2.8, names=("$s$", "$t$"), fontsize=17)
@@ -367,16 +329,18 @@ def _(beside, lk, maps_both, np, plane, pr, pth):
     beside(_ar, (0, 2), 180, r"$2\pi$", "black", 26, 18, fontsize=17)
     lk.prose(
         r"""
-        $\vec{S} = \lbrace (x, y, z) \mid x^2 + y^2 \leqslant R^2, \ z = 0 \rbrace \subset \mathbb{R}^3$ oriented up, has two natural parameterizations
+        $\vec{S} = \lbrace (x, y, z) \mid x^2 + y^2 \leqslant R^2, \ z = 0 \rbrace \subset \mathbb{R}^3$ oriented up has two natural parameterizations:
 
         $$
         \begin{aligned}
-        \Phi(s, t) &= \begin{bmatrix} s \\ t \\ 0 \end{bmatrix} \quad \text{for } s^2 + t^2 \leqslant R^2 \\
-        \Psi(r, \theta) &= \begin{bmatrix} r\cos\theta \\ r\sin\theta \\ 0 \end{bmatrix} \quad \text{for } 0 \leqslant r \leqslant R, \ 0 \leqslant \theta \leqslant 2\pi
+        \Phi(s, t) &= \begin{bmatrix} s \\ t \\ 0 \end{bmatrix}, & s^2 + t^2 \leqslant R^2, \\
+        \Psi(r, \theta) &= \begin{bmatrix} r\cos\theta \\ r\sin\theta \\ 0 \end{bmatrix}, & 0 \leqslant r \leqslant R, \ 0 \leqslant \theta \leqslant 2\pi,
         \end{aligned}
         $$
+
+        with $\Psi = \Phi \circ T$ for $T(r, \theta) = (r\cos\theta, r\sin\theta)$.
         """,
-        lk.interactive(maps_both(_fd, r"\Phi", lk.frame("L25-disk", lk.H3D), ("<", r"\Psi"), _fr), controls=[pr, pth]),
+        lk.interactive(lk.maps(_fr, r"T", _fd, r"\Phi", lk.frame("L25-disk", lk.H3D)), controls=[pr, pth]),
     )
     return
 
@@ -386,38 +350,32 @@ def _(lk):
     # module: change of coordinates
     # text: both parameterizations are compatible with the orientation
     lk.prose(
-        lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            \Phi_s \times \Phi_t &= \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \times \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \\[4pt]
-            \Psi_r \times \Psi_\theta &= \begin{bmatrix} \cos\theta \\ \sin\theta \\ 0 \end{bmatrix} \times \begin{bmatrix} -r\sin\theta \\ r\cos\theta \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ r \end{bmatrix}
-            \end{aligned}
-            $$
-            """,
-            "compatible with up orientation",
-            at=1.5,
-            rows=2,
-        ),
         r"""
-        Let $\vec{F}(x, y, z) = \begin{bmatrix} f(x, y, z) \\ g(x, y, z) \\ h(x, y, z) \end{bmatrix}$
+        $$
+        \begin{aligned}
+        \Phi_s \times \Phi_t &= \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \times \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}, \\[4pt]
+        \Psi_r \times \Psi_\theta &= \begin{bmatrix} \cos\theta \\ \sin\theta \\ 0 \end{bmatrix} \times \begin{bmatrix} -r\sin\theta \\ r\cos\theta \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ r \end{bmatrix}
+        \end{aligned}
+        $$
+
+        (both compatible with the up orientation). Let $\vec{F}(x, y, z) = \begin{bmatrix} f(x, y, z) \\ g(x, y, z) \\ h(x, y, z) \end{bmatrix}$:
 
         $$
         \begin{aligned}
         \iint_{\vec{S}} \vec{F} \cdot d\vec{A} &= \iint_D \vec{F}(s, t, 0) \cdot \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} dsdt \\
         &= \int_{-R}^{R} \int_{-\sqrt{R^2 - t^2}}^{\sqrt{R^2 - t^2}} h(s, t, 0) \, dsdt \\
         &= \iint_{[0, R] \times [0, 2\pi]} \vec{F}(r\cos\theta, r\sin\theta, 0) \cdot \begin{bmatrix} 0 \\ 0 \\ r \end{bmatrix} drd\theta \\
-        &= \int_0^{2\pi} \int_0^R h(r\cos\theta, r\sin\theta, 0) \, r \, drd\theta
+        &= \int_0^{2\pi} \int_0^R h(r\cos\theta, r\sin\theta, 0) \, r \, drd\theta.
         \end{aligned}
         $$
 
-        > $\Longrightarrow$ &nbsp; for any $h : \mathbb{R}^2 \longrightarrow \mathbb{R}$
+        > $\Longrightarrow$ &nbsp; for any $h : \mathbb{R}^2 \longrightarrow \mathbb{R}$,
 
         $$
         \int_{-R}^{R} \int_{-\sqrt{R^2 - y^2}}^{\sqrt{R^2 - y^2}} h(x, y) \, dxdy = \int_0^{2\pi} \int_0^R h(r\cos\theta, r\sin\theta) \, r \, drd\theta
         $$
 
-        > $\Longrightarrow$ &nbsp; $\displaystyle\int_{-R}^{R} \int_{-\sqrt{R^2 - y^2}}^{\sqrt{R^2 - y^2}} dxdy = \int_0^{2\pi} \int_0^R r \, drd\theta = 2\pi \, \frac{R^2}{2} = \pi R^2$
+        > $\Longrightarrow$ &nbsp; $\displaystyle\int_{-R}^{R} \int_{-\sqrt{R^2 - y^2}}^{\sqrt{R^2 - y^2}} dxdy = \int_0^{2\pi} \int_0^R r \, drd\theta = 2\pi \, \frac{R^2}{2} = \pi R^2$.
         """,
     )
     return
@@ -466,16 +424,18 @@ def _(heads, lk, np):
     lk.example(
         [
             r"$\vec{F} = \begin{bmatrix} -y^3 \\ x^3 \\ -z^3 \end{bmatrix}$, $C = \lbrace (x, y, z) \mid \overbrace{x^2 + y^2 = 1}^{S_1}, \ \overbrace{y + z = 2}^{S_2} \rbrace$",
-            lk.aside(r"$\displaystyle\int_{\mk{\vec{C}}} \vec{F} \cdot d\vec{s} = \ ?$", "say, counter-clockwise<br>seen from above"),
+            r"Compute $\displaystyle\int_{\vec{C}} \vec{F} \cdot d\vec{s}$, where $\vec{C}$ is oriented counter-clockwise seen from above.",
             r"""
             Stokes &nbsp; $\Longrightarrow$ &nbsp; $\displaystyle\int_{\vec{C}} \vec{F} \cdot d\vec{s} = \iint_{\vec{S}_3} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A}$
 
-            $\vec{\nabla} \times \vec{F} = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ -y^3 & x^3 & -z^3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 3(x^2 + y^2) \end{bmatrix}$
+            $$
+            \vec{\nabla} \times \vec{F} = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ \partial / \partial x & \partial / \partial y & \partial / \partial z \\ -y^3 & x^3 & -z^3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 3(x^2 + y^2) \end{bmatrix}
+            $$
 
             $S_3$ = piece of the plane inside the cylinder
 
             $$
-            S_3 = \lbrace (x, y, z) \mid \underbrace{x^2 + y^2 \leqslant 1}_{B(0, 1) \subset \mathbb{R}^2}, \ \underbrace{y + z = 2}_{z = 2 - y = f(x, y)} \rbrace
+            S_3 = \lbrace (x, y, z) \mid \underbrace{x^2 + y^2 \leqslant 1}_{B(0, 1) \subset \mathbb{R}^2}, \ \underbrace{y + z = 2}_{\mathclap{z = 2 - y = f(x, y)}} \rbrace
             $$
 
             $$
@@ -483,7 +443,7 @@ def _(heads, lk, np):
             \Longrightarrow \quad \iint_{\vec{S}_3} (\vec{\nabla} \times \vec{F}) \cdot d\vec{A} &= \iint_{B(0, 1)} \begin{bmatrix} 0 \\ 0 \\ 3(x^2 + y^2) \end{bmatrix} \cdot \begin{bmatrix} -f_x \\ -f_y \\ 1 \end{bmatrix} dxdy \\
             &= \iint_{B(0, 1)} 3(x^2 + y^2) \, dxdy \\
             &= \iint_{[0, 1] \times [0, 2\pi]} 3\big( (r\cos\theta)^2 + (r\sin\theta)^2 \big) \, r \, drd\theta \\
-            &= \int_0^{2\pi} \int_0^1 3r^2 \, r \, drd\theta = 2\pi \cdot \frac{3}{4} = \frac{3\pi}{2}
+            &= \int_0^{2\pi} \int_0^1 3r^2 \, r \, drd\theta = 2\pi \cdot \frac{3}{4} = \frac{3\pi}{2}.
             \end{aligned}
             $$
             """,
@@ -498,7 +458,7 @@ def _(heads, lk, np):
 def _(lk):
     # module: triple integrals
     # section
-    lk.section("Triple integrals over simple 3d regions")
+    lk.section("Triple integrals")
     return
 
 
@@ -568,7 +528,7 @@ def _(lk, nb):
 
         $\leadsto$ &nbsp; take the sum and then the $\lim$ $N \to \infty$
 
-        > if well defined, that is $\displaystyle\iiint_B f \, dV$
+        > if well-defined, that is $\displaystyle\iiint_B f \, dV$
         """,
         lk.interactive(lk.frame("L25-box", lk.H3D), controls=[nb]),
     )
@@ -581,7 +541,7 @@ def _(lk):
     # theorem: Fubini in 3d
     lk.theorem(
         r"""
-        If $f : B \subset \mathbb{R}^3 \longrightarrow \mathbb{R}$ is continuous
+        If $f : B \subset \mathbb{R}^3 \longrightarrow \mathbb{R}$ is continuous,
 
         $$
         \begin{aligned}
@@ -591,7 +551,7 @@ def _(lk):
         \end{aligned}
         $$
         """,
-        title="Fubini in 3d",
+        title="Fubini's Theorem in 3D",
         label="thm-fubini-3d",
     )
     return
@@ -608,7 +568,7 @@ def _(lk):
         $$
         \begin{aligned}
         \Longrightarrow \quad \iiint_B f \, dV &= \int_0^2 \left[ \int_0^1 \left( \int_0^1 (x + z) \, dx \right) dy \right] dz \\
-        &= \int_0^2 \left[ \int_0^1 \left( \tfrac{1}{2} + z \right) dy \right] dz = \int_0^2 \left( \tfrac{1}{2} + z \right) dz = 3
+        &= \int_0^2 \left[ \int_0^1 \left( \tfrac{1}{2} + z \right) dy \right] dz = \int_0^2 \left( \tfrac{1}{2} + z \right) dz = 3.
         \end{aligned}
         $$
         """,
@@ -629,7 +589,7 @@ def _(lk):
         W = \lbrace (x, y, z) \mid (x, y) \in D, \ \eta_1(x, y) \leqslant z \leqslant \eta_2(x, y) \rbrace
         $$
 
-        for $\eta_1, \eta_2 : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ continuous functions over a simple region $D \subseteq \mathbb{R}^2$.
+        for continuous functions $\eta_1, \eta_2 : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ with $\eta_1(x, y) \leqslant \eta_2(x, y)$ over a simple region $D \subseteq \mathbb{R}^2$.
         """,
         label="def-z-simple",
     )
@@ -665,17 +625,15 @@ def _(lk, np):
     )
     lk.example(
         [
-            lk.aside(r"$\mk{W} = \lbrace (x, y, z) \mid x, y, z \geqslant 0, \ x + y + z \leqslant 1 \rbrace$", "tetrahedron"),
+            r"Consider the tetrahedron $W = \lbrace (x, y, z) \mid x, y, z \geqslant 0, \ x + y + z \leqslant 1 \rbrace$:",
             r"""
-            > $\eta_1(x, y) = 0$
-
-            > $\eta_2(x, y) = 1 - x - y$
+            > $\eta_1(x, y) = 0$, &nbsp; $\eta_2(x, y) = 1 - x - y$
 
             > $$
             > \begin{aligned}
             > D &= \lbrace (x, y) \mid x, y \geqslant 0, \ x + y \leqslant 1 \rbrace \\
             > &= \lbrace (x, y) \mid x \in [0, 1], \ 0 \leqslant y \leqslant 1 - x \rbrace \\
-            > &= \lbrace (x, y) \mid y \in [0, 1], \ 0 \leqslant x \leqslant 1 - y \rbrace
+            > &= \lbrace (x, y) \mid y \in [0, 1], \ 0 \leqslant x \leqslant 1 - y \rbrace.
             > \end{aligned}
             > $$
             """,
@@ -692,12 +650,12 @@ def _(lk):
     # definition: triple integral over a z-simple region
     lk.definition(
         r"""
-        Given $W \subseteq \mathbb{R}^3$ a $z$-simple region and $f : W \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ a continuous function
+        Given a $z$-simple region $W \subseteq \mathbb{R}^3$ over a $y$-simple region $D = \lbrace (x, y) \mid a \leqslant x \leqslant b, \ \varphi_1(x) \leqslant y \leqslant \varphi_2(x) \rbrace$ and a continuous function $f : W \longrightarrow \mathbb{R}$,
 
         $$
         \begin{aligned}
         \iiint_W f \, dV &= \iint_D \left( \int_{\eta_1(x, y)}^{\eta_2(x, y)} f(x, y, z) \, dz \right) dxdy \\
-        &= \int_a^b \left[ \int_{\varphi_1(x)}^{\varphi_2(x)} \left( \int_{\eta_1(x, y)}^{\eta_2(x, y)} f(x, y, z) \, dz \right) dy \right] dx
+        &= \int_a^b \left[ \int_{\varphi_1(x)}^{\varphi_2(x)} \left( \int_{\eta_1(x, y)}^{\eta_2(x, y)} f(x, y, z) \, dz \right) dy \right] dx.
         \end{aligned}
         $$
         """,
@@ -726,7 +684,7 @@ def _(lk):
         \begin{aligned}
         \iiint_W dV &= \int_0^1 \left[ \int_0^{1 - x} \left( \int_0^{1 - x - y} dz \right) dy \right] dx \\
         &= \int_0^1 \left[ \int_0^{1 - x} (1 - x - y) \, dy \right] dx \\
-        &= \int_0^1 \left[ (1 - x)^2 - \frac{(1 - x)^2}{2} \right] dx = \frac{1}{6}
+        &= \int_0^1 \left[ (1 - x)^2 - \frac{(1 - x)^2}{2} \right] dx = \frac{1}{6}.
         \end{aligned}
         $$
 

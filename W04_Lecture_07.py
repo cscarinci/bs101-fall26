@@ -83,17 +83,10 @@ def _(lk):
     # module: recap
     # recap: multivariable functions and their global properties
     lk.recap(
-        r"> $\leadsto$ &nbsp; global properties (image, graph, level sets)",
+        r"$\leadsto$ &nbsp; global properties: image, graph, and level sets",
+        title="Last time",
         topic=r"Multivariable functions $f : A \subseteq \mathbb{R}^n \longrightarrow B \subseteq \mathbb{R}^m$",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(r"Local properties of paths $\gamma : A \subseteq \mathbb{R} \longrightarrow \mathbb{R}^m$", title="In this lecture")
     return
 
 
@@ -160,10 +153,7 @@ def _(lk):
             \gamma(t) = \vec{x} + t\vec{v} = \begin{bmatrix} x^1 + t v^1 \\ x^2 + t v^2 \end{bmatrix} = \begin{bmatrix} \gamma^1(t) \\ \gamma^2(t) \end{bmatrix}.
             $$
             """,
-            lk.aside(
-                r"> $\leadsto$ &nbsp; $\mk{\gamma^1(t) = x^1 + t v^1, \ \ \gamma^2(t) = x^2 + t v^2}$",
-                "pair of affine single variable functions",
-            ),
+            r"> $\leadsto$ &nbsp; $\gamma^1(t) = x^1 + t v^1$ and $\gamma^2(t) = x^2 + t v^2$ are a pair of affine single-variable functions.",
         ],
         label="ex-line",
     )
@@ -235,22 +225,19 @@ def _(angle_mark, blank, circle_axes, lk, math, mo, t_circle):
             $$
             \begin{aligned}
             \mathrm{Im}(\gamma) &= \left\{ \begin{bmatrix} y^1 \\ y^2 \end{bmatrix} \in \mathbb{R}^2 \;\middle|\; \exists \, t \in \mathbb{R}, \ y^1 = \gamma^1(t), \ y^2 = \gamma^2(t) \right\} \\
-            &= \left\{ \begin{bmatrix} \cos(t) \\ \sin(t) \end{bmatrix} \in \mathbb{R}^2 \;\middle|\; t \in \mathbb{R} \right\}
+            &= \left\{ \begin{bmatrix} \cos(t) \\ \sin(t) \end{bmatrix} \in \mathbb{R}^2 \;\middle|\; t \in \mathbb{R} \right\},
             \end{aligned}
             $$
             """,
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \mathrm{graph}(\gamma) &= \left\{ \begin{bmatrix} t \\ y^1 \\ y^2 \end{bmatrix} \in \mathbb{R} \times \mathbb{R}^2 = \mathbb{R}^3 \;\middle|\; t \in \mathbb{R}, \ y^1 = \gamma^1(t), \ y^2 = \gamma^2(t) \right\} \\
-                &= \left\{ \begin{bmatrix} t \\ \cos(t) \\ \sin(t) \end{bmatrix} \in \mathbb{R}^3 \;\middle|\; t \in \mathbb{R} \right\}
-                \end{aligned}
-                $$
-                """,
-                "helix",
-                at="last",
-            ),
+            r"""
+            $$
+            \begin{aligned}
+            \mathrm{graph}(\gamma) &= \left\{ \begin{bmatrix} t \\ y^1 \\ y^2 \end{bmatrix} \in \mathbb{R} \times \mathbb{R}^2 = \mathbb{R}^3 \;\middle|\; t \in \mathbb{R}, \ y^1 = \gamma^1(t), \ y^2 = \gamma^2(t) \right\} \\
+            &= \left\{ \begin{bmatrix} t \\ \cos(t) \\ \sin(t) \end{bmatrix} \in \mathbb{R}^3 \;\middle|\; t \in \mathbb{R} \right\},
+            \end{aligned}
+            $$
+            """,
+            r"which is a helix in $\mathbb{R}^3$.",
             lk.interactive(mo.hstack([_fig, lk.frame("L07-helix", lk.H3D, width=460)], justify="center", align="center", gap=1), controls=[t_circle]),
         ],
         label="ex-circle",
@@ -262,23 +249,17 @@ def _(angle_mark, blank, circle_axes, lk, math, mo, t_circle):
 def _(lk):
     # module: operations
     # remark: vector operations extended to paths
-    _ub = lambda a, b: r"\underbrace{" + a + r"}_{\begin{array}{c} \scriptstyle \text{" + b.replace("|", r"} \\ \scriptstyle \text{") + r"} \end{array}}"
     lk.remark(
         [
-            r"We can extend vector operations to paths",
-            r"> Given $\gamma : \mathbb{R} \longrightarrow \mathbb{R}^m$, $\sigma : \mathbb{R} \longrightarrow \mathbb{R}^m$, and $\lambda : \mathbb{R} \longrightarrow \mathbb{R}$",
-            "> • &nbsp; $" + _ub(r"(\gamma + \sigma)(t)", "addition|of paths") + r" \quad = \quad " + _ub(r"\gamma(t) + \sigma(t)", "addition|of vectors")
-            + r"$ &nbsp; $\leadsto$ &nbsp; $\gamma + \sigma : \mathbb{R} \longrightarrow \mathbb{R}^m$ $\rule[-2.2em]{0pt}{0pt}$",
-            "> • &nbsp; $" + _ub(r"(\lambda \gamma)(t)", "multiplication of|scalar function|and a path") + r" \quad = \quad "
-            + _ub(r"\lambda(t) \, \gamma(t)", "multiplication|of scalar|and vector")
-            + r"$ &nbsp; $\leadsto$ &nbsp; $\lambda \gamma : \mathbb{R} \longrightarrow \mathbb{R}^m$ $\rule[-3em]{0pt}{0pt}$",
-            "> • &nbsp; $" + _ub(r"(\gamma \cdot \sigma)(t)", "dot product|of paths") + r" \quad = \quad " + _ub(r"\gamma(t) \cdot \sigma(t)", "dot product|of vectors")
-            + r"$ &nbsp; $\leadsto$ &nbsp; $\gamma \cdot \sigma : \mathbb{R} \longrightarrow \mathbb{R}$ $\rule[-2.2em]{0pt}{0pt}$",
-            lk.aside(
-                "> • &nbsp; $" + _ub(r"(\gamma \times \sigma)(t)", r"cross-product of|paths in }\mathbb{R}^3\text{") + r" \quad = \quad "
-                + _ub(r"\gamma(t) \times \sigma(t)", r"cross-product of|vectors in }\mathbb{R}^3\text{")
-                + r"$ &nbsp; $\leadsto$ &nbsp; $\gamma \times \sigma : \mathbb{R} \longrightarrow \mathbb{R}^3$ $\rule[-2.2em]{0pt}{0pt}$",
-                "if&nbsp;$m = 3$",
+            r"We can extend vector operations pointwise to paths $\gamma, \sigma : A \subseteq \mathbb{R} \longrightarrow \mathbb{R}^m$ and $\lambda : A \subseteq \mathbb{R} \longrightarrow \mathbb{R}$:",
+            lk.rows(
+                [
+                    (r"•", r"$(\gamma + \sigma)(t) = \gamma(t) + \sigma(t)$", r"$\leadsto$", r"$\gamma + \sigma : A \longrightarrow \mathbb{R}^m$", r"*(addition of paths)*"),
+                    (r"•", r"$(\lambda \gamma)(t) = \lambda(t) \, \gamma(t)$", r"$\leadsto$", r"$\lambda \gamma : A \longrightarrow \mathbb{R}^m$", r"*(scalar function times path)*"),
+                    (r"•", r"$(\gamma \cdot \sigma)(t) = \gamma(t) \cdot \sigma(t)$", r"$\leadsto$", r"$\gamma \cdot \sigma : A \longrightarrow \mathbb{R}$", r"*(dot product of paths)*"),
+                    (r"•", r"$(\gamma \times \sigma)(t) = \gamma(t) \times \sigma(t)$", r"$\leadsto$", r"$\gamma \times \sigma : A \longrightarrow \mathbb{R}^3$", r"*(cross product, if $m = 3$)*"),
+                ],
+                indent=1,
             ),
         ]
     )
@@ -328,18 +309,12 @@ def _(lk):
     # definition: limit of a path
     lk.definition(
         [
-            r"Given $\gamma : \mathbb{R} \longrightarrow \mathbb{R}^m$, $a \in \mathbb{R}$ and $\vec{b} \in \mathbb{R}^m$, we say",
-            lk.aside(
-                r"$$ \lim_{t \to a} \gamma(t) \mk{{} = \vec{b}}, $$",
-                r"the limit of $\gamma$ as $t$ approaches $a$<br>is equal to $\vec{b}$",
-            ),
+            r"Given $\gamma : A \subseteq \mathbb{R} \longrightarrow \mathbb{R}^m$, $a \in \mathbb{R}$ and $\vec{b} \in \mathbb{R}^m$, we say that **the limit of $\gamma$ as $t$ approaches $a$ is equal to $\vec{b}$**, written",
+            r"$$ \lim_{t \to a} \gamma(t) = \vec{b}, $$",
             r"if we can make",
-            lk.aside(r"> $\gamma(t)$ <span class='lk-mark'>**arbitrarily**</span> close to $\vec{b}$", "as close as we want"),
+            r"> $\gamma(t)$ **arbitrarily** close to $\vec{b}$ &nbsp; (as close as we want)",
             r"by taking",
-            lk.aside(
-                r"> $t$ <span class='lk-mark'>**sufficiently**</span> close to $a$ &nbsp; (but <span class='lk-mark'>different from $a$</span>)",
-                r"sufficiently: as close as we need<br>different from $a$: we don't even need $\gamma$<br>to be defined at $t = a$ to talk about limits",
-            ),
+            r"> $t$ **sufficiently** close to $a$ &nbsp; (as close as we need), but different from $a$ (we do not even need $\gamma$ to be defined at $t = a$).",
         ],
         label="def-limit",
     )
@@ -349,34 +324,8 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: limits
-    # prose: the definition with epsilon and delta
-    lk.prose(
-        r"""
-        Choose how close to $\vec{b}$ you would like
-
-        > $\leadsto$ &nbsp; want $\lVert \gamma(t) - \vec{b} \rVert < \varepsilon$, for $\varepsilon > 0$.
-
-        Can we achieve this, by taking $t$ close enough to $a$?
-
-        > $\leadsto$ &nbsp; can we find $\delta > 0$ such that
-
-        $$
-        0 < \lvert t - a \rvert < \delta \quad \Longrightarrow \quad \lVert \gamma(t) - \vec{b} \rVert < \varepsilon \ ?
-        $$
-
-        Can we do this for every $\varepsilon > 0$?
-
-        > If yes, then $\displaystyle\lim_{t \to a} \gamma(t) = \vec{b}$
-        """
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: limits
     # theorem: limits componentwise
-    lk.theorem(
+    lk.proposition(
         r"""
         Limit of paths can be calculated componentwise
 
@@ -441,7 +390,7 @@ def _(lk):
 def _(lk):
     # module: continuity
     # theorem: continuity componentwise
-    lk.theorem(
+    lk.proposition(
         r"""
         A path is continuous iff all of its components are continuous
 
@@ -474,7 +423,7 @@ def _(lk, math, np):
                 axes=[((0, _c * -4.8, 0), (0, _c * 9.2, 0), "t", 0), ((-1.2, 0, 0), (1.5, 0, 0), "y^1", -120), ((0, 0, -1.2), (0, 0, 1.4), "y^2", 90)],
                 texts=[((0, _c * _k, 0), _name, "#000000", 90 if _k < 0 else -90) for _k, _name in _ticks]
                 + [((0, _c * 2.5 * math.pi, 1), r"\mathrm{graph}(\gamma)", lk.BLUE, 90, 6),
-                   ((1, 0, 0), r"\lim_{t \to 0} \begin{bmatrix} 0 \\ \gamma(t) \end{bmatrix}", "#000000", 162, 25),
+                   ((1, 0, 0), r"\lim_{t \to 0} \begin{bmatrix} t \\ \gamma(t) \end{bmatrix}", "#000000", 162, 25),
                    ((0, 0, 1), r"\begin{bmatrix} 0 \\ \gamma(0) \end{bmatrix}", "#000000", 35, 8)],
             )
         ],
@@ -484,7 +433,11 @@ def _(lk, math, np):
     )
     lk.example(
         [
-            r"$\gamma(t) = \begin{cases} \begin{bmatrix} \cos(t) \\ \sin(t) \end{bmatrix}, & t \neq 0 \\[12pt] \begin{bmatrix} 0 \\ 1 \end{bmatrix}, & t = 0 \end{cases}$",
+            r"""
+            $\gamma(t) = \begin{cases} \begin{bmatrix} \cos(t) \\ \sin(t) \end{bmatrix}, & t \neq 0 \\[12pt] \begin{bmatrix} 0 \\ 1 \end{bmatrix}, & t = 0 \end{cases}$
+
+            > $\displaystyle\lim_{t \to 0} \gamma(t) = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \neq \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \gamma(0)$ &nbsp; $\Longrightarrow$ &nbsp; $\gamma$ is discontinuous at $t = 0$.
+            """,
             lk.figure(_fig),
         ],
         label="ex-jump",
@@ -520,10 +473,7 @@ def _(lk):
     # module: differentiability
     # prose: velocity and position
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; we also call $\gamma'(a)$ the **velocity** of the path $\gamma$ at $t = a$",
-            r"$\gamma(a)$ is the position of $\gamma$ at $t = a$",
-        )
+        r"$\leadsto$ &nbsp; we also call $\gamma'(a)$ the **velocity** of the path $\gamma$ at $t = a$, while $\gamma(a)$ is its **position** at $t = a$.",
     )
     return
 
@@ -560,7 +510,7 @@ def _(a_circle, angle_mark, blank, circle_axes, lk, math):
             \begin{aligned}
             \gamma'(a) &= \lim_{t \to a} \frac{\gamma(t) - \gamma(a)}{t - a} = \lim_{t \to a} \begin{bmatrix} \dfrac{\gamma^1(t) - \gamma^1(a)}{t - a} \\[10pt] \dfrac{\gamma^2(t) - \gamma^2(a)}{t - a} \end{bmatrix} \\[6pt]
             &= \begin{bmatrix} \displaystyle\lim_{t \to a} \dfrac{\gamma^1(t) - \gamma^1(a)}{t - a} \\[10pt] \displaystyle\lim_{t \to a} \dfrac{\gamma^2(t) - \gamma^2(a)}{t - a} \end{bmatrix}
-            = \begin{bmatrix} \dfrac{d}{dt} \cos(t) \Big|_{t = a} \\[10pt] \dfrac{d}{dt} \sin(t) \Big|_{t = a} \end{bmatrix} = \begin{bmatrix} -\sin(a) \\ \cos(a) \end{bmatrix}
+            = \begin{bmatrix} \dfrac{d}{dt} \cos(t) \Big|_{t = a} \\[10pt] \dfrac{d}{dt} \sin(t) \Big|_{t = a} \end{bmatrix} = \begin{bmatrix} -\sin(a) \\ \cos(a) \end{bmatrix}.
             \end{aligned}
             $$
             """,
@@ -575,7 +525,7 @@ def _(a_circle, angle_mark, blank, circle_axes, lk, math):
 def _(lk):
     # module: differentiability
     # theorem: derivatives componentwise
-    lk.theorem(
+    lk.proposition(
         r"""
         Derivatives of paths can be computed componentwise
 
@@ -597,7 +547,7 @@ def _(lk):
         If $\gamma : \mathbb{R} \longrightarrow \mathbb{R}^m$ is differentiable at $t = a$ with velocity vector $\gamma'(a) \neq \vec{0}$, we call the line through $\vec{x} = \gamma(a)$ in the direction of $\vec{v} = \gamma'(a)$ the **tangent line** to $\gamma$ at $t = a$.
 
         $$
-        T_a\gamma = \big\{ \vec{y} = \gamma(a) + s \, \gamma'(a) \;\big|\; s \in \mathbb{R} \big\}
+        T_a\gamma = \big\{ \vec{y} = \gamma(a) + s \, \gamma'(a) \;\big|\; s \in \mathbb{R} \big\}.
         $$
         """,
         label="def-tangent-line",
@@ -641,7 +591,7 @@ def _(a_parabola, blank, lk, np):
             $\gamma(t) = \begin{bmatrix} t^2 \\ t \end{bmatrix}$ &nbsp; $\leadsto$ &nbsp; $\gamma'(t) = \begin{bmatrix} 2t \\ 1 \end{bmatrix}$
 
             $$
-            T_a\gamma = \left\{ \vec{y} = \begin{bmatrix} a^2 \\ a \end{bmatrix} + s \begin{bmatrix} 2a \\ 1 \end{bmatrix} \;\middle|\; s \in \mathbb{R} \right\}
+            T_a\gamma = \left\{ \vec{y} = \begin{bmatrix} a^2 \\ a \end{bmatrix} + s \begin{bmatrix} 2a \\ 1 \end{bmatrix} \;\middle|\; s \in \mathbb{R} \right\}.
             $$
             """,
             lk.interactive(_fig, controls=[a_parabola]),
@@ -690,7 +640,7 @@ def _(lk):
 
         b) compute $\sigma'(t)$, and find an affine parameterization of the tangent line to $\sigma$ at $t = 0$
 
-        c) is the entire tangent line contained in $f^{-1}(1)$? &nbsp; Justify your answers!
+        c) is the entire tangent line contained in $f^{-1}(1)$? &nbsp; Justify your answer!
         """,
         label="ex-practice-2",
     )

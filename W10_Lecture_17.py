@@ -173,19 +173,15 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        lk.aside(r"mostly for $n = 1$", "paths"),
-        lk.aside(r'<span class="lk-ghost">mostly for </span>$m = 1$', "scalar valued"),
-        title="So far",
+        lk.rows(
+            [
+                (r"•", r"$n = 1$:", "paths"),
+                (r"•", r"$m = 1$:", "scalar-valued functions"),
+            ]
+        ),
+        title="Last time",
         topic=r"Differentiation of $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(r"Differentiation of vector fields $(n = m)$", title="In this lecture")
     return
 
 
@@ -201,7 +197,7 @@ def _(lk):
 def _(lk):
     # module: vector fields
     # section
-    lk.section("Differentiation of vector fields $(n = m)$")
+    lk.section("Vector fields and flow lines")
     return
 
 
@@ -215,9 +211,9 @@ def _(lk):
 
         > $$
         > \begin{alignedat}{3}
-        > &\text{in } \mathbb{R} \text{ we were already writing} \quad && t \in \mathbb{R}\\[10pt]
-        > &\text{in } \mathbb{R}^2 \text{ we will write} && \vec{x} = \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix} \quad && \leadsto \; x^1 = x, \quad x^2 = y\\[10pt]
-        > &\text{in } \mathbb{R}^3 \text{ we will write} && \vec{x} = \begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} = \begin{bmatrix} x \\ y \\ z \end{bmatrix} && \leadsto \; x^1 = x, \quad x^2 = y, \quad x^3 = z
+        > &\text{in } \mathbb{R} \text{ we were already writing} \quad && t \in \mathbb{R},\\[10pt]
+        > &\text{in } \mathbb{R}^2 \text{ we will write} && \vec{x} = \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix} \quad && \leadsto \; x^1 = x, \quad x^2 = y,\\[10pt]
+        > &\text{in } \mathbb{R}^3 \text{ we will write} && \vec{x} = \begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} = \begin{bmatrix} x \\ y \\ z \end{bmatrix} && \leadsto \; x^1 = x, \quad x^2 = y, \quad x^3 = z.
         > \end{alignedat}
         > $$
 
@@ -247,7 +243,7 @@ def _(lk):
 
 
 @app.cell(hide_code=True)
-def _(Figure, K, RINGS, RINGS_UNIT, beside, cross_axes, farrow, label, lk, math, mo, panel, rad, rot, plane, unit_rad, unit_rot, vfield):
+def _(Figure, K, RINGS, RINGS_UNIT, beside, cross_axes, farrow, label, lk, math, panel, rad, rot, plane, unit_rad, unit_rot, vfield):
     # module: vector fields
     # example: rotation, unit rotation, radial and unit radial vector fields
     # Fig 1 four points with their vectors F(x) at true length, then the whole field (arrows at 1/2) with one point x
@@ -275,7 +271,7 @@ def _(Figure, K, RINGS, RINGS_UNIT, beside, cross_axes, farrow, label, lk, math,
     farrow(_b, _xv, (_xv[0] + K * rot(*_xv)[0], _xv[1] + K * rot(*_xv)[1]), lk.BLUE, lw=1.6, zorder=6)
     _b.plot(*_xv, "o", color=lk.BLUE, ms=3, zorder=7)
     beside(_b, _xv, -40, r"$\vec{x}$", "black", 10, 12, gap=2)
-    _rotation = mo.hstack([_fa, mo.md(r"$\leadsto$"), _fb], justify="center", align="center", gap=1.5)
+    _rotation = lk.maps(_fa, "", _fb)
 
     # Fig 2: the unit rotation field, all arrows of length 1/2; x on the radius-2 ring and G(x) its arrow
     fig_unit_rot, _g = plane((-3.5, 3.5), (-3.5, 3.5), width=3.2)
@@ -352,7 +348,7 @@ def _(fig_radial, fig_unit_rot, lk):
 
 
 @app.cell(hide_code=True)
-def _(K, farrow, label, lk, lt, mo, np, plane, vfield):
+def _(farrow, label, lk, lt, np, plane, vfield):
     # module: flow lines
     # definition: flow line
     # a generic vector field, its base points the points of gamma moved up and down (rows parallel to gamma); the flow line
@@ -385,16 +381,16 @@ def _(K, farrow, label, lk, lt, mo, np, plane, vfield):
         lk.definition(
             [
                 r"""
-                Given a vector field $\vec{F} : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^2$, a path $\gamma : (-\varepsilon, \varepsilon) \subseteq \mathbb{R} \longrightarrow D \subseteq \mathbb{R}^2$<br>is called a **flow line** of the vector field $\vec{F}$ if
+                Given a vector field $\vec{F} : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^2$, a differentiable path $\gamma : (-\varepsilon, \varepsilon) \subseteq \mathbb{R} \longrightarrow D \subseteq \mathbb{R}^2$<br>is called a **flow line** of the vector field $\vec{F}$ if
                 """,
-                lk.aside(
-                    r"$$\gamma'(t) = \vec{F}(\gamma(t)) \qquad \forall t \in (-\varepsilon, \varepsilon).$$",
-                    r"at every $t$, the velocity of $\gamma$<br>agrees with $\vec{F}$ at $\gamma(t)$",
-                ),
+                r"$$\gamma'(t) = \vec{F}(\gamma(t)) \qquad \forall\, t \in (-\varepsilon, \varepsilon).$$",
             ],
             label="def-flow-line",
         ),
-        lk.prose(lk.interactive(_fig, controls=[lt])),
+        lk.prose(
+            r"$\leadsto$ &nbsp; at every $t$, the velocity of $\gamma$ agrees with $\vec{F}$ at $\gamma(t)$.",
+            lk.interactive(_fig, controls=[lt]),
+        ),
     )
     return
 
@@ -409,7 +405,7 @@ def _(lk):
 
         > $\leadsto$ &nbsp; write $\gamma(t) = \begin{bmatrix} x(t) \\ y(t) \end{bmatrix}$, &nbsp; $\vec{F}(\gamma(t)) = \begin{bmatrix} P(x(t), y(t)) \\ Q(x(t), y(t)) \end{bmatrix}$
 
-        > > $\gamma'(t) = \vec{F}(\gamma(t))$ &nbsp; $\Longleftrightarrow$ &nbsp; $\begin{cases} x'(t) = P(x(t), y(t))\\ y'(t) = Q(x(t), y(t)) \end{cases}$
+        > > $\gamma'(t) = \vec{F}(\gamma(t))$ &nbsp; $\Longleftrightarrow$ &nbsp; $\left\{\begin{aligned} x'(t) &= P(x(t), y(t)), \\ y'(t) &= Q(x(t), y(t)). \end{aligned}\right.$
         """
     )
     return
@@ -443,12 +439,9 @@ def _(K, RINGS, beside, cross_axes, ct, farrow, label, lk, math, np, rot, plane,
             r"""
             $\vec{F}(\vec{x}) = \begin{bmatrix} -y \\ x \end{bmatrix}$ &nbsp; $\leadsto$ &nbsp; find flow lines by solving $\begin{bmatrix} x'(t) \\ y'(t) \end{bmatrix} = \begin{bmatrix} -y(t) \\ x(t) \end{bmatrix}$
             """,
-            lk.aside(
-                r"""
-                > $\Longrightarrow$ &nbsp; $\gamma(t) = \begin{bmatrix} x_0 \cos(t) - y_0 \sin(t) \\ x_0 \sin(t) + y_0 \cos(t) \end{bmatrix}$ for $\gamma(0) = \begin{bmatrix} x_0 \\ y_0 \end{bmatrix}$
-                """,
-                "circular paths!",
-            ),
+            r"""
+            > $\Longrightarrow$ &nbsp; $\gamma(t) = \begin{bmatrix} x_0 \cos(t) - y_0 \sin(t) \\ x_0 \sin(t) + y_0 \cos(t) \end{bmatrix}$ for $\gamma(0) = \begin{bmatrix} x_0 \\ y_0 \end{bmatrix}$: circular paths!
+            """,
             lk.interactive(_fig, controls=[ct]),
         ],
         label="ex-circular",
@@ -484,12 +477,9 @@ def _(K, RINGS, beside, cross_axes, farrow, label, lk, math, rad, rt, plane, vfi
             r"""
             $\vec{H}(\vec{x}) = \vec{x}$ &nbsp; $\leadsto$ &nbsp; $\sigma'(t) = \sigma(t)$
             """,
-            lk.aside(
-                r"""
-                > $\leadsto$ &nbsp; $\begin{bmatrix} x'(t) \\ y'(t) \end{bmatrix} = \begin{bmatrix} x(t) \\ y(t) \end{bmatrix}$ &nbsp; $\Longrightarrow$ &nbsp; $\sigma(t) = \begin{bmatrix} x_0 e^t \\ y_0 e^t \end{bmatrix}$
-                """,
-                "radial paths",
-            ),
+            r"""
+            > $\leadsto$ &nbsp; $\begin{bmatrix} x'(t) \\ y'(t) \end{bmatrix} = \begin{bmatrix} x(t) \\ y(t) \end{bmatrix}$ &nbsp; $\Longrightarrow$ &nbsp; $\sigma(t) = \begin{bmatrix} x_0 e^t \\ y_0 e^t \end{bmatrix}$: radial paths.
+            """,
             lk.interactive(_fig, controls=[rt]),
         ],
         label="ex-radial",
@@ -500,8 +490,8 @@ def _(K, RINGS, beside, cross_axes, farrow, label, lk, math, rad, rt, plane, vfi
 @app.cell(hide_code=True)
 def _(lk):
     # module: divergence
-    # lead-in
-    lk.prose(r"$\leadsto$ &nbsp; differentiation of vector fields?")
+    # section
+    lk.section("Divergence")
     return
 
 
@@ -536,10 +526,7 @@ def _(lk):
     # module: divergence
     # consequence: nabla notation
     lk.prose(
-        lk.aside(
-            r"$\leadsto$ &nbsp; $\vec{\nabla} \cdot \vec{F}(\vec{x}) = \begin{bmatrix} \partial / \partial x \\ \partial / \partial y \end{bmatrix} \cdot \begin{bmatrix} P(\vec{x}) \\ Q(\vec{x}) \end{bmatrix}$",
-            "useful abuse of notation!",
-        )
+        r"$\leadsto$ &nbsp; $\vec{\nabla} \cdot \vec{F}(\vec{x}) = \begin{bmatrix} \partial / \partial x \\ \partial / \partial y \end{bmatrix} \cdot \begin{bmatrix} P(\vec{x}) \\ Q(\vec{x}) \end{bmatrix}$ &nbsp; (useful abuse of notation!)"
     )
     return
 
@@ -552,7 +539,7 @@ def _(lk):
         r"""
         What does $\mathrm{div}(\vec{F})$ tell us about $\vec{F}$?
 
-        > $\leadsto$ &nbsp; $\mathrm{div}(\vec{F})(\vec{x})$ = rate of expansion of “area at $\vec{x}$” under the flow of $\vec{F}$
+        > $\leadsto$ &nbsp; $\mathrm{div}(\vec{F})(\vec{x})$ = relative rate of area expansion at $\vec{x}$ under the flow of $\vec{F}$
         """
     )
     return
@@ -589,11 +576,15 @@ def _(RINGS, beside, chevron, cross_axes, disc_patch, ft, label, lk, math, np, p
     lk.example(
         [
             r"""
-            $\vec{F}(\vec{x}) = \begin{bmatrix} -y \\ x \end{bmatrix}$ (rotation vector field)
+            $\vec{F}(\vec{x}) = \begin{bmatrix} -y \\ x \end{bmatrix}$, the rotation vector field
 
             > $\Longrightarrow$ &nbsp; $\mathrm{div}(\vec{F})(\vec{x}) = \begin{bmatrix} \partial / \partial x \\ \partial / \partial y \end{bmatrix} \cdot \begin{bmatrix} -y \\ x \end{bmatrix} = {\large\tfrac{\partial}{\partial x}}(-y) + {\large\tfrac{\partial}{\partial y}}(x) = 0$
             """,
-            lk.aside(lk.interactive(_fig, controls=[ft]), r"“flow of $\vec{F}$” does not compress/expand<br>the area around any point $\vec{x}_0$"),
+            lk.interactive(
+                _fig,
+                controls=[ft],
+                caption=r"The flow of $\vec{F}$ does not compress or expand the area around any point $\vec{x}_0$.",
+            ),
         ],
         label="ex-div-rotation",
     )
@@ -631,11 +622,15 @@ def _(RINGS, beside, chevron, cross_axes, disc_patch, ht, lk, math, np, patch, r
     lk.example(
         [
             r"""
-            $\vec{H}(\vec{x}) = \begin{bmatrix} x \\ y \end{bmatrix}$ (radial vector field)
+            $\vec{H}(\vec{x}) = \begin{bmatrix} x \\ y \end{bmatrix}$, the radial vector field
 
             > $\Longrightarrow$ &nbsp; $\mathrm{div}(\vec{H})(\vec{x}) = \begin{bmatrix} \partial / \partial x \\ \partial / \partial y \end{bmatrix} \cdot \begin{bmatrix} x \\ y \end{bmatrix} = {\large\tfrac{\partial}{\partial x}}(x) + {\large\tfrac{\partial}{\partial y}}(y) = 2 > 0$
             """,
-            lk.aside(lk.interactive(_fig, controls=[ht]), r"“flow of $\vec{H}$” expands<br>the area around each $\vec{x}$"),
+            lk.interactive(
+                _fig,
+                controls=[ht],
+                caption=r"The flow of $\vec{H}$ expands the area around each point $\vec{x}$.",
+            ),
         ],
         label="ex-div-radial",
     )
@@ -643,7 +638,7 @@ def _(RINGS, beside, chevron, cross_axes, disc_patch, ht, lk, math, np, patch, r
 
 
 @app.cell(hide_code=True)
-def _(K, RINGS_UNIT, beside, chevron, cross_axes, disc_patch, gt, lk, math, np, patch, plane, unit_rot, vfield):
+def _(RINGS_UNIT, beside, chevron, cross_axes, disc_patch, gt, lk, math, np, patch, plane, unit_rot, vfield):
     # module: divergence
     # example: div of the unit rotation vector field
     # the flow of G: every point moves at unit speed on its circle, so a point at distance r from the origin turns by the
@@ -670,17 +665,21 @@ def _(K, RINGS_UNIT, beside, chevron, cross_axes, disc_patch, gt, lk, math, np, 
     beside(_ax, (_rc * math.cos(_b), _rc * math.sin(_b)), math.degrees(_b) - 90, r"$\vec{x}_0$", "black", 16, 14, gap=2)
     lk.example(
         [
-            lk.aside(
-                r"$\vec{G}(\vec{x}) = \begin{cases} \dfrac{1}{\lVert \vec{x} \rVert} \begin{bmatrix} -y \\ x \end{bmatrix}, & \vec{x} \neq \vec{0}\\[8pt] \mk{\vec{0}}, & \vec{x} = \vec{0} \end{cases}$",
-                "not differentiable",
-                at="last",
+            r"$\vec{G}(\vec{x}) = \begin{cases} \dfrac{1}{\lVert \vec{x} \rVert} \begin{bmatrix} -y \\ x \end{bmatrix}, & \vec{x} \neq \vec{0},\\[8pt] \vec{0}, & \vec{x} = \vec{0}. \end{cases}$",
+            r"Not differentiable at $\vec{x} = \vec{0}$; for $\vec{x} \neq \vec{0}$:",
+            r"""
+            $$
+            \begin{aligned}
+            \mathrm{div}(\vec{G})(\vec{x}) &= \frac{\partial}{\partial x} \left( \frac{-y}{\sqrt{x^2 + y^2}} \right) + \frac{\partial}{\partial y} \left( \frac{x}{\sqrt{x^2 + y^2}} \right)\\[6pt]
+            &= \frac{xy}{(x^2 + y^2)^{3/2}} - \frac{xy}{(x^2 + y^2)^{3/2}} = 0.
+            \end{aligned}
+            $$
+            """,
+            lk.interactive(
+                _fig,
+                controls=[gt],
+                caption=r"The disc shears into a crescent of equal area.",
             ),
-            lk.aside(
-                r"> $\mathrm{div}(\vec{G})(\vec{x}) = \dfrac{\partial}{\partial x} \left( \dfrac{-y}{\sqrt{x^2 + y^2}} \right) + \dfrac{\partial}{\partial y} \left( \dfrac{x}{\sqrt{x^2 + y^2}} \right)$",
-                r"for $\vec{x} \neq \vec{0}$",
-            ),
-            r'> <span class="lk-ghost">$\mathrm{div}(\vec{G})(\vec{x})$ </span>$= \dfrac{xy}{(x^2 + y^2)^{3/2}} - \dfrac{xy}{(x^2 + y^2)^{3/2}} = 0$',
-            lk.interactive(_fig, controls=[gt]),
         ],
         label="ex-div-unit-rotation",
     )

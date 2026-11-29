@@ -82,12 +82,44 @@ def _(lk):
 
 
 @app.cell(hide_code=True)
-def _(blank, cross_axes, lk, math, np, phi, right_angle, tip_label):
+def _(lk):
     # module: recap
-    # recap: the derivative and the gradient, with the level sets of f = (x^1)^2/9 + (x^2)^2/4
+    # recap: the derivative and the gradient
+    lk.recap(
+        r"$f : \mathbb{R}^n \longrightarrow \mathbb{R}$ is differentiable at $\vec{a} \in \mathbb{R}^n$",
+        r"> $\Longleftrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathrm{Mat}(1 \times n)$ defines a good affine approximation for $f$ at $\vec{a}$ in the sense that",
+        r"$$ \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} = 0. $$",
+        r"• &nbsp; $Df(\vec{a}) : \mathbb{R}^n \longrightarrow \mathbb{R}$ is the **derivative** of $f$ at $\vec{a}$ (linear function taking vectors to directional derivatives).",
+        r"• &nbsp; $\vec{\nabla} f(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\ \vdots \\ {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathbb{R}^n$ is the **gradient** of $f$ at $\vec{a}$ (direction of steepest ascent, perpendicular to the level set through $\vec{a}$).",
+        title="Last time",
+        topic="The derivative and the gradient",
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: recap
+    # references
+    lk.references("MT 2.3")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: gradient example
+    # section
+    lk.section("Gradient and level sets")
+    return
+
+
+@app.cell(hide_code=True)
+def _(blank, cross_axes, lk, math, np, phi, right_angle, tip_label):
+    # module: gradient example
+    # example: the gradient and level sets of f(x^1, x^2) = (x^1)^2/9 + (x^2)^2/4
     _p = math.radians(phi.value)
     _a = (3 * math.cos(_p), 2 * math.sin(_p))
-    _grad = (2 * _a[0] / 9, 2 * _a[1] / 4)
+    _grad = (2 * _a[0] / 9, _a[1] / 2)
     _tip = (_a[0] + _grad[0], _a[1] + _grad[1])
     _dir = math.degrees(math.atan2(_grad[1], _grad[0]))
     _gl = math.hypot(*_grad)
@@ -112,62 +144,19 @@ def _(blank, cross_axes, lk, math, np, phi, right_angle, tip_label):
     tip_label(_ax, _tip, _dir + 40, r"$\vec{\nabla} f(\vec{a})$", lk.GREEN)
     _ax.plot(*_a, "o", color="black", ms=4, zorder=4)
 
-    lk.recap(
-        "The derivative and the gradient",
-        lk.gap(),
-        r"""
-        $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{a} \in \mathbb{R}^n$
+    lk.example(
+        [
+            r"""
+            $f(x^1, x^2) = {\large\tfrac{(x^1)^2}{9}} + {\large\tfrac{(x^2)^2}{4}}$
 
-        > $\Longleftrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathrm{Mat}(1 \times n)$ defines a good affine approximation for $f$ at $\vec{a}$ in the sense that
+            > $\leadsto$ &nbsp; for $r > 0$, &nbsp; $f^{-1}(r^2) = \underbrace{\left\{ (x^1, x^2) \in \mathbb{R}^2 \;\middle|\; {\large\tfrac{(x^1)^2}{9r^2}} + {\large\tfrac{(x^2)^2}{4r^2}} = 1 \right\}}_{\footnotesize \begin{array}{c} \text{horizontal ellipse centered at } \vec{0} \\ \text{with semi-axes } 3r \text{ and } 2r \end{array}}\rule[-2.2em]{0pt}{0pt}$
 
-        > > $\displaystyle\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} = 0$
-        """,
-        lk.gap(),
-        lk.aside(
-            r"$Df(\vec{a}) : \mathbb{R}^n \longrightarrow \mathbb{R}$ is the <span class='lk-mark'>**derivative**</span> of $f$ at $\vec{a}$",
-            "linear function taking vectors<br>to directional derivatives",
-        ),
-        lk.aside(
-            r"$\vec{\nabla} f(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\ \vdots \\ {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathbb{R}^n$ is the <span class='lk-mark'>**gradient**</span> of $f$ at $\vec{a}$",
-            "vector pointing in some direction<br>with some length",
-        ),
-        lk.gap(),
-        r"Theorem: $\vec{\nabla} f(\vec{a})$ points in the direction of steepest ascent of $f$ at $\vec{a}$, and it is perpendicular to the level set of $f$ "
-        + lk.gloss(r"through $\vec{a}$", r"containing $\vec{a}$"),
-        lk.gap(),
-        r"""
-        Example: $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = {\large\tfrac{(x^1)^2}{9}} + {\large\tfrac{(x^2)^2}{4}}$
-
-        > $\leadsto$ &nbsp; level sets $f^{-1}(r^2) = \underbrace{\left\{ \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \in \mathbb{R}^2 \;\middle|\; {\large\tfrac{(x^1)^2}{9r^2}} + {\large\tfrac{(x^2)^2}{4r^2}} = 1 \right\}}_{\footnotesize \begin{array}{c} \text{horizontal ellipse centered at } \vec{0} \\ \text{with semi-axes } 3r \text{ and } 2r \end{array}}$
-        """,
-        lk.gap(),
-        lk.gap(),
-        r"""
-        > $\vec{\nabla} f(\vec{a}) = \begin{bmatrix} {\large\tfrac{2}{9}} a^1 \\[4pt] {\large\tfrac{2}{4}} a^2 \end{bmatrix}$
-        """,
-        lk.interactive(_fig, controls=[phi]),
-        title="Last time",
+            > $\vec{\nabla} f(\vec{a}) = \begin{bmatrix} {\large\tfrac{2}{9}} a^1 \\[4pt] {\large\tfrac{1}{2}} a^2 \end{bmatrix}$
+            """,
+            lk.interactive(_fig, controls=[phi]),
+        ],
+        label="ex-ellipse-gradient",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        "Affine approximations and their graphs",
-        r"Derivative for general maps $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$",
-        title="In this lecture",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # references
-    lk.references("MT 2.3")
     return
 
 
@@ -185,14 +174,12 @@ def _(lk):
     # definition: affine approximation
     lk.definition(
         [
-            r"Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{a} \in \mathbb{R}^n$, the **affine approximation** of $f$ at $\vec{a}$ is the "
-            + lk.gloss("affine function", "linear plus constant")
-            + r" $g : \mathbb{R}^n \longrightarrow \mathbb{R}$",
+            r"Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{a} \in \mathbb{R}^n$, the **affine approximation** of $f$ at $\vec{a}$ is the affine function $g : \mathbb{R}^n \longrightarrow \mathbb{R}$",
             r"""
             $$
             \begin{aligned}
             g(\vec{x}) &= f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a})\\
-            &= f(\vec{a}) + \frac{\partial f}{\partial x^1}(\vec{a})(x^1 - a^1) + \dots + \frac{\partial f}{\partial x^n}(\vec{a})(x^n - a^n)
+            &= f(\vec{a}) + \frac{\partial f}{\partial x^1}(\vec{a})(x^1 - a^1) + \dots + \frac{\partial f}{\partial x^n}(\vec{a})(x^n - a^n).
             \end{aligned}
             $$
             """,
@@ -200,6 +187,7 @@ def _(lk):
         label="def-affine",
     )
     return
+
 
 
 @app.cell(hide_code=True)
@@ -228,7 +216,7 @@ def _(a_line, blank, cross_axes, lk, math, np, right_angle, tip_label):
     right_angle(_ax, (_a, _fa), (1 / _l, _d / _l), (-_d / _l, 1 / _l), size=0.2)
     tip_label(_ax, (_a - _d, _fa + 1), _slope + 90, r"$\vec{n}$", lk.RED)
     _ax.plot(_a, _fa, "o", color="black", ms=4, zorder=4)
-    tip_label(_ax, (_a + 1, _fa + _d), _slope + (90 if _a < 2 else -90), r"$\genfrac{[}{]}{0}{0}{1}{f'(a)}$", lk.ORANGE)  # the velocity vector of the line, on the side away from the curve
+    tip_label(_ax, (_a + 1, _fa + _d), _slope + 90, r"$\genfrac{[}{]}{0}{0}{1}{f'(a)}$", lk.ORANGE)  # the velocity vector of the line, on the side away from the curve
     _ax.text(6.2, 3.05, "$y = f(a) + f'(a)(x - a)$", color=lk.GREEN, fontsize=13, ha="right", va="bottom")  # one place, above where the line is cut
     _ax.annotate(r"$\genfrac{[}{]}{0}{0}{a}{f(a)}$", (0.6 * _a, 0.6 * _fa), textcoords="offset points", xytext=(10, 3), ha="left", va="top", fontsize=13, zorder=5)  # under its arrow, slides with it
 
@@ -241,18 +229,12 @@ def _(a_line, blank, cross_axes, lk, math, np, right_angle, tip_label):
             g(x) = f(a) + f'(a)(x - a),
             $$
 
-            is the affine function whose graph is the tangent line to the graph of $f$ at $\begin{bmatrix} a \\ f(a) \end{bmatrix}$
+            is the affine function whose graph is the tangent line to the graph of $f$ at $(a, f(a))$.
             """,
             lk.gap(),
             r"> $y = f(x)$ &nbsp; $\leadsto$ &nbsp; $\begin{bmatrix} x \\ f(x) \end{bmatrix}$",
-            lk.aside(
-                r"> $y = f(a) + f'(a)(x - a)$ &nbsp; $\leadsto$ &nbsp; $\begin{bmatrix} a \\ f(a) \end{bmatrix} + (x - a) \mk{\begin{bmatrix} 1 \\ f'(a) \end{bmatrix}}$",
-                "velocity vector of the tangent line",
-            ),
-            lk.aside(
-                r"> $\mk{\vec{n}} = \begin{bmatrix} -f'(a) \\ 1 \end{bmatrix}$",
-                "normal to the tangent line",
-            ),
+            r"> $y = f(a) + f'(a)(x - a)$ &nbsp; $\leadsto$ &nbsp; $\begin{bmatrix} a \\ f(a) \end{bmatrix} + (x - a) \begin{bmatrix} 1 \\ f'(a) \end{bmatrix}$, &nbsp; with velocity vector $\begin{bmatrix} 1 \\ f'(a) \end{bmatrix}$",
+            r"> normal vector to the tangent line: &nbsp; $\vec{n} = \begin{bmatrix} -f'(a) \\ 1 \end{bmatrix}$",
             lk.interactive(_fig, controls=[a_line]),
         ]
     )
@@ -271,17 +253,17 @@ def _(lk):
 def _(lk):
     # module: tangent plane
     # theorem: the graph of the affine approximation is the tangent plane
-    lk.theorem(
+    lk.proposition(
         r"""
-        $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ differentiable at $\vec{a} = \begin{bmatrix} a^1 \\ a^2 \end{bmatrix}$
+        $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ differentiable at $\vec{a} = (a^1, a^2)$
 
-        > the graph of the affine approximation of $f$ at $\vec{a}$ is a plane in $\mathbb{R}^3 = \mathbb{R}^2 \times \mathbb{R}$ through $\begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix}$ with normal vector
+        > the graph of the affine approximation of $f$ at $\vec{a}$ is a plane in $\mathbb{R}^3 = \mathbb{R}^2 \times \mathbb{R}$ through $(a^1, a^2, f(\vec{a}))$ with normal vector
 
         $$
         \vec{n} = \begin{bmatrix} -{\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[6pt] -{\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \\[6pt] 1 \end{bmatrix}.
         $$
 
-        $\leadsto$ &nbsp; the **tangent plane** to $\mathrm{graph}(f)$ at $\begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix}$
+        $\leadsto$ &nbsp; the **tangent plane** to $\mathrm{graph}(f)$ at $(a^1, a^2, f(\vec{a}))$
         """,
         label="thm-tangent-plane",
     )
@@ -295,17 +277,19 @@ def _(lk):
     lk.proof(
         [
             r"""
-            $\mathrm{graph}(g) = \left\{ \begin{bmatrix} x^1 \\ x^2 \\ f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a}) \end{bmatrix} \;\middle|\; \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \in \mathbb{R}^2 \right\}$
-
-            $\phantom{\mathrm{graph}(g)} = \left\{ \begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix} + \begin{bmatrix} x^1 - a^1 \\ x^2 - a^2 \\ Df(\vec{a})(\vec{x} - \vec{a}) \end{bmatrix} \;\middle|\; \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \in \mathbb{R}^2 \right\}$
-
-            $\phantom{\mathrm{graph}(g)} = \left\{ \begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix} + \underbrace{(x^1 - a^1)}_{t} \underbrace{\begin{bmatrix} 1 \\ 0 \\ {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \end{bmatrix}}_{\text{velocity vector}} + \underbrace{(x^2 - a^2)}_{s} \underbrace{\begin{bmatrix} 0 \\ 1 \\ {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix}}_{\text{velocity vector}} \;\middle|\; \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \in \mathbb{R}^2 \right\}\rule[-2.4em]{0pt}{0pt}$
+            $$
+            \begin{aligned}
+            \mathrm{graph}(g) &= \left\{ \begin{bmatrix} x^1 \\ x^2 \\ f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a}) \end{bmatrix} \;\middle|\; (x^1, x^2) \in \mathbb{R}^2 \right\}\\[6pt]
+            &= \left\{ \begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix} + \begin{bmatrix} x^1 - a^1 \\ x^2 - a^2 \\ Df(\vec{a})(\vec{x} - \vec{a}) \end{bmatrix} \;\middle|\; (x^1, x^2) \in \mathbb{R}^2 \right\}\\[6pt]
+            &= \Bigg\{ \begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix} + \underbrace{(x^1 - a^1)}_{t} \underbrace{\begin{bmatrix} 1 \\ 0 \\ {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \end{bmatrix}}_{\mathclap{\text{velocity vector}}} + \underbrace{(x^2 - a^2)}_{s} \underbrace{\begin{bmatrix} 0 \\ 1 \\ {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix}}_{\mathclap{\text{velocity vector}}} \;\Bigg|\; (x^1, x^2) \in \mathbb{R}^2 \Bigg\}.\rule[-2.4em]{0pt}{0pt}
+            \end{aligned}
+            $$
             """,
             lk.gap(),
             r"""
             $\vec{n} = \begin{bmatrix} n^1 \\ n^2 \\ n^3 \end{bmatrix}$ such that $\vec{n} \cdot \underbrace{\begin{bmatrix} 1 \\ 0 \\ {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \end{bmatrix}}_{\vec{u}} = 0 = \vec{n} \cdot \underbrace{\begin{bmatrix} 0 \\ 1 \\ {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix}}_{\vec{v}}\rule[-2.2em]{0pt}{0pt}$
 
-            > $\leadsto$ &nbsp; $\vec{n} = \vec{u} \times \vec{v} = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ 1 & 0 & {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[4pt] 0 & 1 & {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix}$
+            > $\leadsto$ &nbsp; $\vec{n} = \vec{u} \times \vec{v} = \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ 1 & 0 & {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[4pt] 0 & 1 & {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix} = \begin{bmatrix} -{\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[4pt] -{\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \\[4pt] 1 \end{bmatrix}$
             """,
         ]
     )
@@ -377,7 +361,7 @@ def _(lk, np):
         r"""
         $y = f(\vec{x})$ &nbsp; $\leadsto$ &nbsp; $\begin{bmatrix} x^1 \\ x^2 \\ f(\vec{x}) \end{bmatrix}$
 
-        $y = f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a})$ &nbsp; $\leadsto$ &nbsp; $\begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix} + (x^1 - a^1) \begin{bmatrix} 1 \\ 0 \\ {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \end{bmatrix} + (x^2 - a^2) \begin{bmatrix} 0 \\ 1 \\ {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix}$
+        $y = f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a})$ &nbsp; $\leadsto$ &nbsp; $\begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix} + (x^1 - a^1)\vec{u} + (x^2 - a^2)\vec{v}$
         """,
         lk.figure(_graph),
     )
@@ -390,21 +374,24 @@ def _(lk):
     # example: tangent plane of f = x^1 e^{x^2} at a = (1, 0)
     lk.example(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = x^1 e^{x^2}$, $\vec{a} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$
+        $f(x^1, x^2) = x^1 e^{x^2}$, &nbsp; $\vec{a} = (1, 0)$
 
-        > tangent plane to $\mathrm{graph}(f)$ at $\begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$
+        > tangent plane to $\mathrm{graph}(f)$ at $(a^1, a^2, f(\vec{a})) = (1, 0, 1)$
 
         > > $\leadsto$ &nbsp; $\vec{\nabla} f(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[4pt] {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix} = \begin{bmatrix} e^{a^2} \\ a^1 e^{a^2} \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$
 
         > > $\leadsto$ &nbsp; $\vec{n} = \begin{bmatrix} -{\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[4pt] -{\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \\[4pt] 1 \end{bmatrix} = \begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix}$
 
-        > > $\leadsto$ &nbsp; plane through $\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$ normal to $\begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix}$
+        > > $\leadsto$ &nbsp; plane through $(1, 0, 1)$ normal to $\begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix}$:
 
-        > > <span class='lk-ghost'>$\leadsto$ &nbsp; plane</span> $= \left\{ \begin{bmatrix} y^1 \\ y^2 \\ y^3 \end{bmatrix} \;\middle|\; -1 \cdot (y^1 - 1) - 1 \cdot (y^2 - 0) + 1 \cdot (y^3 - 1) = 0 \right\}$
+        $$
+        \begin{aligned}
+        \text{plane} &= \big\{ (y^1, y^2, y^3) \;\big|\; -(y^1 - 1) - (y^2 - 0) + (y^3 - 1) = 0 \big\}\\[4pt]
+        &= \big\{ (y^1, y^2, y^3) \;\big|\; y^3 = y^1 + y^2 \big\} = \mathrm{graph}(g).
+        \end{aligned}
+        $$
 
-        > > <span class='lk-ghost'>$\leadsto$ &nbsp; plane</span> $= \left\{ \begin{bmatrix} y^1 \\ y^2 \\ y^3 \end{bmatrix} \;\middle|\; y^3 = y^1 + y^2 \right\} = \mathrm{graph}(g)$
-
-        > > $\leadsto$ &nbsp; affine approximation $g(\vec{x}) = 1 + \begin{bmatrix} 1 & 1 \end{bmatrix} \begin{bmatrix} x^1 - 1 \\ x^2 \end{bmatrix} = 1 + (x^1 - 1) + x^2$
+        > > $\leadsto$ &nbsp; affine approximation $g(\vec{x}) = 1 + \begin{bmatrix} 1 & 1 \end{bmatrix} \begin{bmatrix} x^1 - 1 \\ x^2 \end{bmatrix} = 1 + (x^1 - 1) + x^2 = x^1 + x^2$
         """,
         label="ex-tangent-plane",
     )
@@ -417,7 +404,7 @@ def _(lk):
     # remark: how good the approximation is near a
     lk.remark(
         r"""
-        $\vec{x} = \begin{bmatrix} 1.1 \\ -0.1 \end{bmatrix}$
+        $\vec{x} = (1.1, -0.1)$
 
         > $\Longrightarrow$ &nbsp; $f(\vec{x}) = 1.1 \, e^{-0.1} \approx 0.995$, &nbsp; $g(\vec{x}) = 1.1 - 0.1 = 1$
 
@@ -441,7 +428,7 @@ def _(lk):
     # remark: components of f : R^n -> R^m
     lk.remark(
         r"""
-        $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ &nbsp; $\leadsto$ &nbsp; $f\left( \begin{bmatrix} x^1 \\ \vdots \\ x^n \end{bmatrix} \right) = \begin{bmatrix} f^1(\vec{x}) \\ \vdots \\ f^m(\vec{x}) \end{bmatrix}$
+        $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ &nbsp; $\leadsto$ &nbsp; $f(x^1, \dots, x^n) = \begin{bmatrix} f^1(\vec{x}) \\ \vdots \\ f^m(\vec{x}) \end{bmatrix}$
 
         > with each $f^j : \mathbb{R}^n \longrightarrow \mathbb{R}$ a scalar function on $\mathbb{R}^n$
         """
@@ -455,14 +442,14 @@ def _(lk):
     # definition: differentiable maps, derivative and Jacobian matrix
     lk.definition(
         r"""
-        $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ is **differentiable** at $\vec{a} = \begin{bmatrix} a^1 \\ \vdots \\ a^n \end{bmatrix}$ if each component $f^j$ is differentiable at $\vec{a}$
+        $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ is **differentiable** at $\vec{a} = (a^1, \dots, a^n)$ if each component $f^j$ is differentiable at $\vec{a}$
 
         > $\Longrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} Df^1(\vec{a}) \\ \vdots \\ Df^m(\vec{a}) \end{bmatrix} = \begin{bmatrix} {\large\tfrac{\partial f^1}{\partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial f^1}{\partial x^n}}(\vec{a}) \\ \vdots & \ddots & \vdots \\ {\large\tfrac{\partial f^m}{\partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial f^m}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathrm{Mat}(m \times n)$
 
         > > defines an affine approximation of $f$ at $\vec{a}$ in the sense
 
         $$
-        \lim_{\vec{x} \to \vec{a}} \frac{\underbrace{f(\vec{x})}_{\mathbb{R}^m} - \underbrace{f(\vec{a})}_{\mathbb{R}^m} - \underbrace{Df(\vec{a})}_{\mathrm{Mat}(m \times n)} \underbrace{(\vec{x} - \vec{a})}_{\mathbb{R}^n}}{\lVert \vec{x} - \vec{a} \rVert} = \vec{0} \in \mathbb{R}^m.
+        \lim_{\vec{x} \to \vec{a}} \frac{\overbrace{f(\vec{x})}^{\mathbb{R}^m} - \overbrace{f(\vec{a})}^{\mathbb{R}^m} - \overbrace{Df(\vec{a})}^{\mathclap{\mathrm{Mat}(m \times n)}} \, \overbrace{(\vec{x} - \vec{a})}^{\mathbb{R}^n}}{\lVert \vec{x} - \vec{a} \rVert} = \vec{0} \in \mathbb{R}^m.
         $$
 
         If $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ is differentiable at $\vec{a}$, the linear transformation $Df(\vec{a}) : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ is called the **derivative** of $f$ at $\vec{a}$ or the **Jacobian matrix** of $f$ at $\vec{a}$, $Df(\vec{a}) \in \mathrm{Mat}(m \times n)$.
@@ -476,18 +463,15 @@ def _(lk):
 def _(lk):
     # module: general maps
     # theorem: differentiability with one limit
-    lk.theorem(
+    lk.proposition(
         [
             r"$f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ is differentiable at $\vec{a}$ if and only if",
-            lk.aside(
-                r"""
-                $$
-                \lim_{\vec{x} \to \vec{a}} \mk{\frac{\lVert f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a}) \rVert}{\lVert \vec{x} - \vec{a} \rVert}} = 0.
-                $$
-                """,
-                r"scalar valued function on $\mathbb{R}^n$",
-            ),
-            r"$\leadsto$ &nbsp; we only need to compute 1 limit instead of $m$",
+            r"""
+            $$
+            \lim_{\vec{x} \to \vec{a}} \frac{\lVert f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a}) \rVert}{\lVert \vec{x} - \vec{a} \rVert} = 0.
+            $$
+            """,
+            r"$\leadsto$ &nbsp; scalar-valued function on $\mathbb{R}^n$: we only need to compute $1$ limit instead of $m$.",
         ],
         label="thm-one-limit",
     )
@@ -499,9 +483,8 @@ def _(lk):
     # module: general maps
     # theorem: continuous partial derivatives imply differentiable
     lk.theorem(
-        r"If all components $f^j$ of $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ have "
-        + lk.gloss(r"well-defined partial derivatives in an open ball centered at $\vec{a}$, all continuous at $\vec{a}$", r"$f$ is $C^1$-smooth at $\vec{a}$")
-        + r", then $f$ is differentiable at $\vec{a}$",
+        r"If all components $f^j$ of $f : \mathbb{R}^n \longrightarrow \mathbb{R}^m$ have well-defined partial derivatives in an open ball centered at $\vec{a}$ that are all continuous at $\vec{a}$ ($f$ is **$C^1$-smooth** at $\vec{a}$), then $f$ is differentiable at $\vec{a}$.",
+        title="Sufficient Condition for Differentiability",
         label="thm-c1",
     )
     return
@@ -514,16 +497,13 @@ def _(lk):
     lk.example(
         [
             r"""
-            $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \underbrace{\begin{bmatrix} a & b \\ c & d \end{bmatrix}}_{A \, \in \, \mathrm{Mat}(2 \times 2)} \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} = \begin{bmatrix} a x^1 + b x^2 \\ c x^1 + d x^2 \end{bmatrix} = \begin{bmatrix} f^1(\vec{x}) \\ f^2(\vec{x}) \end{bmatrix}\rule[-1.8em]{0pt}{0pt}$
+            $f(x^1, x^2) = \underbrace{\begin{bmatrix} p & q \\ r & s \end{bmatrix}}_{A \, \in \, \mathrm{Mat}(2 \times 2)} \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} = \begin{bmatrix} p x^1 + q x^2 \\ r x^1 + s x^2 \end{bmatrix} = \begin{bmatrix} f^1(\vec{x}) \\ f^2(\vec{x}) \end{bmatrix}\rule[-1.8em]{0pt}{0pt}$
             """,
-            lk.aside(
-                r"> $f^1(\vec{x})$, $f^2(\vec{x})$ are <span class='lk-mark'>$C^1$-smooth everywhere in $\mathbb{R}^2$</span>",
-                "linear combination of<br>elementary functions",
-            ),
+            r"> $f^1(\vec{x})$ and $f^2(\vec{x})$ are linear combinations of elementary functions, hence $C^1$-smooth everywhere in $\mathbb{R}^2$",
             r"""
             > > $\Longrightarrow$ &nbsp; $f$ is differentiable at any $\vec{a} \in \mathbb{R}^2$
 
-            > > $\Longrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f^1}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f^1}{\partial x^2}}(\vec{a}) \\[6pt] {\large\tfrac{\partial f^2}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f^2}{\partial x^2}}(\vec{a}) \end{bmatrix} = \begin{bmatrix} a & b \\ c & d \end{bmatrix} = A$
+            > > $\Longrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f^1}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f^1}{\partial x^2}}(\vec{a}) \\[6pt] {\large\tfrac{\partial f^2}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f^2}{\partial x^2}}(\vec{a}) \end{bmatrix} = \begin{bmatrix} p & q \\ r & s \end{bmatrix} = A$
             """,
         ],
         label="ex-linear",
@@ -597,11 +577,11 @@ def _(Arc, FancyArrowPatch, Figure, cross_axes, lk, math, pa1, pk, tip_label):
     lk.example(
         [
             r"""
-            $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \begin{bmatrix} x^1 \cos(x^2) \\ x^1 \sin(x^2) \end{bmatrix}$, $\vec{a} = \begin{bmatrix} 2 \\ \pi/3 \end{bmatrix}$
+            $f(x^1, x^2) = \begin{bmatrix} x^1 \cos(x^2) \\ x^1 \sin(x^2) \end{bmatrix}$, &nbsp; $\vec{a} = (2, \pi/3)$
 
-            > $\Longrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} \cos(a^2) & -a^1 \sin(a^2) \\ \sin(a^2) & a^1 \cos(a^2) \end{bmatrix} = \begin{bmatrix} \sqrt{1}/2 & -\sqrt{3} \\ \sqrt{3}/2 & \sqrt{1} \end{bmatrix}$
+            > $\Longrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} \cos(a^2) & -a^1 \sin(a^2) \\ \sin(a^2) & a^1 \cos(a^2) \end{bmatrix} = \begin{bmatrix} 1/2 & -\sqrt{3} \\ \sqrt{3}/2 & 1 \end{bmatrix}$
 
-            > $f(\vec{a}) = \begin{bmatrix} 2\cos(\pi/3) \\ 2\sin(\pi/3) \end{bmatrix} = \begin{bmatrix} \sqrt{1} \\ \sqrt{3} \end{bmatrix}$, &nbsp; $Df(\vec{a})(\vec{e}_1) = \begin{bmatrix} \sqrt{1}/2 \\ \sqrt{3}/2 \end{bmatrix}$, &nbsp; $Df(\vec{a})(\vec{e}_2) = \begin{bmatrix} -\sqrt{3} \\ \sqrt{1} \end{bmatrix}$
+            > $f(\vec{a}) = \begin{bmatrix} 2\cos(\pi/3) \\ 2\sin(\pi/3) \end{bmatrix} = \begin{bmatrix} 1 \\ \sqrt{3} \end{bmatrix}$, &nbsp; $Df(\vec{a})(\vec{e}_1) = \begin{bmatrix} 1/2 \\ \sqrt{3}/2 \end{bmatrix}$, &nbsp; $Df(\vec{a})(\vec{e}_2) = \begin{bmatrix} -\sqrt{3} \\ 1 \end{bmatrix}$
             """,
             lk.interactive(_fig, controls=[pa1, pk]),
         ],
@@ -624,13 +604,13 @@ def _(lk):
     # exercise: tangent plane and estimate
     lk.exercise(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = (x^1)^2 x^2$, $\vec{a} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$
+        $f(x^1, x^2) = (x^1)^2 x^2$, &nbsp; $\vec{a} = (1, 2)$
 
         a) Write the derivative and the gradient of $f$ at $\vec{a}$
 
-        b) Write the equation for the tangent plane to $\mathrm{graph}(f)$ at $\begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$
+        b) Write the equation for the tangent plane to $\mathrm{graph}(f)$ at $(a^1, a^2, f(\vec{a})) = (1, 2, 2)$
 
-        c) Estimate $f\left( \begin{bmatrix} 1.1 \\ 1.9 \end{bmatrix} \right)$ and compare with the exact value
+        c) Estimate $f(1.1, 1.9)$ and compare with the exact value
         """,
         label="ex-practice-1",
     )
@@ -643,13 +623,13 @@ def _(lk):
     # exercise: derivative and affine approximations of a map R^2 -> R^3
     lk.exercise(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \begin{bmatrix} x^1 x^2 \\ x^1 + x^2 \\ (x^2)^2 \end{bmatrix}$
+        $f(x^1, x^2) = \begin{bmatrix} x^1 x^2 \\ x^1 + x^2 \\ (x^2)^2 \end{bmatrix}$
 
-        a) Compute the derivative of $f$ at $\vec{x} = \begin{bmatrix} x^1 \\ x^2 \end{bmatrix}$
+        a) Compute the derivative of $f$ at $\vec{x} = (x^1, x^2)$
 
-        b) Write the affine approximation of $f$ at $\vec{a} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$
+        b) Write the affine approximation of $f$ at $\vec{a} = (1, 2)$
 
-        c) Write the affine approximation of $f$ at $\vec{b} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$
+        c) Write the affine approximation of $f$ at $\vec{b} = (0, 0)$
 
         d) How do the images of these approximations differ?
         """,

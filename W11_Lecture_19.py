@@ -131,39 +131,25 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        r"""
-        Vector fields, divergence and curl
-
-        $\leadsto$ &nbsp; when are vector fields gradients?
-
-        $\leadsto$ &nbsp; when are vector fields curls?
-        """,
+        r"$\leadsto$ &nbsp; when are vector fields gradients?",
+        r"$\leadsto$ &nbsp; when are vector fields curls?",
         lk.gap(),
-        r"""
-        If <span class="lk-tab" style="--lk-tab: 6.2em">$\vec{\nabla} \times \vec{F} \neq \vec{0}$</span>$\Longrightarrow$ &nbsp; $\vec{F} \neq \vec{\nabla} f$
-
-        <span class="lk-ghost">If </span><span class="lk-tab" style="--lk-tab: 6.2em">$\vec{\nabla} \cdot \vec{F} \neq 0$</span>$\Longrightarrow$ &nbsp; $\vec{F} \neq \vec{\nabla} \times \vec{G}$
-
-        > $\leadsto$ &nbsp; <span class="lk-tab" style="--lk-tab: 6.2em">$\vec{\nabla} \times \vec{F} = \vec{0}$</span>is necessary for $\vec{F} = \vec{\nabla} f$
-
-        > <span class="lk-ghost">$\leadsto$ &nbsp; </span><span class="lk-tab" style="--lk-tab: 6.2em">$\vec{\nabla} \cdot \vec{F} = 0$</span>is necessary for $\vec{F} = \vec{\nabla} \times \vec{G}$
-        """,
-        title="So far",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        lk.aside(
-            r"Is $\vec{\nabla} \times \vec{F} = \vec{0}$ <span class='lk-mark'>sufficient</span> for $\vec{F} = \vec{\nabla} f$? (spoilers: No…)",
-            r"does $\vec{\nabla} \times \vec{F} = \vec{0}$ imply $\vec{F} = \vec{\nabla} f$?",
+        lk.rows(
+            [
+                (r"$\vec{\nabla} \times \vec{F} \neq \vec{0}$", r"$\Longrightarrow$", r"$\vec{F} \neq \vec{\nabla} f$"),
+                (r"$\vec{\nabla} \cdot \vec{F} \neq 0$", r"$\Longrightarrow$", r"$\vec{F} \neq \vec{\nabla} \times \vec{G}$"),
+            ]
         ),
-        r"> $\leadsto$ &nbsp; integration along paths",
-        title="In this lecture",
+        lk.gap(),
+        lk.rows(
+            [
+                (r"$\leadsto$", r"$\vec{\nabla} \times \vec{F} = \vec{0}$", r"is necessary for $\vec{F} = \vec{\nabla} f$"),
+                (r"$\leadsto$", r"$\vec{\nabla} \cdot \vec{F} = 0$", r"is necessary for $\vec{F} = \vec{\nabla} \times \vec{G}$"),
+            ],
+            indent=1,
+        ),
+        title="So far",
+        topic="Vector fields, divergence, and curl",
     )
     return
 
@@ -180,7 +166,7 @@ def _(lk):
 def _(lk):
     # module: path integrals
     # section
-    lk.section("Integration along paths")
+    lk.section("Arc length and scalar path integrals")
     return
 
 
@@ -203,18 +189,13 @@ def _(below, beside, curve_sketch, lk, math, path, ta, th, velocity):
     lk.module(
         lk.definition(
             [
-                r"Given a differentiable path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$",
-                lk.aside(r"the **arc length** of the curve $\mk{C = \gamma([a, b])}$", r"assuming $[a, b] \subseteq I$"),
+                r"Given a differentiable path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ with $[a, b] \subseteq I$, the **arc length** of the curve $C = \gamma([a, b])$ is",
                 r"""
                 $$
-                L(C) = L(\gamma([a, b])) = \int_a^b \underbrace{\lVert \gamma'(t) \rVert}_{\footnotesize \text{speed of } \gamma \text{ at } t} \, dt,
+                L(C) = L(\gamma([a, b])) = \int_a^b \underbrace{\lVert \gamma'(t) \rVert}_{\mathclap{\footnotesize \text{speed of } \gamma \text{ at } t}} \, dt.
                 $$
                 """,
-                lk.gap(),
-                lk.aside(
-                    r"$$\mk{\gamma'(t)} = \lim_{h \to 0} \frac{\gamma(t + h) - \gamma(t)}{h} \quad \Longrightarrow \quad \lVert \gamma(t + h) - \gamma(t) \rVert \approx \lVert \gamma'(t) \rVert \, h.$$",
-                    r"$\gamma'(t)$ = velocity of $\gamma$ at $t$",
-                ),
+                r"$$\gamma'(t) = \lim_{h \to 0} \frac{\gamma(t + h) - \gamma(t)}{h} \quad \Longrightarrow \quad \lVert \gamma(t + h) - \gamma(t) \rVert \approx \lVert \gamma'(t) \rVert \, \lvert h \rvert \qquad (\gamma'(t)\text{ = velocity at } t).$$",
             ],
             label="def-arc-length",
         ),
@@ -253,7 +234,7 @@ def _(HELIX_AXES, HELIX_BOX, helix_lines, lk, np):
             $$
             \begin{aligned}
             L(\gamma([0, 2\pi])) &= \int_0^{2\pi} \left( (\sin(t))^2 + (\cos(t))^2 + 1 \right)^{\frac{1}{2}} dt\\
-            &= \int_0^{2\pi} \sqrt{2} \, dt = 2\pi\sqrt{2}
+            &= \int_0^{2\pi} \sqrt{2} \, dt = 2\pi\sqrt{2}.
             \end{aligned}
             $$
             """,
@@ -269,12 +250,10 @@ def _(lk):
     # definition: path integral
     lk.definition(
         r"""
-        Given a differentiable path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ and a continuous function $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$
-
-        the **path integral** of $f$ over $C = \gamma([a, b]) \subseteq D$ (along the path $\gamma$) is
+        Given a differentiable path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ and a continuous function $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$, the **path integral** of $f$ over $C = \gamma([a, b]) \subseteq D$ along $\gamma$ is
 
         $$
-        \int_C f \, ds = \int_a^b \underbrace{f(\gamma(t)) \lVert \gamma'(t) \rVert}_{\footnotesize \begin{array}{c} f \text{ calculated along } \gamma \\ \text{times the speed of } \gamma \end{array}} \, dt.
+        \int_C f \, ds = \int_a^b \underbrace{f(\gamma(t)) \lVert \gamma'(t) \rVert}_{\mathclap{\footnotesize \begin{array}{c} f \text{ calculated along } \gamma \\ \text{times the speed of } \gamma \end{array}}} \, dt.
         $$
         """,
         label="def-path-integral",
@@ -290,7 +269,7 @@ def _(lk):
         r"""
         $f(x, y, z) = z$, &nbsp; $C = \gamma([0, 2\pi])$, &nbsp; $\gamma(t) = \begin{bmatrix} \cos(t) \\ \sin(t) \\ t \end{bmatrix}$
 
-        > $\displaystyle \int_C f \, ds = \int_0^{2\pi} t \sqrt{2} \, dt = \frac{(2\pi)^2}{2} \sqrt{2}$
+        > $\displaystyle \int_C f \, ds = \int_0^{2\pi} t \sqrt{2} \, dt = 2\pi^2 \sqrt{2}$
         """
     )
     return
@@ -302,11 +281,7 @@ def _(lk):
     # prose: why the speed
     lk.prose(
         r"Why do we multiply by the speed of $\gamma$?",
-        lk.aside(
-            r"> $\leadsto$ &nbsp; because we want these integrals to only depend on the function $f$ and on the curve $C = \gamma([a, b])$,<br>but not on the <span class='lk-mark'>choice of parameterization</span> of $C$",
-            r"the specific path $\gamma$<br>with $\gamma([a, b]) = C$",
-            at="last",
-        ),
+        r"> $\leadsto$ &nbsp; because we want these integrals to depend only on $f$ and on the curve $C = \gamma([a, b])$, not on the specific path $\gamma$ parameterizing $C$.",
     )
     return
 
@@ -316,25 +291,20 @@ def _(lk):
     # module: reparameterization
     # example: the helix twice as fast
     lk.example(
-        [
-            r"""
-            $f(x, y, z) = z$, &nbsp; $\sigma(t) = \begin{bmatrix} \cos(2t) \\ \sin(2t) \\ 2t \end{bmatrix}$
+        r"""
+        $f(x, y, z) = z$, &nbsp; $\sigma(t) = \begin{bmatrix} \cos(2t) \\ \sin(2t) \\ 2t \end{bmatrix}$
 
-            > $\Longrightarrow$ &nbsp; $\sigma([0, \pi]) = \gamma([0, 2\pi]) = C$
-            """,
-            lk.aside(
-                r"> <span class='lk-ghost'>$\Longrightarrow$ &nbsp;</span>with $\lVert \sigma'(t) \rVert = 2\sqrt{2} = 2 \lVert \gamma'(t) \rVert$",
-                r"$\sigma$ travels across the same $C$<br>with twice the speed of $\gamma$",
-            ),
-            r"""
-            $$
-            \begin{aligned}
-            L(C) &= \underbrace{\int_0^{2\pi} \lVert \gamma'(t) \rVert \, dt = \int_0^{\pi} \lVert \sigma'(\tilde{t}) \rVert \, d\tilde{t}}_{\footnotesize \begin{array}{c} \text{length should be independent} \\ \text{of the way we travel across } C \end{array}} = \int_C (1) \, ds\\[5.6em]
-            \int_C z \, ds &= \underbrace{\int_0^{2\pi} t \lVert \gamma'(t) \rVert \, dt \quad \mathrel{\overset{\mathclap{\footnotesize \begin{array}{c} \text{integration by} \\ \text{substitution} \\[-2pt] \downarrow \end{array}}}{=}} \quad \int_0^{\pi} 2\tilde{t} \lVert \sigma'(\tilde{t}) \rVert \, d\tilde{t}}_{\footnotesize \begin{array}{c} \text{integral of } f \text{ over } C \\ \text{should also be independent!} \end{array}}
-            \end{aligned}
-            $$
-            """,
-        ]
+        > $\Longrightarrow$ &nbsp; $\sigma([0, \pi]) = \gamma([0, 2\pi]) = C$, &nbsp; with $\lVert \sigma'(t) \rVert = 2\sqrt{2} = 2 \lVert \gamma'(t) \rVert$
+
+        > > $\leadsto$ &nbsp; $\sigma$ traverses the same curve $C$ at twice the speed of $\gamma$.
+
+        $$
+        \begin{aligned}
+        L(C) &= \underbrace{\int_0^{2\pi} \lVert \gamma'(t) \rVert \, dt = \int_0^{\pi} \lVert \sigma'(\tilde{t}) \rVert \, d\tilde{t}}_{\footnotesize \begin{array}{c} \text{length should be independent} \\ \text{of the way we travel across } C \end{array}} = \int_C (1) \, ds,\\[5.6em]
+        \int_C z \, ds &= \underbrace{\int_0^{2\pi} t \lVert \gamma'(t) \rVert \, dt \quad \mathrel{\overset{\mathclap{\footnotesize \begin{array}{c} \text{integration by} \\ \text{substitution} \\[-2pt] \downarrow \end{array}}}{=}} \quad \int_0^{\pi} 2\tilde{t} \lVert \sigma'(\tilde{t}) \rVert \, d\tilde{t}}_{\footnotesize \begin{array}{c} \text{integral of } f \text{ over } C \\ \text{should also be independent!} \end{array}}.
+        \end{aligned}
+        $$
+        """
     )
     return
 
@@ -345,7 +315,7 @@ def _(lk):
     # definition: reparameterization
     lk.definition(
         r"""
-        A **reparameterization** of a path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ is another path $\sigma = \gamma \circ \varphi : \tilde{I} \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$<br>obtained by a change of variables
+        A **reparameterization** of a path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ is another path $\sigma = \gamma \circ \varphi : \tilde{I} \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ obtained by a change of variables
 
         $$
         \begin{aligned}
@@ -363,15 +333,11 @@ def _(lk):
 def _(lk):
     # module: reparameterization
     # theorem: path integrals and reparameterization
-    lk.theorem(
+    lk.proposition(
         r"""
-        Given $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ differentiable path
+        Given a differentiable path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ and a reparameterization $\sigma = \gamma \circ \varphi : \tilde{I} \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ via a differentiable change of variables $\varphi : \tilde{I} \longrightarrow I$,
 
-        $\sigma = \gamma \circ \varphi : \tilde{I} \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ a reparameterization with
-
-        $\varphi : \tilde{I} \subseteq \mathbb{R} \longrightarrow I \subseteq \mathbb{R}$ differentiable change of variables
-
-        Then for any continuous function $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$
+        for any continuous function $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ with $\gamma([a, b]) \subseteq D$,
 
         $$
         \int_c^d f(\sigma(\tilde{t})) \lVert \sigma'(\tilde{t}) \rVert \, d\tilde{t} \ \mathrel{\underset{\mathclap{\footnotesize \begin{array}{c} \uparrow \\[-2pt] \text{substitution of} \\ \text{variables } t = \varphi(\tilde{t}) \end{array}}}{=}} \ \int_a^b f(\gamma(t)) \lVert \gamma'(t) \rVert \, dt,
@@ -389,6 +355,14 @@ def _(lk):
     # module: reparameterization
     # consequence: path integrals only depend on C
     lk.prose(r"$\Longrightarrow$ &nbsp; $\displaystyle \int_C f \, ds$ is independent of the choice of path $\gamma$ parameterizing $C$")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: line integrals
+    # section
+    lk.section("Line integrals of vector fields")
     return
 
 
@@ -424,14 +398,13 @@ def _(A, B, beside, curve_sketch, hits, lk, math, np, path, tl, velocity):
     _ax.plot(*_p, "o", color="black", ms=4.5, zorder=6)
     lk.module(
         lk.definition(
-            [
-                r"""
-                Given a differentiable path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ and a continuous vector field $\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$
-                """,
-                r"the **line integral** of $\vec{F}$ over $C = \gamma([a, b]) \subseteq D$",
-                lk.aside(r"<span class='lk-mark'>from $\gamma(a)$ to $\gamma(b)$</span> (along the path $\gamma$) is", r"orientation of $C$"),
-                lk.aside(r"$$\int_{\mk{\vec{C}}} \vec{F} \cdot d\vec{s} = \int_a^b \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt.$$", "oriented curve"),
-            ],
+            r"""
+            Given a differentiable path $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ and a continuous vector field $\vec{F} : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}^3$, the **line integral** of $\vec{F}$ over the oriented curve $\vec{C} = \gamma([a, b]) \subseteq D$ from $\gamma(a)$ to $\gamma(b)$ (along $\gamma$) is
+
+            $$
+            \int_{\vec{C}} \vec{F} \cdot d\vec{s} = \int_a^b \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt.
+            $$
+            """,
             label="def-line-integral",
         ),
         lk.prose(lk.interactive(_fig, controls=[tl])),
@@ -537,7 +510,7 @@ def _(lk, tg):
             r"""
             $\vec{G}(x, y, z) = \begin{bmatrix} x \\ y \\ z \end{bmatrix}$
 
-            > $\displaystyle \int_{\vec{C}} \vec{G} \cdot d\vec{s} = \int_0^{2\pi} \begin{bmatrix} \cos(t) \\ \sin(t) \\ t \end{bmatrix} \cdot \begin{bmatrix} -\sin(t) \\ \cos(t) \\ 1 \end{bmatrix} dt = \int_0^{2\pi} t \, dt = \frac{(2\pi)^2}{2}$
+            > $\displaystyle \int_{\vec{C}} \vec{G} \cdot d\vec{s} = \int_0^{2\pi} \begin{bmatrix} \cos(t) \\ \sin(t) \\ t \end{bmatrix} \cdot \begin{bmatrix} -\sin(t) \\ \cos(t) \\ 1 \end{bmatrix} dt = \int_0^{2\pi} t \, dt = 2\pi^2$
             """,
             lk.interactive(lk.frame("L19-G", lk.H3D), controls=[tg]),
         ]
@@ -549,16 +522,16 @@ def _(lk, tg):
 def _(lk):
     # module: line integrals
     # theorem: line integrals and reparameterization
-    lk.theorem(
+    lk.proposition(
         r"""
-        Given $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$, &nbsp; $\sigma = \gamma \circ \varphi : \tilde{I} \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$
+        Given $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ and a reparameterization $\sigma = \gamma \circ \varphi : \tilde{I} \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$,
 
         $$
         \int_c^d \vec{F}(\sigma(\tilde{t})) \cdot \sigma'(\tilde{t}) \, d\tilde{t} = \pm \int_a^b \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt,
         $$
 
         $$
-        \text{with} \quad \begin{cases} +, & \text{if } \varphi'(\tilde{t}) > 0, \\ -, & \text{if } \varphi'(\tilde{t}) < 0 \end{cases}, \qquad \text{where } [a, b] = \varphi([c, d]).
+        \text{with} \quad \begin{cases} +, & \text{if } \varphi'(\tilde{t}) > 0, \\ -, & \text{if } \varphi'(\tilde{t}) < 0, \end{cases} \qquad \text{where } [a, b] = \varphi([c, d]).
         $$
         """,
         label="thm-line-reparameterization",
@@ -577,15 +550,24 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: gradient fields
+    # section
+    lk.section("Conservative vector fields")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: gradient fields
     # theorem: line integrals of gradients
     lk.theorem(
         r"""
-        Given $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ $C^1$-smooth and $\vec{C} = \gamma([a, b]) \subset D$ from $\gamma(a)$ to $\gamma(b)$, then
+        Given $f : D \subseteq \mathbb{R}^3 \longrightarrow \mathbb{R}$ $C^1$-smooth and $\vec{C} = \gamma([a, b]) \subseteq D$ from $\gamma(a)$ to $\gamma(b)$, then
 
         $$
         \int_{\vec{C}} \vec{\nabla} f \cdot d\vec{s} = f(\gamma(b)) - f(\gamma(a)).
         $$
         """,
+        title="Fundamental Theorem for Line Integrals",
         label="thm-gradient",
     )
     return
@@ -603,20 +585,16 @@ def _(lk):
 def _(lk):
     # module: gradient fields
     # proof
-    # the two lines share their "=" (same widths); both in one aside, so that "chain rule" sits right between them (the
-    # chain rule takes line 1 to line 2) and "FTC!" level with the last line
     lk.proof(
-        [
-            lk.aside(
-                r"""
-                $$\int_{\vec{C}} \vec{\nabla} f \cdot d\vec{s} = \mathrlap{\int_a^b \vec{\nabla} f(\gamma(t)) \cdot \gamma'(t) \, dt}\hphantom{\int_a^b \frac{d}{dt} \big( f(\gamma(t)) \big) \, dt = f(\gamma(b)) - f(\gamma(a)) \qquad \square}$$
-
-                $$\hphantom{\int_{\vec{C}} \vec{\nabla} f \cdot d\vec{s}} = \int_a^b \frac{d}{dt} \big( f(\gamma(t)) \big) \, dt = f(\gamma(b)) - f(\gamma(a)) \qquad \square$$
-                """,
-                [(1.5, "chain rule"), (2, "FTC!")],
-                rows=2,
-            ),
-        ]
+        r"""
+        $$
+        \begin{aligned}
+        \int_{\vec{C}} \vec{\nabla} f \cdot d\vec{s} &= \int_a^b \vec{\nabla} f(\gamma(t)) \cdot \gamma'(t) \, dt \\[6pt]
+        &= \int_a^b \frac{d}{dt} \big( f(\gamma(t)) \big) \, dt && (\text{by chain rule}) \\[6pt]
+        &= f(\gamma(b)) - f(\gamma(a)). && (\text{by FTC})
+        \end{aligned}
+        $$
+        """
     )
     return
 
@@ -632,7 +610,7 @@ def _(lk):
         $$
         \begin{aligned}
         \Longrightarrow \quad \int_{\vec{C}} \vec{G} \cdot d\vec{s} &= g(\gamma(2\pi)) - g(\gamma(0))\\
-        &= \frac{1}{2} \left( 1 + (2\pi)^2 \right) - \frac{1}{2} (1 + 0) = \frac{(2\pi)^2}{2}.
+        &= \frac{1}{2} \left( 1 + (2\pi)^2 \right) - \frac{1}{2} (1 + 0) = 2\pi^2.
         \end{aligned}
         $$
         """
@@ -699,7 +677,7 @@ def _(lk, np):
             $$
             \begin{aligned}
             \Longrightarrow \quad \int_{\vec{C}} \vec{H} \cdot d\vec{s} &= \int_0^{2\pi} \begin{bmatrix} -\sin(t) \\ \cos(t) \\ 0 \end{bmatrix} \cdot \begin{bmatrix} -\sin(t) \\ \cos(t) \\ 0 \end{bmatrix} dt\\
-            &= \int_0^{2\pi} dt = 2\pi \neq \underbrace{h(\gamma(2\pi)) - h(\gamma(0))}_{\footnotesize = 0 \ \forall \, h}
+            &= \int_0^{2\pi} dt = 2\pi \neq \underbrace{h(\gamma(2\pi)) - h(\gamma(0))}_{\footnotesize = 0 \ \forall \, h}.
             \end{aligned}
             $$
 
@@ -717,10 +695,15 @@ def _(lk):
     # theorem: gradients and end points
     lk.theorem(
         r"""
-        $\vec{F} = \vec{\nabla} f$ if and only if $\displaystyle \int_{\vec{C}} \vec{F} \cdot d\vec{s}$ only depends on the end points of $\vec{C}$
+        $\vec{F} = \vec{\nabla} f$ if and only if
 
-        for every oriented curve $\vec{C} \subset D = \mathrm{Dom}(\vec{F})$
+        $$
+        \int_{\vec{C}} \vec{F} \cdot d\vec{s}
+        $$
+
+        depends only on the end points of $\vec{C}$ for every oriented curve $\vec{C} \subseteq D = \mathrm{Dom}(\vec{F})$.
         """,
+        title="Conservative Vector Fields",
         label="thm-conservative",
     )
     return

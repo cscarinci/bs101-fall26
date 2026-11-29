@@ -79,56 +79,41 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: recap
-    # recap: the four conditions of differentiability for f : R^2 -> R
+    # recap: differentiability and the derivative for f : R^2 -> R
     lk.recap(
-        "Differentiability and the derivative",
-        lk.gap(),
+        r"$f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is differentiable at $\vec{a} = (a^1, a^2)$ if:",
         r"""
-        $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is differentiable at $\vec{x} = \vec{a} = \begin{bmatrix} a^1 \\ a^2 \end{bmatrix}$
-
         > 1\. &nbsp; has well-defined partial derivatives
 
         $$
         \begin{aligned}
-        \frac{\partial f}{\partial x^1}(\vec{a}) &= \lim_{t \to 0} \frac{f\left( \begin{bmatrix} a^1 + t \\ a^2 \end{bmatrix} \right) - f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right)}{t} = \frac{d}{dt} \Big|_{t=0} f(\vec{a} + t\vec{e}_1)\\[6pt]
-        \frac{\partial f}{\partial x^2}(\vec{a}) &= \lim_{t \to 0} \frac{f\left( \begin{bmatrix} a^1 \\ a^2 + t \end{bmatrix} \right) - f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right)}{t} = \frac{d}{dt} \Big|_{t=0} f(\vec{a} + t\vec{e}_2).
+        \frac{\partial f}{\partial x^1}(\vec{a}) &= \lim_{t \to 0} \frac{f(a^1 + t, a^2) - f(a^1, a^2)}{t} = \frac{d}{dt} f(\vec{a} + t\vec{e}_1)\Big|_{t=0},\\[6pt]
+        \frac{\partial f}{\partial x^2}(\vec{a}) &= \lim_{t \to 0} \frac{f(a^1, a^2 + t) - f(a^1, a^2)}{t} = \frac{d}{dt} f(\vec{a} + t\vec{e}_2)\Big|_{t=0}.
         \end{aligned}
         $$
 
         > 2\. &nbsp; has well-defined directional derivatives $\forall \, \vec{v} = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix}$
 
         $$
-        Df(\vec{a})(\vec{v}) = \lim_{t \to 0} \frac{f\left( \begin{bmatrix} a^1 + t v^1 \\ a^2 + t v^2 \end{bmatrix} \right) - f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right)}{t} = \frac{d}{dt} \Big|_{t=0} f(\vec{a} + t\vec{v}).
+        Df(\vec{a})(\vec{v}) = \lim_{t \to 0} \frac{f(a^1 + t v^1, a^2 + t v^2) - f(a^1, a^2)}{t} = \frac{d}{dt} f(\vec{a} + t\vec{v})\Big|_{t=0}.
         $$
 
-        > 3\. &nbsp; the map $Df(\vec{a}) : \mathbb{R}^2 \longrightarrow \mathbb{R}$, $\vec{v} \longmapsto Df(\vec{a})(\vec{v})$ is linear
+        > 3\. &nbsp; the map $Df(\vec{a}) : \mathbb{R}^2 \longrightarrow \mathbb{R}$, $\vec{v} \longmapsto Df(\vec{a})(\vec{v})$ is linear:
 
-        > > $\Longrightarrow$ &nbsp; $Df(\vec{a})(\vec{v}) = v^1 \dfrac{\partial f}{\partial x^1}(\vec{a}) + v^2 \dfrac{\partial f}{\partial x^2}(\vec{a})$
+        $$
+        Df(\vec{a})(\vec{v}) = v^1 \frac{\partial f}{\partial x^1}(\vec{a}) + v^2 \frac{\partial f}{\partial x^2}(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix} \begin{bmatrix} v^1 \\ v^2 \end{bmatrix} \qquad (\text{matrix of partial derivatives}).
+        $$
+
+        > 4\. &nbsp; $Df(\vec{a})(\vec{x} - \vec{a})$ is a linear approximation to $f(\vec{x}) - f(\vec{a})$:
+
+        $$
+        \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} = 0.
+        $$
         """,
-        lk.aside(
-            r"> > <span class='lk-ghost'>$\Longrightarrow$ &nbsp; $Df(\vec{a})(\vec{v})$</span> $= \mk{\begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \end{bmatrix}} \begin{bmatrix} v^1 \\ v^2 \end{bmatrix}$",
-            "matrix of partial derivatives",
-        ),
-        r"> 4\. &nbsp; $Df(\vec{a})(\vec{x} - \vec{a})$ is a linear approximation to $f(\vec{x}) - f(\vec{a})$",
-        lk.aside(
-            r"""
-            $$
-            \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} = 0.
-            $$
-            """,
-            r"it is this approximation that allows<br>us to call $Df(\vec{a})$ the derivative",
-        ),
-        r"In this case, $Df(\vec{a}) : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is **the derivative** of $f$ at $\vec{x} = \vec{a}$",
+        r"In this case, $Df(\vec{a}) : \mathbb{R}^2 \longrightarrow \mathbb{R}$ is the **derivative** of $f$ at $\vec{a}$.",
         title="Last time",
+        topic="Differentiability and the derivative",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals("Properties and interpretations of differentiable functions", title="In this lecture")
     return
 
 
@@ -143,12 +128,20 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: differentiability
+    # section
+    lk.section("Differentiability and continuity")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: differentiability
     # remark: the linear approximation implies the other conditions
     lk.remark(
         r"""
         (4) &nbsp; $\Longrightarrow$ &nbsp; (3) &nbsp; $\Longrightarrow$ &nbsp; (2) &nbsp; $\Longrightarrow$ &nbsp; (1)
 
-        > $\leadsto$ &nbsp; we could define differentiability by requiring only the existence of a linear approximation! other conditions follow as consequence!
+        > $\leadsto$ &nbsp; we could define differentiability by requiring only the existence of a linear approximation! Other conditions follow as a consequence!
         """
     )
     return
@@ -160,20 +153,22 @@ def _(lk):
     # example: directional derivatives at 0 that are not linear
     lk.example(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \begin{cases} \dfrac{(x^1)^2 x^2}{\lVert \vec{x} \rVert^2}, & \vec{x} \neq \vec{0},\\[8pt] 0, & \vec{x} = \vec{0} \end{cases}$
+        $f(x^1, x^2) = \begin{cases} \dfrac{(x^1)^2 x^2}{\lVert \vec{x} \rVert^2}, & \vec{x} \neq \vec{0},\\[8pt] 0, & \vec{x} = \vec{0} \end{cases}$
+
+        For $\vec{v} \neq \vec{0}$:
 
         $$
         \begin{aligned}
-        Df(\vec{0})(\vec{v}) &= \lim_{t \to 0} \frac{f\left( \begin{bmatrix} t v^1 \\ t v^2 \end{bmatrix} \right) - f\left( \begin{bmatrix} 0 \\ 0 \end{bmatrix} \right)}{t}\\[6pt]
-        &= \lim_{t \to 0} \frac{\dfrac{t^3 (v^1)^2 v^2}{t^2 \lVert \vec{v} \rVert^2} - 0}{t} = \frac{(v^1)^2 v^2}{\lVert \vec{v} \rVert^2}
+        Df(\vec{0})(\vec{v}) &= \lim_{t \to 0} \frac{f(t v^1, t v^2) - f(0, 0)}{t}\\[6pt]
+        &= \lim_{t \to 0} \frac{\dfrac{t^3 (v^1)^2 v^2}{t^2 \lVert \vec{v} \rVert^2} - 0}{t} = \frac{(v^1)^2 v^2}{\lVert \vec{v} \rVert^2},
         \end{aligned}
         $$
 
-        > • &nbsp; $Df(\vec{0})(\vec{v})$ defined $\forall \, \vec{v}$
+        and $Df(\vec{0})(\vec{0}) = 0$.
 
-        > • &nbsp; not linear!
+        > • &nbsp; $Df(\vec{0})(\vec{v})$ is defined $\forall \, \vec{v} \in \mathbb{R}^2$, but not linear in $\vec{v}$
 
-        > > $\Longrightarrow$ &nbsp; $f$ is not differentiable at $\vec{x} = \vec{0}$.
+        > $\Longrightarrow$ &nbsp; $f$ is not differentiable at $\vec{0}$.
         """,
         label="ex-not-linear",
     )
@@ -186,24 +181,10 @@ def _(lk):
     # remark: differentiability for n > 2
     lk.remark(
         [
-            lk.aside(
-                r"""
-                Generalization for <span class='lk-mark'>$n > 2$</span>
-
-                > $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ is differentiable at $\vec{x} = \vec{a} = \begin{bmatrix} a^1 \\ a^2 \\ \vdots \\ a^n \end{bmatrix}$ if
-                """,
-                "still $m = 1$",
-            ),
-            lk.aside(
-                r"> > • &nbsp; $Df(\vec{a}) = \mk{\begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) & \cdots & {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix}} : \mathbb{R}^n \longrightarrow \mathbb{R}$",
-                "matrix of partial derivatives",
-            ),
-            lk.aside(
-                r"> > <span class='lk-ghost'>• &nbsp; </span>is <span class='lk-mark'>well-defined</span>",
-                "in particular, it is linear",
-            ),
+            r"Generalization to $n > 2$, still with $m = 1$: &nbsp; $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ is differentiable at $\vec{a} = (a^1, \dots, a^n)$ if",
+            r"> • &nbsp; the matrix of partial derivatives $Df(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & \cdots & {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} : \mathbb{R}^n \longrightarrow \mathbb{R}$ is well-defined (in particular, it is linear),",
             r"""
-            > > • &nbsp; $Df(\vec{a})(\vec{x} - \vec{a})$ is a linear approximation to $f(\vec{x}) - f(\vec{a})$
+            > • &nbsp; $Df(\vec{a})(\vec{x} - \vec{a})$ is a linear approximation to $f(\vec{x}) - f(\vec{a})$:
 
             $$
             \lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} = 0.
@@ -217,16 +198,8 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: continuity
-    # section
-    lk.section("Differentiability and continuity")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: continuity
     # theorem: differentiable implies continuous
-    lk.theorem(
+    lk.proposition(
         r"""
         If $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ is differentiable at $\vec{x} = \vec{a}$
 
@@ -246,16 +219,17 @@ def _(lk):
     lk.proof(
         [
             r"""
-            $f(\vec{x}) - f(\vec{a}) = \dfrac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} \, \lVert \vec{x} - \vec{a} \rVert$
+            For $\vec{x} \neq \vec{a}$:
 
-            $\phantom{f(\vec{x}) - f(\vec{a}) =} \quad {} + Df(\vec{a})(\vec{x} - \vec{a})$
+            $$
+            f(\vec{x}) - f(\vec{a}) = \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} \, \lVert \vec{x} - \vec{a} \rVert + Df(\vec{a})(\vec{x} - \vec{a}).
+            $$
             """,
-            lk.gap(),
             r"""
             $$
             \begin{aligned}
-            \Longrightarrow \quad \lim_{\vec{x} \to \vec{a}} \big( f(\vec{x}) - f(\vec{a}) \big) &= \underbrace{\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} \, \lVert \vec{x} - \vec{a} \rVert}_{= \, 0 \, \cdot \, 0}\\[22pt]
-            &\qquad + \underbrace{\lim_{\vec{x} \to \vec{a}} Df(\vec{a})(\vec{x} - \vec{a})}_{\begin{array}{c} \scriptstyle = \, 0 \\ \scriptstyle \text{(linear maps are continuous)} \end{array}}\\[30pt]
+            \Longrightarrow \quad \lim_{\vec{x} \to \vec{a}} \big( f(\vec{x}) - f(\vec{a}) \big) &= \underbrace{\lim_{\vec{x} \to \vec{a}} \frac{f(\vec{x}) - f(\vec{a}) - Df(\vec{a})(\vec{x} - \vec{a})}{\lVert \vec{x} - \vec{a} \rVert} \, \lVert \vec{x} - \vec{a} \rVert}_{= \, 0 \, \cdot \, 0} + \underbrace{\lim_{\vec{x} \to \vec{a}} Df(\vec{a})(\vec{x} - \vec{a})}_{\begin{array}{c} \scriptstyle = \, 0 \\ \scriptstyle \text{(linear maps are continuous)} \end{array}}\\[26pt]
+            &= 0.
             \end{aligned}
             $$
             """,
@@ -270,13 +244,10 @@ def _(lk):
     # example: not continuous, so not differentiable
     lk.example(
         [
-            r"$f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \begin{cases} \dfrac{(x^1)^2}{\lVert \vec{x} \rVert^2}, & \vec{x} \neq \vec{0},\\[8pt] b, & \vec{x} = \vec{0} \end{cases}$",
-            lk.aside(
-                r"> is not differentiable at $\vec{x} = \vec{0}$",
-                r"no matter the value of $b \in \mathbb{R}$",
-            ),
+            r"$f(x^1, x^2) = \begin{cases} \dfrac{(x^1)^2}{\lVert \vec{x} \rVert^2}, & \vec{x} \neq \vec{0},\\[8pt] b, & \vec{x} = \vec{0} \end{cases}$",
+            r"> is not differentiable at $\vec{0}$, no matter the value of $b \in \mathbb{R}$:",
             r"""
-            > > $\displaystyle\lim_{t \to 0} f\left( \begin{bmatrix} t \\ 0 \end{bmatrix} \right) = 1$, &nbsp; $\displaystyle\lim_{t \to 0} f\left( \begin{bmatrix} 0 \\ t \end{bmatrix} \right) = 0$
+            > > $\displaystyle\lim_{t \to 0} f(t, 0) = 1$, &nbsp; $\displaystyle\lim_{t \to 0} f(0, t) = 0$
 
             > > > $\Longrightarrow$ &nbsp; $f$ cannot be continuous!
 
@@ -301,15 +272,16 @@ def _(lk):
     # module: C1-smooth
     # theorem: continuous partial derivatives imply differentiable
     lk.theorem(
-        r"""
-        If $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ has partial derivatives on an open ball around $\vec{x} = \vec{a}$ and they are continuous at $\vec{x} = \vec{a}$, then $f$ is differentiable at $\vec{x} = \vec{a}$!
+        [
+            r"If $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ has partial derivatives on an open ball around $\vec{a}$ and they are continuous at $\vec{a}$, then $f$ is differentiable at $\vec{a}$!",
+            r"$\leadsto$ &nbsp; gives an easier criterion for differentiability (sufficient, but not necessary!):",
+            r"""
+            > 1\. &nbsp; compute partial derivatives near $\vec{a}$,
 
-        $\leadsto$ &nbsp; gives an easier criterion for differentiability (sufficient, but not necessary!)
-
-        > 1\. &nbsp; compute partial derivatives for all points nearby $\vec{x} = \vec{a}$
-
-        > 2\. &nbsp; check for continuity at $\vec{x} = \vec{a}$
-        """,
+            > 2\. &nbsp; check continuity at $\vec{a}$.
+            """,
+        ],
+        title="Sufficient Condition for Differentiability",
         label="thm-c1",
     )
     return
@@ -321,9 +293,9 @@ def _(lk):
     # definition: C1-smooth
     lk.definition(
         r"""
-        $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ with continuous partials at $\vec{x} = \vec{a}$ is called **$C^1$-smooth** at $\vec{x} = \vec{a}$
+        $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ with continuous partials at $\vec{a}$ is called **$C^1$-smooth** at $\vec{a}$.
 
-        $\leadsto$ &nbsp; the previous two theorems give
+        $\leadsto$ &nbsp; the previous two results give
 
         > $C^1$-smooth &nbsp; $\Longrightarrow$ &nbsp; differentiable &nbsp; $\Longrightarrow$ &nbsp; continuous
         """,
@@ -337,9 +309,7 @@ def _(lk):
     # module: C1-smooth
     # example: elementary functions are C1-smooth
     lk.example(
-        r"Any function $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ given by linear combination of products, quotients and compositions of "
-        + lk.gloss("elementary functions", "powers, roots, exponentials,<br>logarithms, trigonometric functions")
-        + r" of $x^i$s is $C^1$-smooth where the formula and its derivatives are well-defined!",
+        r"Any function $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ given by sums, products, quotients, and compositions of elementary functions (powers, roots, exponentials, logarithms, trigonometric functions) of $x^1, \dots, x^n$ is $C^1$-smooth where the formula and its partials are well-defined!",
         label="ex-elementary",
     )
     return
@@ -352,25 +322,23 @@ def _(lk):
     lk.example(
         [
             r"""
-            $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \dfrac{e^{x^1} + \sqrt{x^2}}{\sin(x^1)}$
+            $f(x^1, x^2) = \dfrac{e^{x^1} + \sqrt{x^2}}{\sin(x^1)}$
 
-            > is $C^1$-smooth for $x^1 \neq n\pi$ and $x^2 > 0$
+            > is $C^1$-smooth for $x^1 \neq k\pi$, $k \in \mathbb{Z}$, and $x^2 > 0$:
             """,
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \frac{\partial f}{\partial x^1} &= \frac{e^{x^1} \sin(x^1) - (e^{x^1} + \sqrt{x^2}) \cos(x^1)}{(\sin(x^1))^2}\\[6pt]
-                \frac{\partial f}{\partial x^2} &= \frac{1}{2} \, \frac{1}{\sqrt{x^2} \, \sin(x^1)}.
-                \end{aligned}
-                $$
-                """,
-                r"both continuous for<br>$x^1 \neq n\pi$, $x^2 > 0$",
-            ),
             r"""
-            $\leadsto$ &nbsp; in our course, we will mostly be dealing with this type of functions
+            $$
+            \begin{aligned}
+            \frac{\partial f}{\partial x^1} &= \frac{e^{x^1} \sin(x^1) - (e^{x^1} + \sqrt{x^2}) \cos(x^1)}{(\sin(x^1))^2},\\[6pt]
+            \frac{\partial f}{\partial x^2} &= \frac{1}{2} \, \frac{1}{\sqrt{x^2} \, \sin(x^1)},
+            \end{aligned}
+            $$
+            """,
+            r"which are both continuous for $x^1 \neq k\pi$, $k \in \mathbb{Z}$, and $x^2 > 0$.",
+            r"""
+            $\leadsto$ &nbsp; in our course, we will mostly be dealing with this type of function
 
-            $\leadsto$ &nbsp; so checking if and where a function is differentiable will generally be a problem of finding their domains and the domains of their partials
+            $\leadsto$ &nbsp; so checking if and where a function is differentiable will generally be a problem of finding its domain and the domains of its partials
             """,
         ],
         label="ex-quotient",
@@ -392,22 +360,13 @@ def _(lk):
     # definition: derivative, differential, Jacobian matrix
     lk.definition(
         [
-            r"Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{x} = \vec{a}$",
-            lk.aside(
-                r"""
-                $$
-                Df(\vec{a}) = \mk{\begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) & \cdots & {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix}} : \mathbb{R}^n \longrightarrow \mathbb{R},
-                $$
-                """,
-                r"$\mathrm{Mat}(1 \times n)$",
-            ),
+            r"Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{a}$, the $1 \times n$ matrix",
             r"""
-            is called <span class="lk-tab" style="--lk-tab: 10.5em">the **derivative**</span>of $f$ at $\vec{x} = \vec{a}$
-
-            <span class='lk-ghost'>is called </span><span class="lk-tab" style="--lk-tab: 10.5em">the **differential**</span>of $f$ at $\vec{x} = \vec{a}$
-
-            <span class='lk-ghost'>is called </span><span class="lk-tab" style="--lk-tab: 10.5em">the **Jacobian matrix**</span>of $f$ at $\vec{x} = \vec{a}$
+            $$
+            Df(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) & {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) & \cdots & {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathrm{Mat}(1 \times n),
+            $$
             """,
+            r"representing the linear map $Df(\vec{a}) : \mathbb{R}^n \longrightarrow \mathbb{R}$, is called the **derivative**, **differential**, or **Jacobian matrix** of $f$ at $\vec{a}$.",
         ],
         label="def-derivative",
     )
@@ -420,20 +379,14 @@ def _(lk):
     # definition: gradient
     lk.definition(
         [
-            r"We define the **gradient** of $f$ at $\vec{x} = \vec{a}$ as the vector",
-            lk.aside(
-                r"""
-                $$
-                \vec{\nabla} f(\vec{a}) = \mk{\begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[4pt] {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \\ \vdots \\ {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix}} \in \mathbb{R}^n.
-                $$
-                """,
-                r"$\mathrm{Mat}(n \times 1) \neq \mathrm{Mat}(1 \times n)$",
-            ),
-            r"$\leadsto$ &nbsp; the derivative is the map that calculates directional derivatives $Df(\vec{a}) : \vec{v} \longmapsto Df(\vec{a})(\vec{v})$",
-            lk.aside(
-                r"$\leadsto$ &nbsp; the gradient is <span class='lk-mark'>a vector</span>!",
-                "carrying equivalent information<br>but in a very different way!",
-            ),
+            r"We define the **gradient** of $f$ at $\vec{a}$ as the column vector",
+            r"""
+            $$
+            \vec{\nabla} f(\vec{a}) = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[4pt] {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \\ \vdots \\ {\large\tfrac{\partial f}{\partial x^n}}(\vec{a}) \end{bmatrix} \in \mathbb{R}^n.
+            $$
+            """,
+            r"$\leadsto$ &nbsp; the derivative $Df(\vec{a}) \in \mathrm{Mat}(1 \times n)$ is the linear map that calculates directional derivatives: $Df(\vec{a}) : \vec{v} \longmapsto Df(\vec{a})(\vec{v})$.",
+            r"$\leadsto$ &nbsp; the gradient $\vec{\nabla} f(\vec{a}) \in \mathrm{Mat}(n \times 1)$ is a vector, carrying equivalent information in a very different way.",
         ],
         label="def-gradient",
     )
@@ -446,7 +399,7 @@ def _(lk):
     # example: derivative versus gradient of the squared norm
     lk.example(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \lVert \vec{x} \rVert^2 = (x^1)^2 + (x^2)^2$, $\vec{a} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$
+        $f(x^1, x^2) = \lVert \vec{x} \rVert^2 = (x^1)^2 + (x^2)^2$, &nbsp; $\vec{a} = (1, 1)$
 
         > $\Longrightarrow$ &nbsp; $Df(\vec{a}) = \begin{bmatrix} 2 & 2 \end{bmatrix} : \mathbb{R}^2 \longrightarrow \mathbb{R}$, &nbsp; $\begin{bmatrix} v^1 \\ v^2 \end{bmatrix} \longmapsto \underbrace{\begin{bmatrix} 2 & 2 \end{bmatrix} \begin{bmatrix} v^1 \\ v^2 \end{bmatrix}}_{= \, 2v^1 + 2v^2}\rule[-1.6em]{0pt}{0pt}$
 
@@ -482,20 +435,9 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: steepest ascent
-    # section
-    lk.section("Steepest ascent")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: steepest ascent
     # theorem: the gradient points in the direction of steepest ascent
-    lk.theorem(
-        lk.aside(
-            r"$\vec{\nabla} f(\vec{a})$ points in the direction at $\vec{a}$ where <span class='lk-mark'>$f(\vec{x})$ grows fastest</span>",
-            "direction of steepest ascent",
-        ),
+    lk.proposition(
+        r"If $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ is differentiable at $\vec{a}$ with $\vec{\nabla} f(\vec{a}) \neq \vec{0}$, then $\vec{\nabla} f(\vec{a})$ points in the direction at $\vec{a}$ where $f$ grows fastest (direction of steepest ascent).",
         label="thm-steepest",
     )
     return
@@ -509,9 +451,9 @@ def _(lk):
         r"""
         If we keep $\lVert \vec{v} \rVert = 1$, $Df(\vec{a})(\vec{v})$ is largest when $\theta(\vec{\nabla} f(\vec{a}), \vec{v}) = 0$
 
-        > $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a})$ points in the direction of largest growth of $f$ at $\vec{x} = \vec{a}$!
+        > $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a})$ points in the direction of largest growth of $f$ at $\vec{a}$!
 
-        > $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a})$ is the direction of steepest ascent of $f$ at $\vec{x} = \vec{a}$!
+        > $\Longrightarrow$ &nbsp; $\vec{\nabla} f(\vec{a})$ is the direction of steepest ascent of $f$ at $\vec{a}$!
         """
     )
     return
@@ -523,13 +465,13 @@ def _(blank, cross_axes, ga1, ga2, lk, math, np, vector):
     # example: f = (x^1)^2 + (x^2)^2, its gradient 2a, steepest descent and the directions with no ascent / descent
     # figure 1: the level sets f^{-1}(r^2), f^{-1}(R^2), a and the gradient 2a
     _R, _r, _phi = 1.3, 0.45, math.radians(40)
-    _fig1, _ax = blank(3.6, 2.6, (-1.75, 3.9), (-1.6, 2.5))
-    cross_axes(_ax, (-1.7, 3.5), (-1.55, 2.45), "$x^1$", "$x^2$")
+    _fig1, _ax = blank(3.6, 2.7, (-1.75, 3.9), (-1.6, 2.85))
+    cross_axes(_ax, (-1.7, 3.5), (-1.55, 2.75), "$x^1$", "$x^2$")
     _th = np.linspace(0, 2 * np.pi, 200)
     _ax.plot(_R * np.cos(_th), _R * np.sin(_th), color=lk.BLUE, lw=1.4)
     _ax.plot(_r * np.cos(_th), _r * np.sin(_th), color=lk.RED, lw=1.4)
     _a = (_R * math.cos(_phi), _R * math.sin(_phi))
-    lk.arrow(_ax, _a, (2.6 * _a[0], 2.6 * _a[1]), lk.GREEN)
+    lk.arrow(_ax, _a, (3 * _a[0], 3 * _a[1]), lk.GREEN)
     lk.arrow(_ax, (0, 0), _a, "black")
     _ax.plot(*_a, "o", color="black", ms=3.5, zorder=4)
     _ax.text(0.55, 0.62, r"$\vec{a}$", fontsize=13, ha="right", va="bottom")
@@ -567,43 +509,39 @@ def _(blank, cross_axes, ga1, ga2, lk, math, np, vector):
 
     lk.example(
         [
-            r"$f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = (x^1)^2 + (x^2)^2$",
-            lk.aside(
-                r"> $\vec{\nabla} f\left( \begin{bmatrix} a^1 \\ a^2 \end{bmatrix} \right) = \mk{\begin{bmatrix} 2a^1 \\ 2a^2 \end{bmatrix}}$",
-                r"$f(\vec{x})$ increases fastest<br>along the radial direction",
-            ),
+            r"$f(x^1, x^2) = (x^1)^2 + (x^2)^2$",
+            r"> $\vec{\nabla} f(a^1, a^2) = \begin{bmatrix} 2a^1 \\ 2a^2 \end{bmatrix}$, so $f(\vec{x})$ increases fastest along the radial direction.",
             r"""
             > > $f^{-1}(r^2)$: &nbsp; $(x^1)^2 + (x^2)^2 = r^2$, &nbsp; $f^{-1}(R^2)$: &nbsp; $(x^1)^2 + (x^2)^2 = R^2$
             """,
             lk.figure(_fig1),
             lk.gap(),
-            lk.aside(
-                r"direction of <span class='lk-mark'>steepest descent</span> of $f$ at $\vec{a}$",
-                "fastest decrease",
-            ),
+            r"Direction of steepest descent, i.e., fastest decrease, of $f$ at $\vec{a}$:",
             r"""
             > $\leadsto$ &nbsp; $-\vec{\nabla} f(\vec{a}) = \begin{bmatrix} -2a^1 \\ -2a^2 \end{bmatrix}$
             """,
             lk.gap(),
             r"""
-            directions with no ascent / descent
+            Directions with no ascent or descent:
 
             > $\leadsto$ &nbsp; $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix}$ such that $\vec{\nabla} f(\vec{a}) \cdot \vec{v} = 0$ &nbsp; $\Longleftrightarrow$ &nbsp; $Df(\vec{a})(\vec{v}) = 0$
 
             > > $\vec{\nabla} f(\vec{a}) \cdot \vec{v} = 2a^1 v^1 + 2a^2 v^2 = 0$
             """,
-            lk.aside(
-                r"> > > $\Longleftrightarrow$ &nbsp; $v^2 = \mk{-{\large\tfrac{a^1}{a^2}} \, v^1}$",
-                r"assuming $a^2 \neq 0$",
-            ),
-            lk.aside(
-                r"> > $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix} \in \mk{\big( \vec{\nabla} f(\vec{a}) \big)^{\perp}}$, &nbsp; $f^{-1}(R^2) = \left\{ \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \;\middle|\; (x^1)^2 + (x^2)^2 = R^2 \right\}$",
-                r"orthogonal complement of $\vec{\nabla} f(\vec{a})$",
-            ),
+            r"> > > $\Longleftrightarrow$ &nbsp; $v^2 = -{\large\tfrac{a^1}{a^2}} \, v^1$, assuming $a^2 \neq 0$.",
+            r"> > $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix} \in \big( \vec{\nabla} f(\vec{a}) \big)^{\perp}$, the orthogonal complement of $\vec{\nabla} f(\vec{a})$, tangent to $f^{-1}(R^2) = \big\{ (x^1, x^2) \;\big|\; (x^1)^2 + (x^2)^2 = R^2 \big\}$.",
             lk.interactive(_fig2, controls=[ga1, ga2]),
         ],
         label="ex-steepest",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: level sets
+    # section
+    lk.section("Level sets and the gradient")
     return
 
 
@@ -624,10 +562,10 @@ def _(blank, lk, np):
     _ax.text(2.0, -0.55, r"$f^{-1}(b)$", color=lk.BLUE, fontsize=13, ha="left", va="bottom")
     _ax.text(-0.08, -0.1, r"$\vec{a}$", fontsize=13, ha="right", va="top")
 
-    lk.theorem(
+    lk.proposition(
         [
             r"""
-            Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{x} = \vec{a}$ with $f(\vec{a}) = b$ and $\vec{\nabla} f(\vec{a}) \neq \vec{0}$, then
+            Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{a}$ with $f(\vec{a}) = b$ and $\vec{\nabla} f(\vec{a}) \neq \vec{0}$, then
 
             > $\vec{\nabla} f(\vec{a})$ is perpendicular to $f^{-1}(b)$
 
@@ -636,77 +574,6 @@ def _(blank, lk, np):
             lk.figure(_fig),
         ],
         label="thm-level-set",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: affine approximation
-    # section
-    lk.section("Affine approximations")
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: affine approximation
-    # definition: affine approximation
-    lk.definition(
-        r"""
-        Given $f : \mathbb{R}^n \longrightarrow \mathbb{R}$ differentiable at $\vec{x} = \vec{a}$
-
-        > we call $g : \mathbb{R}^n \longrightarrow \mathbb{R}$ given by
-
-        $$
-        \begin{aligned}
-        g(\vec{x}) &= f(\vec{a}) + Df(\vec{a})(\vec{x} - \vec{a})\\[4pt]
-        &= f(\vec{a}) + \frac{\partial f}{\partial x^1}(\vec{a})(x^1 - a^1) + \frac{\partial f}{\partial x^2}(\vec{a})(x^2 - a^2) + \dots + \frac{\partial f}{\partial x^n}(\vec{a})(x^n - a^n),
-        \end{aligned}
-        $$
-
-        > the **affine approximation** of $f$ at $\vec{a}$
-        """,
-        label="def-affine",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: affine approximation
-    # remark: n = 1, the tangent line
-    lk.remark(
-        r"""
-        For $n = 1$, $f : \mathbb{R} \longrightarrow \mathbb{R}$ differentiable at $x = a$
-
-        > $g(x) = f(a) + f'(a)(x - a)$
-
-        > > $\leadsto$ &nbsp; $\mathrm{graph}(g) =$ tangent line to $\mathrm{graph}(f)$ at $\begin{bmatrix} a \\ f(a) \end{bmatrix}$
-
-        > > <span class='lk-ghost'>$\leadsto$ &nbsp; $\mathrm{graph}(g)$ </span>$= \left\{ \begin{bmatrix} x \\ y \end{bmatrix} \;\middle|\; y = f(a) + f'(a)(x - a), \ x \in \mathbb{R} \right\}$
-        """
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: affine approximation
-    # theorem: the graph of the affine approximation is the tangent plane
-    lk.theorem(
-        [
-            r"""
-            If $f : \mathbb{R}^2 \longrightarrow \mathbb{R}$ differentiable at $\vec{a} = \begin{bmatrix} a^1 \\ a^2 \end{bmatrix}$, then
-
-            > $\mathrm{graph}(g) =$ plane in $\mathbb{R}^3 = \mathbb{R}^2 \times \mathbb{R}$ through $\begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix}$ with normal $\vec{n} = \begin{bmatrix} {\large\tfrac{\partial f}{\partial x^1}}(\vec{a}) \\[4pt] {\large\tfrac{\partial f}{\partial x^2}}(\vec{a}) \\[4pt] -1 \end{bmatrix}$
-            """,
-            lk.aside(
-                r"> <span class='lk-ghost'>$\mathrm{graph}(g)$ </span>$= \left\{ \begin{bmatrix} x^1 \\ x^2 \\ y \end{bmatrix} \;\middle|\; \underbrace{y = f(\vec{a}) + {\large\tfrac{\partial f}{\partial x^1}}(\vec{a})(x^1 - a^1) + {\large\tfrac{\partial f}{\partial x^2}}(\vec{a})(x^2 - a^2)}_{\scriptstyle {\large\tfrac{\partial f}{\partial x^1}}(\vec{a})(x^1 - a^1) + {\large\tfrac{\partial f}{\partial x^2}}(\vec{a})(x^2 - a^2) - (y - f(\vec{a})) \, = \, 0}, \ \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \in \mathbb{R}^2 \right\}\rule[-2em]{0pt}{0pt}$",
-                r"the tangent plane to $\mathrm{graph}(f)$<br>at $\begin{bmatrix} a^1 \\ a^2 \\ f(\vec{a}) \end{bmatrix}$",
-            ),
-        ],
-        label="thm-tangent-plane",
     )
     return
 
@@ -725,15 +592,13 @@ def _(lk):
     # exercise: f = ln(x^1 x^2)
     lk.exercise(
         r"""
-        $f\left( \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \right) = \ln(x^1 x^2)$
+        $f(x^1, x^2) = \ln(x^1 x^2)$
 
         a) Compute $\dfrac{\partial f}{\partial x^1}$, $\dfrac{\partial f}{\partial x^2}$
 
         b) Where is $f$ $C^1$-smooth?
 
-        c) For $\vec{a} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$, write the derivative of $f$ at $\vec{a}$
-
-        <span class='lk-ghost'>c) For $\vec{a} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$, </span>write the gradient of $f$ at $\vec{a}$
+        c) For $\vec{a} = (1, 2)$, write the derivative and the gradient of $f$ at $\vec{a}$
 
         d) Find all $\vec{v} = \begin{bmatrix} v^1 \\ v^2 \end{bmatrix}$ for which $Df(\vec{a})(\vec{v}) = 0$
 

@@ -21,7 +21,7 @@ async def _():
 
         await micropip.install(str(mo.notebook_location() / "public" / "lecturekit-0.1.0-py3-none-any.whl"), deps=False)
     import lecturekit as lk
-    return Arc, Figure, lk, math, mo, np
+    return Arc, Figure, lk, math, np
 
 
 @app.cell(hide_code=True)
@@ -99,25 +99,18 @@ def _(lk):
     # recap: matrices as linear transformations, their columns as images of the standard basis
     _A = r"\begin{bmatrix} a & b \\ c & d \\ e & f \end{bmatrix}"
     lk.recap(
-        lk.gap(),
         r"$A = " + _A + r" \in \mathrm{Mat}(3 \times 2), \qquad \vec{x} = \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \in \mathbb{R}^2$",
         r"> $\Longrightarrow$ &nbsp; $A\vec{x} = " + _A + r" \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} = \begin{bmatrix} a x^1 + b x^2 \\ c x^1 + d x^2 \\ e x^1 + f x^2 \end{bmatrix} = \begin{bmatrix} y^1 \\ y^2 \\ y^3 \end{bmatrix} \in \mathbb{R}^3$",
         lk.gap(),
-        r"standard basis vectors of $\mathbb{R}^2$: &nbsp; $\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \ \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$",
-        lk.aside(r"> $A\vec{e}_1 = " + _A + r" \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \mk{\begin{bmatrix} a \\ c \\ e \end{bmatrix}} \in \mathbb{R}^3$", "1st column of $A$"),
-        lk.aside(r"> $A\vec{e}_2 = " + _A + r" \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \mk{\begin{bmatrix} b \\ d \\ f \end{bmatrix}} \in \mathbb{R}^3$", "2nd column of $A$"),
+        r"Standard basis of $\mathbb{R}^2$: &nbsp; $\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \ \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$",
+        r"> $A\vec{e}_1 = " + _A + r" \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} a \\ c \\ e \end{bmatrix} \in \mathbb{R}^3$ &nbsp; (1st column of $A$)",
+        r"> $A\vec{e}_2 = " + _A + r" \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} b \\ d \\ f \end{bmatrix} \in \mathbb{R}^3$ &nbsp; (2nd column of $A$)",
         lk.gap(),
-        r"in general: &nbsp; $A \in \mathrm{Mat}(m \times n)$",
-        lk.aside(
-            r"> $A = \begin{bmatrix} \mk{\vec{A}_1} & \vec{A}_2 & \cdots & \vec{A}_n \end{bmatrix}, \quad \vec{A}_i = A\vec{e}_i \in \mathbb{R}^m$",
-            r"$\vec{A}_i = \begin{bmatrix} A^1{}_i \\ \vdots \\ A^m{}_i \end{bmatrix}$",
-        ),
-        lk.aside(
-            r"> > where $\vec{e}_i \in \mathbb{R}^n$ standard basis of $\mathbb{R}^n$: &nbsp; $\mk{\vec{e}_1} = \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix}, \ \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{bmatrix}, \ \dots, \ \vec{e}_n = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 1 \end{bmatrix}$",
-            "only one non-zero entry",
-        ),
-        r"$\leadsto$ &nbsp; columns of $A$ are the images of the standard basis vectors via $A$!",
-        topic=r"Matrices $A \in \mathrm{Mat}(m \times n)$ &nbsp; $\leftrightsquigarrow$ &nbsp; linear transformation $A : \mathbb{R}^n \longrightarrow \mathbb{R}^m$, &nbsp; $\vec{x} \longmapsto A\vec{x}$",
+        r"In general: &nbsp; $A \in \mathrm{Mat}(m \times n)$",
+        r"> $A = \begin{bmatrix} \vec{A}_1 & \vec{A}_2 & \cdots & \vec{A}_n \end{bmatrix}, \quad \vec{A}_i = \begin{bmatrix} A^1{}_i \\ \vdots \\ A^m{}_i \end{bmatrix} = A\vec{e}_i \in \mathbb{R}^m$",
+        r"$\leadsto$ &nbsp; the columns of $A$ are the images of the standard basis vectors $\vec{e}_1, \dots, \vec{e}_n$ via $A$",
+        title="Last time",
+        topic=r"Matrices $A \in \mathrm{Mat}(m \times n)$ &nbsp; $\leftrightsquigarrow$ &nbsp; linear transformations $A : \mathbb{R}^n \longrightarrow \mathbb{R}^m$, &nbsp; $\vec{x} \longmapsto A\vec{x}$",
     )
     return
 
@@ -146,7 +139,7 @@ def _(lk):
         r"""
         Let's focus, for now, on square matrices $A \in \mathrm{Mat}(n \times n)$
 
-        > $\leadsto$ &nbsp; linear transformations $A : \mathbb{R}^n \longrightarrow \mathbb{R}^n$ (mainly for $n = 2$ and $n = 3$)
+        > $\leadsto$ &nbsp; linear transformations $A : \mathbb{R}^n \longrightarrow \mathbb{R}^n$, starting with $n = 2$ and $n = 3$
         """
     )
     return
@@ -197,6 +190,7 @@ def _(lk):
         \lvert \det A \rvert = \text{area of parallelogram spanned by the columns of } A.
         $$
         """,
+        title="Determinants and Area",
         label="thm-det-area",
     )
     return
@@ -232,29 +226,22 @@ def _(Arc, blank, lk, math):
 
     lk.proof(
         [
-            r"$A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} = \begin{bmatrix} \vec{A}_1 & \vec{A}_2 \end{bmatrix}$",
-            lk.aside(
-                lk.figure(_fig),
-                r"area = (base length) $\times$ (height)<br>= $\lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \sin\theta$",
-            ),
-            lk.aside(
-                r"""
-                $$
-                \begin{aligned}
-                \text{area} &= \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \sin\big(\mk{\theta(\vec{A}_1, \vec{A}_2)}\big)\\[4pt]
-                &= \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \Big( 1 - \cos\big(\theta(\vec{A}_1, \vec{A}_2)\big)^2 \Big)^{1/2}\\[4pt]
-                &= \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \left( 1 - \left( \frac{\vec{A}_1 \cdot \vec{A}_2}{\lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert} \right)^2 \right)^{1/2}\\[4pt]
-                &= \Big( \lVert \vec{A}_1 \rVert^2 \lVert \vec{A}_2 \rVert^2 - (\vec{A}_1 \cdot \vec{A}_2)^2 \Big)^{1/2}\\[4pt]
-                &= \Big( (a^2 + c^2)(b^2 + d^2) - (ab + cd)^2 \Big)^{1/2}\\[4pt]
-                &= \Big( \cancel{a^2 b^2} + a^2 d^2 + c^2 b^2 + \cancel{c^2 d^2} - \cancel{a^2 b^2} - \cancel{c^2 d^2} - 2abcd \Big)^{1/2}\\[4pt]
-                &= \big( a^2 d^2 - 2abcd + b^2 c^2 \big)^{1/2} = \big( (ad - bc)^2 \big)^{1/2} = \lvert \det A \rvert
-                \end{aligned}
-                $$
-                """,
-                r"$\theta \in [0, \pi]$",
-                at=1,
-                rows=7,
-            ),
+            r"$A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} = \begin{bmatrix} \vec{A}_1 & \vec{A}_2 \end{bmatrix}$. If $\vec{A}_1 = \vec{0}$ or $\vec{A}_2 = \vec{0}$, both sides are $0$.",
+            r"For $\vec{A}_1, \vec{A}_2 \neq \vec{0}$ with $\theta = \theta(\vec{A}_1, \vec{A}_2) \in [0, \pi]$, $\text{area} = (\text{base length}) \times (\text{height}) = \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \sin\theta$:",
+            r"""
+            $$
+            \begin{aligned}
+            \text{area} &= \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \sin\theta\\[4pt]
+            &= \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \big( 1 - \cos^2\theta \big)^{1/2}\\[4pt]
+            &= \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \left( 1 - \left( \frac{\vec{A}_1 \cdot \vec{A}_2}{\lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert} \right)^2 \right)^{1/2}\\[4pt]
+            &= \Big( \lVert \vec{A}_1 \rVert^2 \lVert \vec{A}_2 \rVert^2 - (\vec{A}_1 \cdot \vec{A}_2)^2 \Big)^{1/2}\\[4pt]
+            &= \Big( (a^2 + c^2)(b^2 + d^2) - (ab + cd)^2 \Big)^{1/2}\\[4pt]
+            &= \Big( \cancel{a^2 b^2} + a^2 d^2 + c^2 b^2 + \cancel{c^2 d^2} - \cancel{a^2 b^2} - \cancel{c^2 d^2} - 2abcd \Big)^{1/2}\\[4pt]
+            &= \big( a^2 d^2 - 2abcd + b^2 c^2 \big)^{1/2} = \big( (ad - bc)^2 \big)^{1/2} = \lvert \det A \rvert.
+            \end{aligned}
+            $$
+            """,
+            lk.figure(_fig),
         ]
     )
     return
@@ -283,10 +270,8 @@ def _(lk):
 
             the **determinant** of $A$ is the real number
             """,
-            lk.aside(
-                r"$$ \det A = a \det \begin{bmatrix} e & f \\ h & i \end{bmatrix} \mathbin{\mk{-}} b \det \begin{bmatrix} d & f \\ g & i \end{bmatrix} + c \det \begin{bmatrix} d & e \\ g & h \end{bmatrix}, $$",
-                "note the negative sign!!!",
-            ),
+            r"$$ \det A = a \det \begin{bmatrix} e & f \\ h & i \end{bmatrix} - b \det \begin{bmatrix} d & f \\ g & i \end{bmatrix} + c \det \begin{bmatrix} d & e \\ g & h \end{bmatrix}, $$",
+            r"(note the negative sign!)",
             r"$$ \begin{bmatrix} a & - & - \\ | & e & f \\ | & h & i \end{bmatrix} \qquad \begin{bmatrix} - & b & - \\ d & | & f \\ g & | & i \end{bmatrix} \qquad \begin{bmatrix} - & - & c \\ d & e & | \\ g & h & | \end{bmatrix}. $$",
         ],
         label="def-det3",
@@ -306,6 +291,7 @@ def _(lk):
         \lvert \det A \rvert = \text{volume of the parallelepiped spanned by the columns of } A.
         $$
         """,
+        title="Determinants and Volume",
         label="thm-det-volume",
     )
     return
@@ -355,18 +341,12 @@ def _(lk, np):
         height=lk.H3D,
         bias=0.15,
     )
-    lk.proof(
+    lk.sketch(
         [
             r"$A = \begin{bmatrix} \vec{A}_1 & \vec{A}_2 & \vec{A}_3 \end{bmatrix}, \quad \vec{A}_1 = \begin{bmatrix} a \\ d \\ g \end{bmatrix}, \ \vec{A}_2 = \begin{bmatrix} b \\ e \\ h \end{bmatrix}, \ \vec{A}_3 = \begin{bmatrix} c \\ f \\ i \end{bmatrix}$",
-            lk.aside(
-                lk.figure(_fig),
-                r"volume = (base area) $\times$ height<br>= $\lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \sin\theta \times \lVert \vec{A}_3 \rVert \sin\varphi$",
-            ),
-            lk.aside(
-                r"$\text{volume} = \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \lVert \vec{A}_3 \rVert \sin\theta \, \mk{\sin\varphi}$",
-                r"$\varphi$ = angle between a vector and a plane:<br>we will need to define this more precisely!",
-            ),
-            r"$\phantom{\text{volume}} = \dots = \lvert \det A \rvert$",
+            lk.figure(_fig),
+            r"$$ \text{volume} = \text{base area} \times \text{height} = \lVert \vec{A}_1 \rVert \lVert \vec{A}_2 \rVert \sin\theta \cdot \lVert \vec{A}_3 \rVert \sin\varphi = \dots = \lvert \det A \rvert. $$",
+            r"Here $\varphi$ is the angle between a vector and a plane (we will need to define this more precisely!).",
         ]
     )
     return
@@ -403,15 +383,14 @@ def _(lk):
     # module: inverses
     # theorem: invertible 2 x 2 matrices, with what "inverse" means as a matrix and as a function
     _f = r"$\leadsto$ &nbsp; as a function &nbsp; $\leadsto$ &nbsp; $\exists \, B : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$ such that "
-    lk.theorem(
+    lk.proposition(
         [
-            lk.aside(
-                r"$A \in \mathrm{Mat}(2 \times 2)$ admits an **inverse** iff $\det A \neq 0$",
-                r"$A \in \mathrm{Mat}(2 \times 2) \ \leftrightsquigarrow \ A : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$ linear",
-            ),
+            r"For $A \in \mathrm{Mat}(2 \times 2)$ &nbsp; $\leftrightsquigarrow$ &nbsp; $A : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$ linear, $A$ admits an **inverse** iff $\det A \neq 0$:",
             r"> $\leadsto$ &nbsp; as a matrix &nbsp; $\leadsto$ &nbsp; $\exists \, B \in \mathrm{Mat}(2 \times 2)$ such that $AB = BA = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$",
             "> " + _f + r"$A \circ B = B \circ A = \mathrm{id}_{\mathbb{R}^2}$",
             r"> > $A \circ B(\vec{x}) = B \circ A(\vec{x}) = \vec{x} \quad \forall \, \vec{x} \in \mathbb{R}^2$",
+            r"When $\det A = ad - bc \neq 0$ for $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$, its inverse is",
+            r"$$ A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}. $$",
         ],
         label="thm-inverse2",
     )
@@ -421,16 +400,20 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: inverses
-    # proof (brute force)
+    # proof: direct verification of the 2 x 2 inverse formula
     lk.proof(
         [
-            r"$A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}, \quad B = \begin{bmatrix} e & f \\ g & h \end{bmatrix}$",
-            r"$$ AB = \begin{bmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{bmatrix} = BA = \begin{bmatrix} ea + fc & eb + fd \\ ga + hc & gb + hd \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} $$",
-            r"> $\iff$ &nbsp; $e = \dfrac{d}{ad - bc}, \quad f = -\dfrac{b}{ad - bc}, \quad g = -\dfrac{c}{ad - bc}, \quad h = \dfrac{a}{ad - bc}$ $\rule[-1em]{0pt}{2.6em}$",
-            r"$\therefore$ &nbsp; $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ admits inverse iff $\det A = ad - bc \neq 0$",
-            r"> $\leadsto$ &nbsp; the inverse is $B = A^{-1} = \dfrac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$",
+            r"For $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ and $C = \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$, direct multiplication gives",
+            r"""
+            $$
+            AC = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix} = \begin{bmatrix} ad - bc & 0 \\ 0 & ad - bc \end{bmatrix} = (ad - bc) I_2,
+            $$
+            """,
+            r"and similarly $CA = (ad - bc) I_2$, where $I_2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$.",
+            r"> • &nbsp; If $\det A = ad - bc \neq 0$, then $A^{-1} = \dfrac{1}{ad - bc} C$ satisfies $A A^{-1} = A^{-1} A = I_2$.",
+            r"> • &nbsp; Conversely, if $AB = I_2$ and $ad - bc = 0$, then $C = C(AB) = (CA)B = 0$, so $A = 0$, contradicting $AB = I_2$.",
         ],
-        title="brute force!",
+        of="thm-inverse2",
     )
     return
 
@@ -471,7 +454,12 @@ def _(Figure, lk, ma, math, mb, mc, md, plane, turn, vector):
         r"$\leadsto$ &nbsp; key intuition:",
         r"> $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \quad \Longrightarrow \quad \vec{A}_1 = \begin{bmatrix} a \\ c \end{bmatrix} = A\vec{e}_1, \quad \vec{A}_2 = \begin{bmatrix} b \\ d \end{bmatrix} = A\vec{e}_2$",
         r"> > $\Longrightarrow$ &nbsp; parallelogram spanned by $\vec{A}_1, \vec{A}_2$ is the image of the unit square spanned by $\vec{e}_1, \vec{e}_2$",
-        lk.aside(lk.interactive(_fig, controls=[ma, mb, mc, md]), r"unit square: area = 1<br>parallelogram: area = $\lvert \det A \rvert$"),
+        lk.interactive(
+            _fig,
+            controls=[(ma, mb), (mc, md)],
+            readout=lk.table([(r"$\det A$", f"${_det:g}$")]),
+        ),
+        r"The unit square has area $1$, and its image parallelogram has area $\lvert \det A \rvert$.",
     )
     return
 
@@ -481,13 +469,13 @@ def _(lk):
     # module: inverses
     # consequences: collapse and invertibility
     lk.prose(
-        r"if $\det A = 0$ &nbsp; $\Longrightarrow$ &nbsp; $A$ “collapses” the unit square into a line segment (or zero)",
-        r"> <span class='lk-ghost'>if $\det A = 0$ &nbsp; $\Longrightarrow$ &nbsp; </span>$\leadsto$ &nbsp; a parallelogram of area zero",
-        r"<span class='lk-ghost'>if $\det A = 0$</span> &nbsp; $\Longrightarrow$ &nbsp; $A$ cannot be invertible",
-        r"> <span class='lk-ghost'>if $\det A = 0$ &nbsp; $\Longrightarrow$ &nbsp; </span>$\leadsto$ &nbsp; we cannot “recover” the square from a line segment! (not bijective)",
-        lk.gap(),
-        r"if $\det A \neq 0$ &nbsp; $\Longrightarrow$ &nbsp; $A$ deforms the unit square without “collapse”",
-        r"> <span class='lk-ghost'>if $\det A \neq 0$ &nbsp; $\Longrightarrow$ &nbsp; </span>$\leadsto$ &nbsp; linearity is then enough for us to find the inverse!",
+        lk.rows(
+            [
+                (r"If $\det A = 0$", r"$\Longrightarrow$", r"$A$ collapses the unit square into a line segment or point, of area zero"),
+                ("", r"$\Longrightarrow$", r"$A$ is not bijective and cannot be invertible"),
+                (r"If $\det A \neq 0$", r"$\Longrightarrow$", r"$A$ deforms the unit square without collapse, and linearity gives the inverse"),
+            ]
+        )
     )
     return
 
@@ -497,12 +485,8 @@ def _(lk):
     # module: inverses
     # theorem: invertible n x n matrices
     lk.theorem(
-        [
-            lk.aside(
-                r"For every $n \in \mathbb{Z}_{>0}$, $A \in \mathrm{Mat}(n \times n)$ admits an inverse iff $\det A \neq 0$.",
-                r"$A \in \mathrm{Mat}(n \times n) \ \leftrightsquigarrow \ A : \mathbb{R}^n \longrightarrow \mathbb{R}^n$ linear",
-            ),
-        ],
+        r"For every $n \in \mathbb{Z}_{>0}$, a matrix $A \in \mathrm{Mat}(n \times n)$ &nbsp; $\leftrightsquigarrow$ &nbsp; $A : \mathbb{R}^n \longrightarrow \mathbb{R}^n$ linear admits an inverse iff $\det A \neq 0$.",
+        title="Invertibility Criterion",
         label="thm-inverse-n",
     )
     return
@@ -521,51 +505,6 @@ def _(lk):
     # module: sign
     # motivation and theorem: the sign of the determinant
     lk.prose(r"$\leadsto$ &nbsp; what about the sign of the determinant?")
-    return
-
-
-@app.cell(hide_code=True)
-def _(Figure, lk, turn, vector):
-    # module: sign
-    # theorem: sign of the determinant and orientation, with the turn from e1 to e2 is counterclockwise, and so
-    # is the turn from A e1 to A e2 when det A > 0; it is clockwise when det A < 0
-    _fig = Figure(figsize=(lk.FULL, 2.2), layout="constrained")
-    _cases = [
-        ((1, 0), (0, 1), "counterclockwise", r"$\vec{e}_1, \vec{e}_2$"),
-        ((1, 0.4), (-0.3, 1), "counterclockwise", r"$\det A > 0$"),
-        ((1, 0.4), (0.4, -0.9), "clockwise", r"$\det A < 0$"),
-    ]
-    for _ax, (_p, _q, _name, _head) in zip(_fig.subplots(1, 3), _cases):
-        _ax.set_xlim(-1.3, 1.6)
-        _ax.set_ylim(-1.2, 1.4)
-        _ax.set_aspect("equal")
-        _ax.axis("off")
-        _ax.plot([-0.9, 1.4], [0, 0], color="black", lw=0.8)
-        _ax.plot([0, 0], [-0.75, 1.25], color="black", lw=0.8)
-        vector(_ax, (0, 0), _p, lk.BLUE)
-        vector(_ax, (0, 0), _q, lk.RED)
-        turn(_ax, _p, _q, _name == "counterclockwise", 0.5)
-        _ax.set_title(_head, fontsize=12)
-        _ax.text(0.25, -1.15, _name, fontsize=11, ha="center", va="bottom", color=lk.GREEN)
-    lk.theorem(
-        [
-            r"$A \in \mathrm{Mat}(2 \times 2)$ &nbsp; $\leftrightsquigarrow$ &nbsp; $A : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$ linear",
-            r"""
-            > if $\det A > 0$, $A$ preserves the direction of rotations around the origin
-
-            > if $\det A < 0$, $A$ reverses the direction of rotations around the origin
-            """,
-            lk.figure(_fig),
-            lk.gap(),
-            r"$A \in \mathrm{Mat}(3 \times 3)$ &nbsp; $\leftrightsquigarrow$ &nbsp; $A : \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ linear",
-            r"""
-            > if $\det A > 0$, $A$ preserves “handedness” of orthogonal frames (triples of pairwise orthogonal vectors)
-
-            > if $\det A < 0$, $A$ reverses “handedness”
-            """,
-        ],
-        label="thm-sign",
-    )
     return
 
 
@@ -597,13 +536,93 @@ def _(lk, np):
         lk.side(
             lk.figure(_fig),
             r"""
-            right-hand rule
+            **Right-hand rule**
 
-            > $\vec{e}_1, \vec{e}_2, \vec{e}_3$ have positive “handedness” (orientation)
+            > $\vec{e}_1, \vec{e}_2, \vec{e}_3$ have positive handedness, or orientation
 
-            > if rotating fingers from $\vec{e}_1$ to $\vec{e}_2$ your thumb points to $\vec{e}_3$
+            > curling the right-hand fingers from $\vec{e}_1$ to $\vec{e}_2$ points the thumb along $\vec{e}_3$
             """,
         )
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(Figure, lk, turn, vector):
+    # module: sign
+    # theorem: sign of the determinant and orientation, with the turn from e1 to e2 is counterclockwise, and so
+    # is the turn from A e1 to A e2 when det A > 0; it is clockwise when det A < 0
+    _fig = Figure(figsize=(lk.FULL, 2.2), layout="constrained")
+    _cases = [
+        ((1, 0), (0, 1), "counterclockwise", r"$\vec{e}_1, \vec{e}_2$"),
+        ((1, 0.4), (-0.3, 1), "counterclockwise", r"$\det A > 0$"),
+        ((1, 0.4), (0.4, -0.9), "clockwise", r"$\det A < 0$"),
+    ]
+    for _ax, (_p, _q, _name, _head) in zip(_fig.subplots(1, 3), _cases):
+        _ax.set_xlim(-1.3, 1.6)
+        _ax.set_ylim(-1.2, 1.4)
+        _ax.set_aspect("equal")
+        _ax.axis("off")
+        _ax.plot([-0.9, 1.4], [0, 0], color="black", lw=0.8)
+        _ax.plot([0, 0], [-0.75, 1.25], color="black", lw=0.8)
+        vector(_ax, (0, 0), _p, lk.BLUE)
+        vector(_ax, (0, 0), _q, lk.RED)
+        turn(_ax, _p, _q, _name == "counterclockwise", 0.5)
+        _ax.set_title(_head, fontsize=12)
+        _ax.text(0.25, -1.15, _name, fontsize=11, ha="center", va="bottom", color=lk.GREEN)
+    lk.proposition(
+        [
+            r"$A \in \mathrm{Mat}(2 \times 2)$ &nbsp; $\leftrightsquigarrow$ &nbsp; $A : \mathbb{R}^2 \longrightarrow \mathbb{R}^2$ linear",
+            lk.rows(
+                [
+                    (r"•", r"if $\det A > 0$,", r"$A$ preserves the direction of rotations around the origin"),
+                    (r"•", r"if $\det A < 0$,", r"$A$ reverses the direction of rotations around the origin"),
+                ],
+                indent=1,
+            ),
+            lk.figure(_fig),
+            lk.gap(),
+            r"$A \in \mathrm{Mat}(3 \times 3)$ &nbsp; $\leftrightsquigarrow$ &nbsp; $A : \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ linear",
+            lk.rows(
+                [
+                    (r"•", r"if $\det A > 0$,", r"$A$ preserves the handedness of orthogonal frames (triples of pairwise orthogonal vectors)"),
+                    (r"•", r"if $\det A < 0$,", r"$A$ reverses the handedness"),
+                ],
+                indent=1,
+            ),
+        ],
+        label="thm-sign",
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: practice
+    # section
+    lk.section("Practice")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: practice
+    # exercise: invertibility and area
+    lk.exercise(
+        r"""
+        For $t \in \mathbb{R}$, consider
+
+        $$
+        C_t = \begin{bmatrix} t & 1 \\ 2 & t - 1 \end{bmatrix}.
+        $$
+
+        For which values of $t$ is $C_t$ invertible?
+
+        Let $Q = [0, 1] \times [0, 1] \subseteq \mathbb{R}^2$ be the unit square in $\mathbb{R}^2$.
+
+        Draw $C_t(Q)$ and compute its area for $t = -2$, $t = 0$, $t = 2$.
+        """,
+        label="ex-practice-1",
     )
     return
 

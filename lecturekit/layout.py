@@ -79,18 +79,50 @@ def goals(*items, title="Goals"):
 
 
 def references(text, title="References"):
-    """The references of the lecture: a one-line frame after the goals, its name in the left margin."""
+    """The references of the lecture: a one-line frame after the recap, its name in the left margin."""
     return _frame("refs", title, (text,))
 
 
-def summary(*items, title="Summary"):
-    return _frame("summary", title, items)
+def rows(items, indent=0):
+    """Borderless auto-aligned rows: each item is a sequence of inline Markdown cells.
+    All columns except the last auto-size to their widest entry; the last takes the remaining width."""
+    items = list(items)
+    if not items:
+        return _Html("")
+    ncols = max(len(r) for r in items)
+    cols = " ".join(["auto"] * max(ncols - 1, 0) + ["minmax(0, 1fr)"])
+    cells = []
+    for row in items:
+        padded = list(row) + [""] * (ncols - len(row))
+        for cell in padded:
+            cells.append(f'<div class="lk-row-cell">{_inline(cell) if cell else ""}</div>')
+    cls = f"lk-rows lk-indent-{indent}" if indent else "lk-rows"
+    return _Html(f'<div class="{cls}" style="grid-template-columns:{cols}">{"".join(cells)}</div>')
 
 
 def figure(content, caption="", label=None, width=None):
     """A numbered figure: a matplotlib figure, an image, or any marimo output."""
     number = numbering.claim("figure")
     return _figure(content, caption, label, number, width)
+
+
+def _interactive_html(item):
+    """Render an interactive matplotlib figure with fixed canvas dimensions (overriding rcParams['savefig.bbox']='tight'
+    and marimo's tight crop so dragging sliders never shifts the plot or neighboring controls)."""
+    if hasattr(item, "savefig"):
+        import base64
+        import io
+        import warnings
+        import matplotlib
+
+        buf = io.BytesIO()
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            with matplotlib.rc_context({"savefig.bbox": "standard"}):
+                item.savefig(buf, format="svg", bbox_inches=None)
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        return f'<img src="data:image/svg+xml;base64,{b64}" alt="" />'
+    return as_html(item)
 
 
 def interactive(content, controls=(), readout=None, caption="", label=None):
@@ -100,24 +132,31 @@ def interactive(content, controls=(), readout=None, caption="", label=None):
     number = numbering.claim("interactive")
     parts = content if isinstance(content, (list, tuple)) else [content]
     if parts and all(isinstance(p, tuple) and len(p) == 2 for p in parts):
-        cols = "".join(f'<div class="lk-column">{as_html(p)}{_controls_html(c)}</div>' for p, c in parts)
+        cols = "".join(f'<div class="lk-column">{_interactive_html(p)}{_controls_html(c)}</div>' for p, c in parts)
         body = f'<div class="lk-columns">{cols}</div>' + _controls_html(controls, readout)
     else:
-        body = "".join(as_html(p) for p in parts) + _controls_html(controls, readout)
+        body = "".join(_interactive_html(p) for p in parts) + _controls_html(controls, readout)
     return _figure(_Html(body), caption, label, number, None, extra="lk-interactive", live=True)
 
 
 def _controls_html(controls, readout=None):
     """The controls under a plot: in one row, or, when some are given as tuples, each tuple on a row of its own
-    (e.g. the components of one vector: controls=[(x1, x2), (y1, y2)])."""
-    if any(isinstance(c, (list, tuple)) for c in controls):
-        rows = [c if isinstance(c, (list, tuple)) else [c] for c in controls]
+    (e.g. the components of one vector: controls=[(x1, x2), (y1, y2)]). A readout always sits on its own row
+    underneath so changing readout values never shift the controls."""
+    if not controls and readout is None:
+        return ""
+    nested = any(isinstance(c, (list, tuple)) for c in controls)
+    if nested or (controls and readout is not None):
+        rows = [c if isinstance(c, (list, tuple)) else [c] for c in controls] if nested else [list(controls)]
         inner = "".join('<div class="lk-controls-row">' + "".join(f"<div>{mo.as_html(c).text}</div>" for c in r) + "</div>" for r in rows)
         if readout is not None:
             inner += f'<div class="lk-controls-row"><div>{as_html(readout)}</div></div>'
         return f'<div class="lk-controls lk-controls-rows">{inner}</div>'
     row = [mo.as_html(c).text for c in controls] + ([as_html(readout)] if readout is not None else [])
-    return f'<div class="lk-controls">{"".join(f"<div>{r}</div>" for r in row)}</div>' if row else ""
+    return f'<div class="lk-controls">{"".join(f"<div>{r}</div>" for r in row)}</div>'
+
+
+svg = _interactive_html
 
 
 def _figure(content, caption, label, number, width, extra="", live=False):

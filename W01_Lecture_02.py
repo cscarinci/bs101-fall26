@@ -92,7 +92,7 @@ def _(Arc, Figure, lk, math):
 @app.cell(hide_code=True)
 def _(lk):
     # Controls of the interactive figures. They are shown inside their figures, so modules can be moved freely.
-    # One pair of vectors x, y drives the figures of the angle, of the Cauchy–Schwarz polynomial and of the triangle inequality.
+    # One pair of vectors x, y drives the figures of the angle, of the Cauchy-Schwarz polynomial and of the triangle inequality.
     x1 = lk.slider(-4, 4, step=0.5, value=3, label="$x^1$")
     x2 = lk.slider(-4, 4, step=0.5, value=0, label="$x^2$")
     y1 = lk.slider(-4, 4, step=0.5, value=1, label="$y^1$")
@@ -113,10 +113,15 @@ def _(lk):
     # module: recap
     # recap: points and vectors in R^n, vector addition and scalar-vector multiplication
     lk.recap(
-        lk.aside(
-            r"> $\displaystyle = \begin{bmatrix} x^1 \\ \mk{x^2} \\ \vdots \\ x^n \end{bmatrix}$ &nbsp; $n$-vectors (arrows between points)",
-            r"$x^2$ = real number<br>$\leadsto$ 2nd component of $\vec{x}$",
-        ),
+        r"""
+        $$
+        \begin{aligned}
+        \mathbb{R}^n \ni \vec{x} &= (x^1, x^2, \dots, x^n) && \text{points in } n\text{-space}\\[6pt]
+        &= \begin{bmatrix} x^1 \\ x^2 \\ \vdots \\ x^n \end{bmatrix} && n\text{-vectors (arrows from the origin)}
+        \end{aligned}
+        $$
+        """,
+        r"$x^2 \in \mathbb{R}$: 2nd component of $\vec{x}$.",
         r"""
         $$
         \begin{array}{cc}
@@ -127,17 +132,9 @@ def _(lk):
         \end{array}
         $$
         """,
-        r"$\leadsto$ &nbsp; we can calculate with vectors the same way as with real numbers!",
-        topic=r"$\mathbb{R}^n \ni \vec{x} = (x^1, x^2, \dots, x^n)$ &nbsp; points in $n$-space",
+        r"$\leadsto$ &nbsp; we can calculate with vectors using most of the same rules as real numbers",
+        title="Last time",
     )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(r"Extra structure on $\mathbb{R}^n$ (needed for “measurements”)", title="In this lecture")
     return
 
 
@@ -153,7 +150,7 @@ def _(lk):
 def _(lk):
     # module: dot product
     # section
-    lk.section("The Euclidean inner product (the dot product)")
+    lk.section("The dot product")
     return
 
 
@@ -165,7 +162,7 @@ def _(lk):
         [
             r"Given two vectors $\vec{x} = \begin{bmatrix} x^1 \\ x^2 \\ \vdots \\ x^n \end{bmatrix}, \ \vec{y} = \begin{bmatrix} y^1 \\ y^2 \\ \vdots \\ y^n \end{bmatrix} \in \mathbb{R}^n$",
             r"we define their “**dot product**” or “**inner product**” as the real number",
-            lk.aside(r"$$ \vec{x} \cdot \vec{y} = x^1 \cdot y^1 + x^2 \cdot y^2 + \dots + x^n \cdot y^n \in \mathbb{R}. $$", "sum of products of components"),
+            r"$$ \vec{x} \cdot \vec{y} = x^1 \cdot y^1 + x^2 \cdot y^2 + \dots + x^n \cdot y^n \in \mathbb{R}. $$",
         ],
         label="def-dot",
     )
@@ -177,9 +174,9 @@ def _(lk):
     # module: dot product
     # consequences: a new multiplication, and the dot dropped for scalar-vector multiplication
     lk.prose(
-        r"$\leadsto$ &nbsp; extends multiplication of real numbers to pairs of vectors, with scalar values",
-        lk.aside(r"$$ \mk{\cdot} : \mathbb{R}^n \times \mathbb{R}^n \longrightarrow \mathbb{R} $$", "not same as for scalar-vector multiplication!"),
-        r"to avoid confusion, we drop “$\cdot$” for scalar-vector multiplication and write:",
+        r"$\leadsto$ &nbsp; sum of products of components; extends multiplication of real numbers to pairs of vectors, with scalar values:",
+        r"$$ \cdot : \mathbb{R}^n \times \mathbb{R}^n \longrightarrow \mathbb{R} \qquad (\text{not the same as scalar-vector multiplication!}) $$",
+        r"To avoid confusion, we drop “$\cdot$” for scalar-vector multiplication and write:",
         r"$$ \alpha \vec{x} = \alpha \begin{bmatrix} x^1 \\ \vdots \\ x^n \end{bmatrix} = \begin{bmatrix} \alpha x^1 \\ \vdots \\ \alpha x^n \end{bmatrix}. $$",
     )
     return
@@ -191,15 +188,18 @@ def _(lk):
     # theorem: basic properties
     lk.theorem(
         [
-            r"For all vectors $\vec{x}, \vec{y}, \vec{z} \in \mathbb{R}^n$ and scalars $\alpha, \beta \in \mathbb{R}$",
-            lk.aside(r"i) &nbsp; $\vec{x} \cdot \vec{y} = \vec{y} \cdot \vec{x}$", "symmetric"),
-            lk.aside(
-                r"ii) &nbsp; $\begin{cases} (\alpha \vec{x} + \beta \vec{y}) \cdot \vec{z} = \alpha \vec{x} \cdot \vec{z} + \beta \vec{y} \cdot \vec{z} \\ \vec{x} \cdot (\alpha \vec{y} + \beta \vec{z}) = \alpha \vec{x} \cdot \vec{y} + \beta \vec{x} \cdot \vec{z} \end{cases}$",
-                r"linear on each of its 2 arguments<br>$\leadsto$ bilinear<br>(this is also a distributivity property)",
-            ),
-            lk.aside(r"iii) &nbsp; $\vec{x} \cdot \vec{x} \geq 0$, &nbsp; with “$=$” <span class='lk-mark'>iff</span> $\vec{x} = \vec{0}$", "positive definite<br>iff = if and only if"),
+            r"For all vectors $\vec{x}, \vec{y}, \vec{z} \in \mathbb{R}^n$ and scalars $\alpha, \beta \in \mathbb{R}$:",
+            r"""
+            $$
+            \begin{aligned}
+            \text{i)}\quad &\vec{x} \cdot \vec{y} = \vec{y} \cdot \vec{x}, && (\text{symmetric})\\[8pt]
+            \text{ii)}\quad &\left\{\begin{aligned} (\alpha \vec{x} + \beta \vec{y}) \cdot \vec{z} &= \alpha \vec{x} \cdot \vec{z} + \beta \vec{y} \cdot \vec{z}, \\ \vec{x} \cdot (\alpha \vec{y} + \beta \vec{z}) &= \alpha \vec{x} \cdot \vec{y} + \beta \vec{x} \cdot \vec{z}, \end{aligned}\right. \qquad && (\text{bilinear: linear in each argument})\\[10pt]
+            \text{iii)}\quad &\vec{x} \cdot \vec{x} \geq 0, \quad \text{with “$=$” iff } \vec{x} = \vec{0}. && (\text{positive definite})
+            \end{aligned}
+            $$
+            """,
         ],
-        title="basic properties",
+        title="Basic Properties",
         label="thm-dot-properties",
     )
     return
@@ -209,7 +209,15 @@ def _(lk):
 def _(lk):
     # module: dot product
     # proof
-    lk.proof(r"exercise (using definitions and properties of real numbers)")
+    lk.proof(r"exercise, using the definitions and properties of real numbers")
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: norm and angle
+    # section
+    lk.section("Norms, angles, and inequalities")
     return
 
 
@@ -219,13 +227,10 @@ def _(lk):
     # definition: norm and angle
     lk.definition(
         [
-            lk.aside(r"The **<span class='lk-mark'>norm</span>** of a vector $\vec{x}$ is", "norm = length"),
-            lk.aside(r"$$ \lVert \vec{x} \rVert := \mk{\sqrt{\vec{x} \cdot \vec{x}}}. $$", r"makes sense since $\vec{x} \cdot \vec{x} \geq 0$"),
-            r"The **angle** between two vectors $\vec{x}, \vec{y}$ is",
-            lk.aside(
-                r"$$ \theta(\vec{x}, \vec{y}) = \arccos\left( \mk{\frac{\vec{x} \cdot \vec{y}}{\lVert \vec{x} \rVert \lVert \vec{y} \rVert}} \right) \qquad (\text{must have } \vec{x}, \vec{y} \neq \vec{0}). $$",
-                r"not so clear why this makes sense…<br>$\arccos : [-1, 1] \longrightarrow [0, \pi]$",
-            ),
+            r"The **norm** (or length) of a vector $\vec{x}$ is",
+            r"$$ \lVert \vec{x} \rVert := \sqrt{\vec{x} \cdot \vec{x}} \qquad (\text{makes sense since } \vec{x} \cdot \vec{x} \geq 0). $$",
+            r"The **angle** between two non-zero vectors $\vec{x}, \vec{y}$ is",
+            r"$$ \theta(\vec{x}, \vec{y}) = \arccos\left( \frac{\vec{x} \cdot \vec{y}}{\lVert \vec{x} \rVert \lVert \vec{y} \rVert} \right) \qquad (\text{not yet clear why this makes sense, since } \arccos : [-1, 1] \to [0, \pi]). $$",
         ],
         label="def-norm-angle",
     )
@@ -233,14 +238,15 @@ def _(lk):
 
 
 @app.cell(hide_code=True)
-def _(angle, lk, plane, vector, x, x1, x2, y, y1, y2):
+def _(angle, lk, math, plane, vector, x, x1, x2, y, y1, y2):
     # module: norm and angle
     # illustration: the angle between x and y, moving with the sliders
-    _fig, _ax = plane(5, range(-4, 5, 2))
+    _fig, _ax = plane(5.5, range(-4, 5, 2))
     vector(_ax, (0, 0), tuple(x), lk.BLUE, r"$\vec{x}$", away=tuple(y))
     vector(_ax, (0, 0), tuple(y), lk.RED, r"$\vec{y}$", away=tuple(x))
     if x.any() and y.any():
-        angle(_ax, x, y, 0.8)
+        _r = min(0.8, 0.45 * min(math.hypot(*x), math.hypot(*y)))
+        angle(_ax, x, y, _r)
     lk.prose(lk.interactive(_fig, controls=[(x1, x2), (y1, y2)]))
     return
 
@@ -271,10 +277,10 @@ def _(Arc, blank, lk, math):
             r"""
             $$
             \begin{aligned}
-            \lVert \vec{x} \rVert &= \sqrt{(3)^2 + (0)^2} = 3\\[4pt]
-            \lVert \vec{y} \rVert &= \sqrt{(1)^2 + (\sqrt{3})^2} = 2\\[4pt]
-            \vec{x} \cdot \vec{y} &= 3 \cdot 1 + 0 \cdot \sqrt{3} = 3\\[4pt]
-            \frac{\vec{x} \cdot \vec{y}}{\lVert \vec{x} \rVert \lVert \vec{y} \rVert} &= \frac{1}{2} = \cos(\pi/3)
+            \lVert \vec{x} \rVert &= \sqrt{(3)^2 + (0)^2} = 3,\\[4pt]
+            \lVert \vec{y} \rVert &= \sqrt{(1)^2 + (\sqrt{3})^2} = 2,\\[4pt]
+            \vec{x} \cdot \vec{y} &= 3 \cdot 1 + 0 \cdot \sqrt{3} = 3,\\[4pt]
+            \frac{\vec{x} \cdot \vec{y}}{\lVert \vec{x} \rVert \lVert \vec{y} \rVert} &= \frac{1}{2} = \cos(\pi/3).
             \end{aligned}
             $$
             """,
@@ -288,14 +294,14 @@ def _(Arc, blank, lk, math):
 @app.cell(hide_code=True)
 def _(lk):
     # module: cauchy-schwarz
-    # theorem: Cauchy–Schwarz inequality
+    # theorem: Cauchy-Schwarz inequality
     lk.theorem(
         [
             r"For every $\vec{x}, \vec{y} \in \mathbb{R}^n$",
             r"$$ (\vec{x} \cdot \vec{y})^2 \leq \lVert \vec{x} \rVert^2 \lVert \vec{y} \rVert^2, $$",
             r"with “$=$” iff $\vec{x}, \vec{y}$ are proportional.",
         ],
-        title="Cauchy-Schwarz inequality",
+        title="Cauchy-Schwarz Inequality",
         label="thm-cauchy-schwarz",
     )
     return
@@ -306,10 +312,8 @@ def _(lk):
     # module: cauchy-schwarz
     # consequence: the angle makes sense
     lk.prose(
-        lk.aside(
-            r"$$ \Longrightarrow \quad \frac{\vec{x} \cdot \vec{y}}{\lVert \vec{x} \rVert \lVert \vec{y} \rVert} \in [-1, 1] \quad \forall\, \vec{x}, \vec{y} \neq \vec{0} $$",
-            "our definition of angles really makes sense!",
-        )
+        r"$$ \Longrightarrow \quad \frac{\vec{x} \cdot \vec{y}}{\lVert \vec{x} \rVert \lVert \vec{y} \rVert} \in [-1, 1] \qquad \forall\, \vec{x}, \vec{y} \neq \vec{0}, $$",
+        r"so our definition of the angle between two non-zero vectors makes sense.",
     )
     return
 
@@ -318,23 +322,26 @@ def _(lk):
 def _(lk):
     # module: cauchy-schwarz
     # proof
-    _g = r"<span class='lk-ghost'>ii) &nbsp; $\lVert t\vec{x} + \vec{y} \rVert^2$</span>"
     lk.proof(
         [
-            r"if $\vec{x} = \vec{0}$ or $\vec{y} = \vec{0}$ &nbsp; $\Longrightarrow$ &nbsp; $(\vec{x} \cdot \vec{y})^2 = 0 = \lVert \vec{x} \rVert^2 \lVert \vec{y} \rVert^2$",
-            r"assume both $\vec{x}, \vec{y} \neq \vec{0}$ and compute $\lVert t\vec{x} + \vec{y} \rVert^2$ for $t \in \mathbb{R}$",
+            r"If $\vec{x} = \vec{0}$ or $\vec{y} = \vec{0}$ &nbsp; $\Longrightarrow$ &nbsp; $(\vec{x} \cdot \vec{y})^2 = 0 = \lVert \vec{x} \rVert^2 \lVert \vec{y} \rVert^2$.",
+            r"Assume $\vec{x}, \vec{y} \neq \vec{0}$ and compute $\lVert t\vec{x} + \vec{y} \rVert^2$ for $t \in \mathbb{R}$:",
             r"> i) &nbsp; positive definite implies",
-            lk.aside(
-                r"$$ \lVert t\vec{x} + \vec{y} \rVert^2 \geq 0, \quad \text{with “$=$” iff } \mk{t\vec{x} + \vec{y} = \vec{0}}, $$",
-                r"$t\vec{x} + \vec{y} = \vec{0}$: $\vec{x}, \vec{y}$ proportional",
-            ),
-            r"> ii) &nbsp; $\lVert t\vec{x} + \vec{y} \rVert^2 = (t\vec{x} + \vec{y}) \cdot (t\vec{x} + \vec{y})$",
-            r"> " + _g + r" $= t^2 \, \vec{x} \cdot \vec{x} + t \, \vec{x} \cdot \vec{y} + t \, \vec{y} \cdot \vec{x} + \vec{y} \cdot \vec{y}$",
-            lk.aside(r"> " + _g + r" $= \mk{t^2 \lVert \vec{x} \rVert^2 + 2t \, \vec{x} \cdot \vec{y} + \lVert \vec{y} \rVert^2}$", r"quadratic polynomial in $t$"),
+            r"$$ \lVert t\vec{x} + \vec{y} \rVert^2 \geq 0 \quad \forall \, t \in \mathbb{R}, \qquad \text{with “$=$” iff } t\vec{x} + \vec{y} = \vec{0} \text{ ($\vec{x}, \vec{y}$ proportional)}. $$",
+            r"> ii)",
+            r"""
+            $$
+            \begin{aligned}
+            \lVert t\vec{x} + \vec{y} \rVert^2 &= (t\vec{x} + \vec{y}) \cdot (t\vec{x} + \vec{y})\\
+            &= t^2 \, \vec{x} \cdot \vec{x} + t \, \vec{x} \cdot \vec{y} + t \, \vec{y} \cdot \vec{x} + \vec{y} \cdot \vec{y}\\
+            &= t^2 \lVert \vec{x} \rVert^2 + 2t \, (\vec{x} \cdot \vec{y}) + \lVert \vec{y} \rVert^2 \qquad (\text{quadratic polynomial in } t).
+            \end{aligned}
+            $$
+            """,
             lk.gap(),
             r"> $\Longrightarrow$ &nbsp; $t^2 \lVert \vec{x} \rVert^2 + 2t \, (\vec{x} \cdot \vec{y}) + \lVert \vec{y} \rVert^2 \geq 0$",
             r"> $\Longrightarrow$ &nbsp; discriminant: &nbsp; $\big( 2 (\vec{x} \cdot \vec{y}) \big)^2 - 4 \lVert \vec{x} \rVert^2 \lVert \vec{y} \rVert^2 \leq 0$",
-            r"> > $\Longleftrightarrow$ &nbsp; $(\vec{x} \cdot \vec{y})^2 \leq \lVert \vec{x} \rVert^2 \lVert \vec{y} \rVert^2$, &nbsp; with “$=$” iff $\vec{x}, \vec{y}$ proportional",
+            r"> > $\Longleftrightarrow$ &nbsp; $(\vec{x} \cdot \vec{y})^2 \leq \lVert \vec{x} \rVert^2 \lVert \vec{y} \rVert^2$, &nbsp; with “$=$” iff $\vec{x}, \vec{y}$ are proportional.",
         ]
     )
     return
@@ -375,7 +382,7 @@ def _(lk):
             r"For every $\vec{x}, \vec{y} \in \mathbb{R}^n$",
             r"$$ \lVert \vec{x} + \vec{y} \rVert \leq \lVert \vec{x} \rVert + \lVert \vec{y} \rVert. $$",
         ],
-        title="triangle inequality",
+        title="Triangle Inequality",
         label="thm-triangle",
     )
     return
@@ -386,8 +393,7 @@ def _(lk, np, plane, vector, x, x1, x2, y, y1, y2):
     # module: triangle inequality
     # consequence and illustration: x, y, x + y and y translated to the tip of x, moving with the sliders
     _s = x + y
-    _small = max(abs(x).max(), abs(y).max(), abs(_s).max()) <= 4
-    _fig, _ax = plane(4.6, range(-4, 5, 2), size=3.4) if _small else plane(8.6, range(-8, 9, 4), size=3.4)  # the frame follows the vectors
+    _fig, _ax = plane(9.5, range(-8, 9, 4), size=3.4)  # fixed frame so dragging sliders never shifts the layout
     vector(_ax, tuple(x), tuple(_s), lk.RED, linestyle=(0, (4, 3)))
     vector(_ax, (0, 0), tuple(_s), lk.GREEN, r"$\vec{x} + \vec{y}$")
     vector(_ax, (0, 0), tuple(x), lk.BLUE, r"$\vec{x}$", away=tuple(y))
@@ -399,9 +405,17 @@ def _(lk, np, plane, vector, x, x1, x2, y, y1, y2):
         _ax.annotate(r"$\vec{y}$ translated", tuple(_m), textcoords="offset points", xytext=tuple(12 * _n), color=lk.RED, fontsize=12,
                      ha="left" if _n[0] > 0.3 else "right" if _n[0] < -0.3 else "center", va="bottom" if _n[1] > 0.3 else "top" if _n[1] < -0.3 else "center")
     lk.prose(
-        r"$\leadsto$ &nbsp; proof is direct consequence of the Cauchy-Schwarz! &nbsp; (exercise)",
+        r"$\leadsto$ &nbsp; the proof is a direct consequence of the Cauchy-Schwarz inequality (exercise).",
         lk.interactive(_fig, controls=[(x1, x2), (y1, y2)]),
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: orthogonality
+    # section
+    lk.section("Orthogonality and the standard basis")
     return
 
 
@@ -411,8 +425,8 @@ def _(lk):
     # definition: orthogonal vectors
     lk.definition(
         [
-            r"$\vec{x}, \vec{y} \in \mathbb{R}^n$ are called **orthogonal** ($\vec{x} \perp \vec{y}$) when $\vec{x} \cdot \vec{y} = 0$",
-            r"> $\Longrightarrow$ &nbsp; $\theta(\vec{x}, \vec{y}) = \arccos(0) = \pi/2 = 90^\circ$",
+            r"$\vec{x}, \vec{y} \in \mathbb{R}^n$ are called **orthogonal**, written $\vec{x} \perp \vec{y}$, when $\vec{x} \cdot \vec{y} = 0$.",
+            r"> $\Longrightarrow$ &nbsp; $\theta(\vec{x}, \vec{y}) = \arccos(0) = \pi/2 = 90^\circ$ for $\vec{x}, \vec{y} \neq \vec{0}$.",
         ],
         label="def-orthogonal",
     )
@@ -423,7 +437,7 @@ def _(lk):
 def _(lk):
     # module: orthogonality
     # theorem: at most n pairwise orthogonal vectors
-    lk.theorem(
+    lk.proposition(
         [
             r"In $\mathbb{R}^n$, we can find at most $n$ non-zero pairwise orthogonal vectors $\vec{e}_1, \vec{e}_2, \dots, \vec{e}_n$",
             r"$$ \vec{e}_i \cdot \vec{e}_j = 0 \quad \forall\, i \neq j. $$",
@@ -436,31 +450,15 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: orthogonality
-    # proof
-    lk.proof(
+    # proof sketch
+    lk.sketch(
         [
-            lk.aside(
-                r"$\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix}, \ \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{bmatrix}, \ \dots, \ \vec{e}_n = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 1 \end{bmatrix}$",
-                r"a specific example of $n$ pairwise orthogonal vectors<br>many other examples exist!",
-            ),
-            r"> $\Longrightarrow$ &nbsp; pairwise orthogonal",
-            r"Take any other non-zero vector &nbsp; $\vec{x} = \begin{bmatrix} x^1 \\ x^2 \\ \vdots \\ x^n \end{bmatrix} \neq \vec{0}$.",
-            r"Note that",
-            r"$$ \vec{x} \cdot \vec{e}_1 = x^1, \ \ \vec{x} \cdot \vec{e}_2 = x^2, \ \ \dots, \ \ \vec{x} \cdot \vec{e}_n = x^n, $$",
-            r"so $\vec{x} \perp \vec{e}_i$ iff $x^i = 0$.",
-            r"If $\vec{e}_1, \vec{e}_2, \dots, \vec{e}_n, \vec{x}$ were pairwise orthogonal then $\vec{x}$ would have to be the zero vector $\vec{0}$.",
-            r"This contradicts our assumption that $\vec{x} \neq \vec{0}$.",
+            r"Take the $n$ pairwise orthogonal vectors $\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix}, \ \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{bmatrix}, \ \dots, \ \vec{e}_n = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 1 \end{bmatrix}$.",
+            r"For any vector $\vec{x} = \begin{bmatrix} x^1 \\ x^2 \\ \vdots \\ x^n \end{bmatrix} \in \mathbb{R}^n$, we have $\vec{x} \cdot \vec{e}_i = x^i$, so $\vec{x} \perp \vec{e}_i$ iff $x^i = 0$.",
+            r"Thus if $\vec{x}$ is orthogonal to all of $\vec{e}_1, \dots, \vec{e}_n$, then $x^1 = \dots = x^n = 0$, so $\vec{x} = \vec{0}$.",
+            lk.gap(),
+            r"Here we used $\vec{e}_1, \dots, \vec{e}_n$, but the argument also works for any $n$ non-zero pairwise orthogonal vectors.",
         ]
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: orthogonality
-    # remark after the proof: any orthogonal set works
-    lk.prose(
-        r"$\leadsto$ &nbsp; here I am using specific vectors $\vec{e}_1, \vec{e}_2, \dots, \vec{e}_n$ but the argument also works for any set of $n$ non-zero pairwise orthogonal vectors!"
     )
     return
 
@@ -472,11 +470,9 @@ def _(lk):
     lk.definition(
         [
             r"A set of $n$ non-zero pairwise orthogonal vectors is called an **orthogonal basis** of $\mathbb{R}^n$.",
-            lk.aside(
-                r"The <span class='lk-mark'>**standard basis vectors**</span> of $\mathbb{R}^n$ are",
-                r"they also have unit length<br>$\leadsto$ unit vectors",
-            ),
+            r"The **standard basis vectors** of $\mathbb{R}^n$ are",
             r"$$ \vec{e}_1 = \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix}, \ \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{bmatrix}, \ \dots, \ \vec{e}_n = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 1 \end{bmatrix}. $$",
+            r"Each $\vec{e}_i$ also has unit length ($\lVert \vec{e}_i \rVert = 1$), so they are **unit vectors**.",
         ],
         label="def-standard-basis",
     )
@@ -525,7 +521,7 @@ def _(blank, lk):
             r"$\mathbb{R}^2$ &nbsp; $\leadsto$ &nbsp; $\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \ \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$",
             r"""
             $$
-            \vec{x} = \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \quad \Longrightarrow \quad \begin{cases} \vec{x} \cdot \vec{e}_1 = (x^1) \cdot (1) + (x^2) \cdot (0) = x^1 \\ \vec{x} \cdot \vec{e}_2 = (x^1) \cdot (0) + (x^2) \cdot (1) = x^2 \end{cases}
+            \vec{x} = \begin{bmatrix} x^1 \\ x^2 \end{bmatrix} \quad \Longrightarrow \quad \left\{\begin{aligned} \vec{x} \cdot \vec{e}_1 &= (x^1) \cdot (1) + (x^2) \cdot (0) = x^1, \\ \vec{x} \cdot \vec{e}_2 &= (x^1) \cdot (0) + (x^2) \cdot (1) = x^2. \end{aligned}\right.
             $$
             """,
             lk.figure(_fig),
@@ -533,7 +529,7 @@ def _(blank, lk):
             r"$\mathbb{R}^3$ &nbsp; $\leadsto$ &nbsp; $\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \ \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}, \ \vec{e}_3 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$",
             r"""
             $$
-            \vec{x} = \begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} \quad \Longrightarrow \quad \begin{cases} \vec{x} \cdot \vec{e}_1 = x^1 \\ \vec{x} \cdot \vec{e}_2 = x^2 \\ \vec{x} \cdot \vec{e}_3 = x^3 \end{cases}
+            \vec{x} = \begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} \quad \Longrightarrow \quad \left\{\begin{aligned} \vec{x} \cdot \vec{e}_1 &= x^1, \\ \vec{x} \cdot \vec{e}_2 &= x^2, \\ \vec{x} \cdot \vec{e}_3 &= x^3. \end{aligned}\right.
             $$
             """,
             lk.figure(_space),
@@ -558,7 +554,7 @@ def _(lk):
 def _(lk):
     # module: standard basis
     # theorem: components as coefficients
-    lk.theorem(
+    lk.proposition(
         r"Every $\vec{x} \in \mathbb{R}^n$ is a linear combination of the standard basis vectors $\vec{e}_1, \vec{e}_2, \dots, \vec{e}_n$, with coefficients $x^1 = \vec{x} \cdot \vec{e}_1, \ x^2 = \vec{x} \cdot \vec{e}_2, \ \dots, \ x^n = \vec{x} \cdot \vec{e}_n$.",
         label="thm-components",
     )
@@ -575,7 +571,7 @@ def _(lk):
         \begin{aligned}
         \vec{x} = \begin{bmatrix} x^1 \\ x^2 \\ x^3 \end{bmatrix} &= \begin{bmatrix} x^1 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ x^2 \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ x^3 \end{bmatrix}\\[6pt]
         &= x^1 \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} + x^2 \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} + x^3 \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}\\[6pt]
-        &= x^1 \vec{e}_1 + x^2 \vec{e}_2 + x^3 \vec{e}_3 \qquad \text{and} \qquad \begin{cases} x^1 = \vec{x} \cdot \vec{e}_1 \\ x^2 = \vec{x} \cdot \vec{e}_2 \\ x^3 = \vec{x} \cdot \vec{e}_3 \end{cases}
+        &= x^1 \vec{e}_1 + x^2 \vec{e}_2 + x^3 \vec{e}_3 \qquad \text{and} \qquad \left\{\begin{aligned} x^1 &= \vec{x} \cdot \vec{e}_1, \\ x^2 &= \vec{x} \cdot \vec{e}_2, \\ x^3 &= \vec{x} \cdot \vec{e}_3. \end{aligned}\right.
         \end{aligned}
         $$
         """,

@@ -18,23 +18,17 @@
   --lk-remark: var(--lk-muted);
   --lk-solution: #8a5a1f;
 
-  --lk-gutter: 10rem;            /* width of the label column (Definition 3.1, Theorem 3.2, ...) */
+  --lk-gutter: 0rem;             /* zero-gutter single-column layout */
   --lk-gap: 0.7rem;              /* space between blocks */
   --lk-radius: 3px;
   --lk-font: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", "Computer Modern Serif", Georgia, serif;
   --lk-size: 1.2rem;
-  /* the page: label gutter | text column (one fixed width) | comment column (one fixed start and width).
-     Positions are measured from the left edge of the cell; the text column is centred on the page (1078px wide). */
-  --lk-t0: calc(var(--lk-gutter) + 0.8rem + 1px);          /* where text starts (after the label gutter) */
-  --lk-text-width: 45.5rem;                                /* every line ends here: displays are centred on this column */
-  --lk-t1: calc(var(--lk-t0) + var(--lk-text-width));      /* where text ends */
-  --lk-note-gap: 1.6rem;                                   /* text column to comment column */
-  --lk-note-width: 14rem;                                  /* comment column: longer comments wrap into balanced lines */
-  --lk-step: calc(2.4 * var(--lk-size));                   /* one level of indentation (> and lk.under) */
-  /* how far a container's content starts right of the text column's left edge (for centring displays and figures):
-     base (-t0 outside text, 0 inside block or prose) + frame padding + lk.under */
-  --lk-xb: calc(-1 * var(--lk-t0)); --lk-xf: 0px; --lk-xu: 0px;
+  /* single-column page: zero left gutter, every heading, block, and paragraph shares one clean left margin */
+  --lk-t0: 0rem;
+  --lk-step: calc(2.0 * var(--lk-size));                   /* one level of indentation (> and lk.under) */
+  --lk-note-color: #8c2d2d;                                /* calmer muted burgundy for inline side-notes */
 
+  --content-width-medium: 50rem;                           /* clean book-like single-column width */
   --marimo-text-font: var(--lk-font);
   --marimo-heading-font: var(--lk-font);
 }
@@ -42,6 +36,7 @@
 .dark {
   --lk-accent: #8fb0ea;
   --lk-ink: #ff8a80;
+  --lk-note-color: #f09b93;
   --lk-ink-green: #81c784;
   --lk-text: #e6e6e6;
   --lk-muted: #a8a8a8;
@@ -55,20 +50,15 @@
 /* text */
 .markdown, .markdown p, .markdown li, .markdown td, .markdown th, .lk-block, .lk-frame { font-size: var(--lk-size); line-height: 1.5; }
 .katex { font-size: 1em !important; white-space: nowrap; }
-.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.1rem 0.5em 0.5em; }
+marimo-tex { white-space: nowrap; font-size: calc(1em / 1.1); }  /* inherits into marimo-tex shadow DOM: cancels KaTeX's 110% bump and prevents mid-formula wrapping */
+.katex-display { overflow-x: visible; overflow-y: hidden; padding: 0.1rem 0.5em 0.5em; }
 .lk-body .paragraph, .lk-prose .paragraph { margin: 0.35em 0; }
 .lk-body .markdown .paragraph, .lk-prose .markdown .paragraph { margin: 0.3em 0; }  /* space between steps (lines), more than between the wrapped lines of one step */
-/* every outer piece of the page ends at the right edge of the text column, so every line (indented or not, in a block,
-   a frame or plain text) ends there, and every comment starts at the same place right of it */
-:is(.lk-block, .lk-frame, .lk-prose, .lk-prose-group, .lk-module):not(:is(.lk-block, .lk-frame, .lk-prose, .lk-prose-group, .lk-module, .lk-asides, .lk-side, .lk-maps, .lk-figure) *) {
-  margin-right: calc(100% - var(--lk-t1)); }
-.lk-body .paragraph, .lk-prose .paragraph, .lk-frame .paragraph { position: relative; }  /* a gloss in it is placed from its right edge */
-.lk-body, .lk-prose, .lk-prose-group { --lk-xb: 0px; }
-.lk-frame { --lk-xf: calc(0.9rem + 2px); }
-.lk-under { --lk-xu: var(--lk-step); }
+.lk-body .paragraph, .lk-prose .paragraph, .lk-frame .paragraph { position: relative; }
 /* consequences: a line starting with an arrow sits under the line before; each ">" in the source adds a level */
 .paragraph.lk-then { padding-left: 2.4em; text-indent: -2.4em; }
 .lk-arrow { display: inline-block; width: 2.4em; text-indent: 0; }  /* same width for ⇝ and ⟹, so text and levels line up */  /* arrow at the margin, text hangs after it */  /* a wrapped line continues under the text */
+.lk-ghost { visibility: hidden; }
 .lk-body blockquote, .lk-prose blockquote, .lk-frame blockquote { margin: 0 0 0 2.4em; padding: 0; border: none; font-style: normal; quotes: none; }
 .lk-body blockquote::before, .lk-prose blockquote::before { content: none; }
 .lk-body ul, .lk-body ol, .lk-prose ul, .lk-prose ol { margin: 0.2em 0; }
@@ -86,24 +76,22 @@ div.fixed[class*="top-[25vh]"][class*="right-8"] { display: none !important; }  
 .lk-module { display: flex; flex-direction: column; gap: var(--lk-gap); margin: 0.2rem 0 0.9rem; }
 .lk-module-title { font-family: var(--lk-font); font-size: 1.05rem; font-weight: 700; margin: 0.4rem 0 -0.2rem; }
 
-/* blocks: label in a left column, content beside it */
+/* blocks: zero-gutter stacked layout, label header above body, flush with the page margin */
 .lk-block { font-family: var(--lk-font); color: var(--lk-text); --lk-c: var(--lk-accent);
-  position: relative; padding-left: var(--lk-gutter); }
-.lk-frame > .lk-block, .lk-module > .lk-block { margin: 0.8rem 0; }  /* clear space around each block inside a frame or module */
-.lk-head { float: left; width: var(--lk-gutter); margin-left: calc(-1 * var(--lk-gutter)); padding-top: var(--lk-drop, 0); margin-top: -0.1em; line-height: 1.5; }  /* label a tad above the baseline of the first line */
-/* the label sits on the baseline of the first line of TEXT, whatever math that line holds:
-   a grid aligns the first baselines of label and body, so a tall inline formula does not lift the label */
-div.lk-block { display: grid; grid-template-columns: var(--lk-gutter) minmax(0, 1fr); align-items: baseline; padding-left: 0; }
-div.lk-block > .lk-head { float: none; width: auto; margin: 0; padding-top: 0; }
-.lk-label { font-weight: 700; color: var(--lk-c); white-space: nowrap; }  /* "Definition 23.13" on one line */
-.lk-body { padding-left: 0.8rem; border-left: 1px solid transparent; }
-.lk-title { font-weight: 700; margin-top: 0.25em; }
+  position: relative; padding-left: 0; margin: 0.9rem 0; }
+.lk-frame > .lk-block, .lk-module > .lk-block { margin: 0.85rem 0; }  /* clear space around each block inside a frame or module */
+.lk-head { display: block; float: none; width: auto; margin: 0 0 0.2rem; padding: 0; line-height: 1.4; }
+div.lk-block { display: block; }
+div.lk-block > .lk-head { float: none; width: auto; margin: 0 0 0.2rem; padding: 0; }
+.lk-label { font-weight: 700; font-size: var(--lk-size); color: var(--lk-c); white-space: nowrap; }
+.lk-body { padding-left: 0; border-left: none; }
+.lk-title { font-weight: 700; color: var(--lk-text); margin-left: 0.25em; }
 .lk-title .markdown, .lk-title .paragraph { display: inline; }
 
 .lk-foundation { --lk-c: var(--lk-foundation); }
 .lk-result { --lk-c: var(--lk-result); }
 .lk-practice { --lk-c: var(--lk-practice); }
-.lk-foundation > .lk-body, .lk-result > .lk-body, .lk-practice > .lk-body { border-left-color: var(--lk-c); }
+.lk-foundation, .lk-result, .lk-practice { border-left: 2px solid var(--lk-c); padding-left: 0.9rem; }
 .lk-illustration { --lk-c: var(--lk-illustration); }
 .lk-motivation, .lk-remark, .lk-argument { --lk-c: var(--lk-remark); }
 .lk-motivation > .lk-body { font-style: italic; }
@@ -115,117 +103,77 @@ div.lk-block > .lk-head { float: none; width: auto; margin: 0; padding-top: 0; }
 /* collapsible blocks: the label is the toggle */
 details.lk-block > summary { cursor: pointer; list-style: none; }
 details.lk-block > summary::-webkit-details-marker { display: none; }
-details.lk-block > summary .lk-label::after { content: " \25B8"; font-size: 0.8em; }
-details.lk-block[open] > summary .lk-label::after { content: " \25BE"; }
-details.lk-block:not([open]) { min-height: 1.9em; }
+details.lk-block > summary::after { content: " \25B8"; font-size: 0.8em; color: var(--lk-c); }
+details.lk-block[open] > summary::after { content: " \25BE"; }
+details.lk-block:not([open]) > summary { margin-bottom: 0; }
 
 /* opening and closing frames (recap, goals, summary) */
 .lk-frame { font-family: var(--lk-font); position: relative; padding: 0.3rem 0 0.3rem 0.9rem; margin: 0.2rem 0 1rem;
   border-left: 2px solid var(--lk-rule); }
 .lk-under { margin-left: var(--lk-step); }
 .lk-frame-head { font-weight: 700; color: var(--lk-muted); font-size: var(--lk-size); }
-/* references: one line, the name in the left margin level with it, set apart from the goals above */
-.lk-refs { display: flex; align-items: baseline; margin-top: 1.6rem; }
-.lk-refs > .lk-frame-head { flex: 0 0 calc(var(--lk-gutter) + 0.8rem + 1px); }
+/* references: compact inline row at the left margin, set apart from the goals above */
+.lk-refs { display: flex; align-items: baseline; gap: 0.8rem; margin-top: 1.6rem; }
+.lk-refs > .lk-frame-head { flex: 0 0 auto; }
 .lk-refs > .lk-prose { padding-left: 0; }
 
-/* floating comments: in the right margin on wide screens, on hover or tap on narrow ones; never move the text */
-.lk-prose { font-family: var(--lk-font); position: relative; padding-left: calc(var(--lk-gutter) + 0.8rem + 1px); }  /* same left edge as block content */
-.lk-block .lk-prose, .lk-frame .lk-block .lk-prose { padding-left: 0; }
-.lk-prose-group { padding-left: calc(var(--lk-gutter) + 0.8rem + 1px); }
+/* prose aligns flush with section headings and blocks */
+.lk-prose { font-family: var(--lk-font); position: relative; padding-left: 0; }
+.lk-block .lk-prose, .lk-frame .lk-prose, .lk-frame .lk-prose-group { padding-left: 0; }
+.lk-prose-group { padding-left: 0; }
 .lk-prose-group .lk-prose { padding-left: 0; }
-.lk-ghost { visibility: hidden; }
-.lk-tab { display: inline-block; min-width: var(--lk-tab, 19em); text-indent: 0; }  /* a tab stop: what follows lines up across parallel lines (<span class="lk-tab">question?</span> answer) */
-.paragraph.lk-ghosted { display: flex; align-items: baseline; padding-left: 0; text-indent: 0; }
-.lk-ghosted > .lk-ghost, .lk-ghosted > .lk-arrow { flex: none; white-space: nowrap; }
-.lk-ghosted > .lk-rest { flex: 1 1 auto; min-width: 0; }
-.lk-gloss { --lk-pen: var(--lk-ink); }
-.lk-gloss-green { --lk-pen: var(--lk-ink-green); }
-.lk-gloss { border-bottom: 1px solid var(--lk-pen); padding-bottom: 0.05em; }
-.lk-mark { border-bottom: 1px solid var(--lk-ink); padding-bottom: 0.05em; }  /* what a margin comment refers to */
-.lk-gloss-note {
-  position: absolute; left: calc(100% + var(--lk-note-gap)); width: var(--lk-note-width);  /* right of its paragraph, whose right edge is that of the text column */
-  font-size: 0.88rem; line-height: 1.3; font-style: italic; font-weight: 400; color: var(--lk-pen); text-align: left;
-  white-space: normal; text-decoration: none; text-indent: 0;
-}
-/* a comment on a whole line or display: in the comment column, level with it.
-   Grid: the text column (ending where all text ends) | the comment column (fixed start, fixed width) */
-.lk-asides { display: grid; grid-template-columns: minmax(0, 1fr) var(--lk-note-width); column-gap: var(--lk-note-gap);
-  row-gap: 0.4em; align-items: center; margin-block: 0.2em; margin-right: calc(-1 * (var(--lk-note-gap) + var(--lk-note-width))); }
-/* not inside anything: the grid's first column still ends where the text column ends */
-.lk-asides:not(:is(.lk-block, .lk-frame, .lk-prose, .lk-prose-group, .lk-module, .lk-under) *) {
-  margin-right: calc(100% - var(--lk-t1) - var(--lk-note-gap) - var(--lk-note-width)); }
-.lk-aside { display: contents; }
-.lk-aside > :first-child { grid-column: 1; justify-self: stretch; min-width: 0; }
-.lk-aside > .lk-aside-note { grid-column: 2; justify-self: start; }
-.lk-aside > .lk-aside-note.lk-note-last { align-self: end; margin-bottom: 0.75em; }  /* about the last line of a computation: level with it */
-.lk-aside > .lk-aside-note.lk-note-middle { align-self: center; }  /* about the middle line of a three-line computation */
-.lk-aside > .lk-aside-note.lk-note-rows { align-self: stretch; display: flex; flex-direction: column; }  /* comments level with given lines (aside(..., rows=n)) */
-.lk-note-gap { flex-basis: 0; min-height: 0; }
-.lk-aside > .lk-prose { display: flex; flex-direction: column; }  /* no empty line box after a display */
-.lk-display > marimo-tex { display: block; }  /* no line box (strut) around the formula: displays only as tall as the formula */
+/* single-column notes (lk.aside): always sit calmly underneath their line/equation with a subtle left rule */
+.lk-asides { display: block; margin-block: 0.2em; margin-left: 0; margin-right: 0; }
+.lk-aside { display: block; }
+.lk-aside > :first-child { width: 100%; min-width: 0; }
+.lk-aside > .lk-prose { display: flex; flex-direction: column; }
+.lk-display > marimo-tex { display: block; }
 .lk-display:has(> .lk-qed-end) { position: relative; }
-.lk-qed.lk-qed-end { float: none; position: absolute; right: 0; bottom: 0.3em; margin: 0; }  /* end mark of a proof ending with a display of several lines: level with its last line */
-.lk-aside > :first-child:has(.lk-qed) { justify-self: stretch; }  /* a proof ending with a line that has a margin comment: the mark at the right end of the text column */
-.lk-aside > .lk-qed-tail { position: relative; justify-self: stretch; }  /* a proof ending with a text line that has a margin comment */
+.lk-qed.lk-qed-end { float: none; position: absolute; right: 0; bottom: 0.3em; margin: 0; }
+.lk-aside > .lk-qed-tail { position: relative; }
 .lk-qed-tail > .lk-qed.lk-qed-end { right: 0; }
-/* a vertical arrow between two displays that KaTeX has no symbol for (a two-headed squiggly arrow): the horizontal one, turned;
-   raised towards the middle between the two formulas (balance measured from the formulas, not their labels), never onto the labels */
+/* a vertical arrow between two displays that KaTeX has no symbol for (a two-headed squiggly arrow): the horizontal one, turned */
 .lk-turn { display: block; width: fit-content; margin: 0.1em auto 1.25em; transform: translateY(-0.78em) rotate(90deg) scale(1.25); }
-/* a vertical squiggly arrow with a name beside it (the chart φ): <span class="lk-vconn"><span>$\varphi$</span><span class="lk-vconn-arrow">$\leadsto$</span></span>;
-   the name stays upright, only the arrow is turned */
 .lk-vconn { display: flex; width: fit-content; margin: 0.2em auto 0.5em; align-items: center; gap: 0.2em; }
 .lk-vconn-arrow { display: inline-block; transform: rotate(90deg) scale(1.25); }
 .lk-aside-note {
-  font-family: var(--lk-font); font-size: 0.95rem; line-height: 1.3; font-style: italic; color: var(--lk-ink); text-align: left; }
+  font-family: var(--lk-font); font-size: 0.98rem; line-height: 1.4; font-style: italic;
+  color: var(--lk-note-color); text-align: left; text-indent: 0;
+  margin: 0.15em 0 0.6em 0.1rem; padding-left: 0.75rem;
+  border-left: 2px solid color-mix(in srgb, var(--lk-note-color) 35%, transparent);
+}
 .lk-aside-note .paragraph { margin: 0; }
-.lk-aside-note { text-indent: 0; }
-.lk-note-eq { padding-left: 1.2em; }
-/* a comment broken by hand (<br>): each line stays whole, past the comment column if needed (up to the window's edge);
-   a line that must still wrap continues one step further in */
-@media (min-width: 1280px) {
-  .lk-note-lines > .lk-note-row, .lk-note-lines > .lk-note-eq { width: max-content; max-width: min(24rem, calc(50vw - 25.25rem)); text-wrap: wrap; }
-  .lk-note-lines > .lk-note-row { padding-left: 1.2em; text-indent: -1.2em; }
-  .lk-note-lines > .lk-note-eq { padding-left: 2.4em; text-indent: -1.2em; }
-}
-.lk-aside-note, .lk-gloss-note { text-wrap: balance; }  /* a comment of two lines: two lines of about the same length */
-@media (min-width: 1280px) {  /* a comment that fits on one line stays on one line, past the comment column if needed */
-  .lk-aside-note:not(.lk-note-lines), .lk-gloss-note { width: max-content; max-width: min(24rem, calc(50vw - 25.25rem)); }
-}
-.lk-prose .paragraph, .lk-block .paragraph { text-wrap: wrap; }  /* a wrapped paragraph fills each line to the edge, as in a book; a short last line is fixed in the wording */
+.lk-aside-note .lk-arrow { width: auto; margin-right: 0.45em; }
+.lk-aside-note .paragraph.lk-then { padding-left: 0; text-indent: 0; }
+.lk-note-eq { padding-left: 0; }
+.lk-note-lines > .lk-note-row, .lk-note-lines > .lk-note-eq { max-width: 100%; padding-left: 0; text-indent: 0; }
+.lk-note-lines > .lk-note-row + .lk-note-row, .lk-note-lines > .lk-note-row + .lk-note-eq { margin-top: 0.2em; }
+.lk-prose .paragraph, .lk-block .paragraph { text-wrap: wrap; }
 .lk-aside-note .markdown, .lk-aside-note .paragraph, .lk-gloss-note .markdown, .lk-gloss-note .paragraph,
-.markdown .lk-aside-note .paragraph, .markdown .lk-gloss-note .paragraph { font-size: 0.95rem !important; line-height: 1.3 !important; }
-.lk-aside-note .lk-chain { font-style: italic; }
+.markdown .lk-aside-note .paragraph, .markdown .lk-gloss-note .paragraph { font-size: 0.98rem !important; line-height: 1.4 !important; }
+.lk-aside-note .lk-chain { font-style: italic; align-items: flex-start; text-align: left; }
 .lk-aside-note .lk-chain-sep { line-height: 0.9; height: 0.9em; overflow: hidden; }
-/* narrower screens: no room in the margin. A comment on a word opens on hover or tap, a comment on a line sits under it */
-@media (max-width: 1279px) {
-  .lk-gloss { position: relative; cursor: help; }
-  .lk-gloss-note { display: none; left: 0; top: 1.6em; z-index: 10; padding: 0.35rem 0.55rem;
-    background: var(--lk-paper); border: 1px solid var(--lk-rule); border-radius: var(--lk-radius); box-shadow: 0 2px 6px rgba(0,0,0,.12); }
-  .lk-gloss:hover .lk-gloss-note, .lk-gloss:focus-within .lk-gloss-note { display: block; }
-  .lk-asides, .lk-asides:not(:is(.lk-block, .lk-frame, .lk-prose, .lk-prose-group, .lk-module, .lk-under) *) {
-    grid-template-columns: minmax(0, 1fr); margin-left: 0; margin-right: 0; row-gap: 0; }
-  .lk-aside > :first-child, .lk-aside > .lk-aside-note { grid-column: 1; margin-left: 0; padding: 0; }
-  .lk-aside-display > :first-child { justify-self: center; }
-  .lk-aside > .lk-aside-note { justify-self: end; text-align: right; margin: -0.1em 0 0.3em; }
-  .lk-aside-note .lk-chain { align-items: flex-end; text-align: right; }
-}
 
-/* phones: labels sit above the content */
-@media (max-width: 600px) {
-  .lk-block { padding-left: 0; }
-  div.lk-block { display: block; }
-  .lk-head { float: none; width: auto; margin: 0; padding: 0; }
-  .lk-body { padding-left: 0.6rem; }
-  .lk-prose, .lk-prose-group { padding-left: 0; }
+/* narrow-screen adjustments */
+@media (max-width: 760px) {
+  :root { --lk-step: 1rem; }
+  .lk-frame, .lk-foundation, .lk-result, .lk-practice { padding-left: 0.65rem; }
+  .lk-refs { display: block; }
+  .lk-body blockquote, .lk-prose blockquote, .lk-frame blockquote { margin-left: 1rem; }
 }
 
 /* figures */
 .lk-body > * + .lk-figure, .lk-body > * + .lk-interactive { margin-top: 1.2rem; }  /* air between the lines and the figure that follows them */
-.lk-figure { margin: 0.2rem auto; max-width: var(--lk-figure-width, 100%); text-align: center; }
+.lk-figure { margin: 0.2rem auto; max-width: var(--lk-figure-width, 100%); text-align: center; box-sizing: border-box; }
+/* top-level figures/maps align to the same text column centerline as figures inside blocks and prose */
+@media (min-width: 761px) {
+  :is(.lk-figure, .lk-maps):not(:is(.lk-block, .lk-frame, .lk-prose, .lk-prose-group, .lk-module, .lk-asides, .lk-side, .lk-maps, .lk-figure) *) {
+    padding-left: var(--lk-t0);
+  }
+}
 .lk-figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 .lk-figure figcaption { font-family: var(--lk-font); font-size: 0.92rem; color: var(--lk-muted); margin-top: 0.3rem; }
-.lk-figure figcaption .lk-label { color: var(--lk-text); margin-right: 0.4em; font-style: normal; font-weight: 700; }
+.lk-figure figcaption .lk-label { font-size: inherit; color: var(--lk-text); margin-right: 0.4em; font-style: normal; font-weight: 700; }
 .lk-figure figcaption .paragraph { display: inline; }
 .lk-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.6rem 2.2rem; margin: 0.3rem 0 0.2rem; }
 .lk-controls .lk-table .markdown table { margin: 0; }
@@ -259,6 +207,14 @@ details.lk-block:not([open]) { min-height: 1.9em; }
 .lk-chain { display: inline-flex; flex-direction: column; align-items: center; text-align: center; margin: 0.2em 0; }
 .lk-chain-sep { line-height: 1; margin: 0.05em 0; }
 .lk-side .katex-display > .katex { text-align: left; }
+
+/* borderless auto-aligned rows (lk.rows) */
+.lk-rows { display: grid; column-gap: 0.75em; row-gap: 0.35em; align-items: baseline; margin: 0.35em 0; }
+.lk-rows.lk-indent-1 { margin-left: var(--lk-step); }
+.lk-rows.lk-indent-2 { margin-left: calc(2 * var(--lk-step)); }
+.lk-row-cell { min-width: 0; }
+.lk-row-cell .markdown, .lk-row-cell .paragraph { margin: 0; }
+@media (max-width: 700px) { .lk-rows { overflow-x: auto; } }
 
 
 /* website only: until Python has started in the browser, interactive figures are a snapshot.
@@ -425,16 +381,17 @@ details.lk-block:not([open]) { min-height: 1.9em; }
 /* a new module starts: more space above it (modules are marked "# module:" in the notebook) */
 .lk-module-start, .lk-gap { height: 1.4rem; }
 
-/* displays and figures are centred on the text column (which is centred on the page), at any indentation from a frame
-   or lk.under; a display wider than the column overflows it equally on both sides (such a formula is broken by hand) */
-/* a figure that is a cell of its own: centred on the cell (the cell is centred on the page) */
-:is(.lk-figure, .lk-maps):not(:is(.lk-block, .lk-frame, .lk-prose, .lk-prose-group, .lk-module, .lk-asides, .lk-side, .lk-maps, .lk-figure) *) { --lk-xb: 0px; }
-.lk-display, .lk-figure, .lk-maps, .lk-turn, .lk-vconn { --lk-x: calc(var(--lk-xb) + var(--lk-xf) + var(--lk-xu)); }
-@media (min-width: 701px) {
-  .lk-display { margin-left: calc(-1 * var(--lk-x)); display: flex; justify-content: center; }
-  .lk-display > marimo-tex { flex: 1 0 auto; }  /* the full column (a tag, e.g. the end mark, sits at its right edge); a wider formula overflows both sides equally */
-  .lk-side .lk-display { margin-left: 0; display: block; }
-  .lk-turn, .lk-vconn, .lk-figure, .lk-maps { position: relative; left: calc(-0.5 * var(--lk-x)); }
-  .lk-map-item .lk-figure, .lk-side .lk-figure, .lk-side .lk-maps, .lk-figure .lk-maps { left: 0; }
+/* display equations stay at their fixed natural width and scroll cleanly left-to-right when narrower than the equation
+   (never flex-centered with overflow, which clips the left side); when an equation fits, .katex-display centers it */
+.lk-display { display: block; margin-left: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.lk-display > marimo-tex { display: block; width: max-content; min-width: 100%; }
+.lk-display .katex-display { overflow-x: visible; overflow-y: hidden; }
+.lk-side .lk-display { margin-left: 0; display: block; }
+
+/* keep slider value readouts at a fixed width so dragging never shifts the controls row */
+:host(marimo-slider) .min-w-\[16px\] {
+  min-width: 5.5ch !important;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
 }
-@media (max-width: 700px) { .lk-display { overflow-x: auto; overflow-y: hidden; } }  /* a long display scrolls instead of being cut off */

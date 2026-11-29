@@ -25,7 +25,7 @@ async def _():
 
 @app.cell(hide_code=True)
 def _(lk):
-    lk.lecture(22, "Integration over surfaces in ℝ³")
+    lk.lecture(22, r"Integration over surfaces in $\mathbb{R}^3$")
     return
 
 
@@ -111,7 +111,7 @@ def _(lk):
     ss = lk.slider(0, 3.14, step=0.04, value=1.56, label="$s$")
     st = lk.slider(0, 6.28, step=0.04, value=1.04, label="$t$")
     dt = lk.slider(0.1, 1.5, step=0.1, value=1.2, label=r"$\Delta t$")
-    dd = lk.slider(0.6, 1.2, step=0.1, value=1.0, label=r"$\Delta s = \Delta t$")
+    dd = lk.slider(0.15, 1.2, step=0.05, value=1.0, label=r"$\Delta s = \Delta t$")
     return cs, ct, dd, dt, ss, st
 
 
@@ -120,32 +120,22 @@ def _(lk):
     # module: recap
     # recap
     lk.recap(
-        r"$D\subseteq\mathbb{R}^2$ simple, &nbsp; $\vec{C}=\mathrm{Bd}(D)$ with positive orientation and",
         r"""
-        $\vec{F}=\begin{bmatrix} P \\ Q \end{bmatrix}$ &nbsp; $C^1$-smooth
+        $D\subseteq\mathbb{R}^2$ simple, &nbsp; $\vec{C}=\mathrm{Bd}(D)$ with positive orientation, and $\vec{F}=\begin{bmatrix} P \\ Q \end{bmatrix}$ $C^1$-smooth
 
         > $\Longrightarrow$ &nbsp; $\displaystyle\int_{\vec{C}}\vec{F}\cdot d\vec{s}=\iint_D\underbrace{\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)}_{\mathclap{\footnotesize\text{scalar curl}}}dxdy$
 
         $\leadsto$ &nbsp; can we generalize this to $\mathbb{R}^3$?
-
-        > <span class="lk-tab" style="--lk-tab: 4.2em">Stokes</span>$\longrightarrow$ &nbsp; curved surfaces and their boundary curves
-
-        > <span class="lk-tab" style="--lk-tab: 4.2em">Gauss</span>$\longrightarrow$ &nbsp; bounded 3d regions and their boundary surfaces
         """,
+        lk.rows(
+            [
+                ("Stokes", r"$\longrightarrow$", "curved surfaces and their boundary curves"),
+                ("Gauss", r"$\longrightarrow$", "bounded 3d regions and their boundary surfaces"),
+            ],
+            indent=1,
+        ),
+        title="Last time",
         topic="Green's theorem",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        lk.prose(r"""
-        Integration over surfaces in $\mathbb{R}^3$
-        """),
-        title="In this lecture",
     )
     return
 
@@ -162,7 +152,7 @@ def _(lk):
 def _(lk):
     # module: parameterized surfaces
     # section
-    lk.section("Integration over surfaces in ℝ³")
+    lk.section("Parameterized surfaces and tangent planes")
     return
 
 
@@ -313,9 +303,12 @@ def _(beside, cs, ct, lk, np, rect_D):
             r"""
             $\Phi(s, t) = \begin{bmatrix} 2\cos(t) \\ 2\sin(t) \\ s \end{bmatrix}$, &nbsp; $(s, t) \in [-1, 1] \times [0, 2\pi]$
 
-            > $\Longrightarrow$ &nbsp; $\mathrm{Im}(\Phi) = \lbrace (x, y, z) \mid x^2 + y^2 = 4, \ -1 \le z \le 1 \rbrace$
-
-            > <span class="lk-ghost">$\Longrightarrow$ &nbsp; $\mathrm{Im}(\Phi)\;$</span>$=$ cylinder of radius $2$ and height $2$
+            $$
+            \begin{aligned}
+            \Longrightarrow \quad \mathrm{Im}(\Phi) &= \lbrace (x, y, z) \mid x^2 + y^2 = 4, \ -1 \le z \le 1 \rbrace \\
+            &= \text{cylinder of radius } 2 \text{ and height } 2
+            \end{aligned}
+            $$
             """,
             lk.interactive(lk.maps(_fd, r"\Phi", lk.frame("L22-cylinder", lk.H3D)), controls=[cs, ct]),
         ]
@@ -369,9 +362,12 @@ def _(beside, lk, np, rect_D, ss, st):
             r"""
             $\Phi(s, t) = \begin{bmatrix} 2\sin(s)\cos(t) \\ 2\sin(s)\sin(t) \\ 2\cos(s) \end{bmatrix}$, &nbsp; $(s, t) \in [0, \pi] \times [0, 2\pi]$
 
-            > $\Longrightarrow$ &nbsp; $\mathrm{Im}(\Phi) = \lbrace (x, y, z) \mid x^2 + y^2 + z^2 = 4 \rbrace$
-
-            > <span class="lk-ghost">$\Longrightarrow$ &nbsp; $\mathrm{Im}(\Phi)\;$</span>$=$ sphere of radius $2$ around $\vec{0}$
+            $$
+            \begin{aligned}
+            \Longrightarrow \quad \mathrm{Im}(\Phi) &= \lbrace (x, y, z) \mid x^2 + y^2 + z^2 = 4 \rbrace \\
+            &= \text{sphere of radius } 2 \text{ around } \vec{0}
+            \end{aligned}
+            $$
             """,
             lk.interactive(lk.maps(_fd, r"\Phi", lk.frame("L22-sphere", lk.H3D)), controls=[ss, st]),
         ]
@@ -455,22 +451,20 @@ def _(curve, curve_velocity, lk, np):
         height=lk.H3D,
     )
     lk.prose(
-        r"If $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ is differentiable at $t$",
+        r"If $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$ is differentiable at $t$,",
         r"""
-        > $\Longrightarrow$ &nbsp; $\gamma'(t) = \begin{bmatrix} x'(t) \\ y'(t) \\ z'(t) \end{bmatrix} \in \mathbb{R}^3$ &nbsp; is the velocity vector of $\gamma$ at $\gamma(t)$
+        > $\Longrightarrow$ &nbsp; $\gamma'(t) = \begin{bmatrix} x'(t) \\ y'(t) \\ z'(t) \end{bmatrix} \in \mathbb{R}^3$ &nbsp; is the velocity vector of $\gamma$ at $\gamma(t)$.
         """,
-        lk.aside(
-            _figure,
-            r"line through $\gamma(t)$ in the direction of $\gamma'(t)$<br>= tangent line to $C$ at $\gamma(t)$ (for $\gamma'(t) \neq \vec{0}$)",
-        ),
+        r"When $\gamma'(t) \neq \vec{0}$, the line through $\gamma(t)$ in the direction of $\gamma'(t)$ is the **tangent line** to $C$ at $\gamma(t)$.",
+        lk.figure(_figure),
     )
     return
 
 
 @app.cell(hide_code=True)
-def _(AXES, dome, dome_grid, lk, np):
+def _(dome, dome_grid, lk, np):
     # module: tangent planes
-    # tangent plane
+    # definition: tangent vectors and tangent plane
     # the surface S, the point Phi(s, t), the tangent vectors Phi_s, Phi_t (blue), a combination a Phi_s + b Phi_t (green),
     # the tangent plane (green, translucent) and the normal vector Phi_s x Phi_t (red)
     _x0, _y0 = 1.3, 1.0
@@ -504,24 +498,25 @@ def _(AXES, dome, dome_grid, lk, np):
         ],
         height=lk.H3D,
     )
-    lk.prose(
-        r"If $\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$ is differentiable at $(s, t)$",
-        r"""
-        > $\Longrightarrow$ &nbsp; $D\Phi(s, t) = \begin{bmatrix} \frac{\partial x}{\partial s}(s, t) & \frac{\partial x}{\partial t}(s, t) \\[0.3em] \frac{\partial y}{\partial s}(s, t) & \frac{\partial y}{\partial t}(s, t) \\[0.3em] \frac{\partial z}{\partial s}(s, t) & \frac{\partial z}{\partial t}(s, t) \end{bmatrix} \in \mathrm{Mat}(3 \times 2)$
+    lk.definition(
+        [
+            r"""
+            If $\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$ is differentiable at $(s, t)$,
 
-        > $\Longrightarrow$ &nbsp; $\left\lbrace \begin{aligned}
-        \Phi_s(s, t) &= \frac{\partial \Phi}{\partial s}(s, t) = \begin{bmatrix} \frac{\partial x}{\partial s}(s, t) \\[0.3em] \frac{\partial y}{\partial s}(s, t) \\[0.3em] \frac{\partial z}{\partial s}(s, t) \end{bmatrix} \in \mathbb{R}^3 \\[0.6em]
-        \Phi_t(s, t) &= \frac{\partial \Phi}{\partial t}(s, t) = \begin{bmatrix} \frac{\partial x}{\partial t}(s, t) \\[0.3em] \frac{\partial y}{\partial t}(s, t) \\[0.3em] \frac{\partial z}{\partial t}(s, t) \end{bmatrix} \in \mathbb{R}^3
-        \end{aligned} \right.$ &nbsp; are the tangent vectors at $\Phi(s, t)$
-        """,
-        lk.aside(
-            r"> $\Longrightarrow$ &nbsp; $\mk{\Phi_s(s, t) \times \Phi_t(s, t)}$ is normal to $\Phi_s(s, t)$ and $\Phi_t(s, t)$",
-            "normal to the tangent plane",
-        ),
-        lk.aside(
-            _figure,
-            r"plane through $\Phi(s, t)$ in the<br>direction of $\Phi_s(s, t)$ and $\Phi_t(s, t)$<br>= tangent plane to $S$ at $\Phi(s, t)$<br>(for $\Phi_s(s, t) \times \Phi_t(s, t) \neq \vec{0}$)",
-        ),
+            > $\Longrightarrow$ &nbsp; $D\Phi(s, t) = \begin{bmatrix} \frac{\partial x}{\partial s}(s, t) & \frac{\partial x}{\partial t}(s, t) \\[0.3em] \frac{\partial y}{\partial s}(s, t) & \frac{\partial y}{\partial t}(s, t) \\[0.3em] \frac{\partial z}{\partial s}(s, t) & \frac{\partial z}{\partial t}(s, t) \end{bmatrix} \in \mathrm{Mat}(3 \times 2)$
+
+            > $\Longrightarrow$ &nbsp; $\left\lbrace \begin{aligned}
+            \Phi_s(s, t) &= \frac{\partial \Phi}{\partial s}(s, t) = \begin{bmatrix} \frac{\partial x}{\partial s}(s, t) \\[0.3em] \frac{\partial y}{\partial s}(s, t) \\[0.3em] \frac{\partial z}{\partial s}(s, t) \end{bmatrix} \in \mathbb{R}^3, \\[0.6em]
+            \Phi_t(s, t) &= \frac{\partial \Phi}{\partial t}(s, t) = \begin{bmatrix} \frac{\partial x}{\partial t}(s, t) \\[0.3em] \frac{\partial y}{\partial t}(s, t) \\[0.3em] \frac{\partial z}{\partial t}(s, t) \end{bmatrix} \in \mathbb{R}^3
+            \end{aligned} \right.$ &nbsp; are the **tangent vectors** at $\Phi(s, t)$.
+
+            > $\Longrightarrow$ &nbsp; $\Phi_s(s, t) \times \Phi_t(s, t)$ is normal to $\Phi_s(s, t)$ and $\Phi_t(s, t)$, and hence normal to the tangent plane.
+
+            When $\Phi_s(s, t) \times \Phi_t(s, t) \neq \vec{0}$, the plane through $\Phi(s, t)$ in the directions of $\Phi_s(s, t)$ and $\Phi_t(s, t)$ is the **tangent plane** to $S$ at $\Phi(s, t)$.
+            """,
+            lk.figure(_figure),
+        ],
+        label="def-tangent-plane",
     )
     return
 
@@ -592,36 +587,6 @@ def _(SPHERE_AXES, SPHERE_BOX, lk, np):
 @app.cell(hide_code=True)
 def _(lk):
     # module: tangent planes
-    # remark: poles
-    lk.remark(
-        [
-            r"At $s = 0$ and $s = \pi$, &nbsp; $2\sin(s) \, \Phi(s, t) = \vec{0}$",
-            lk.aside(
-                r"> $\Longrightarrow$ &nbsp; cannot describe tangent plane to $S$ at <span class='lk-mark'>$(0, 0, 2)$ and $(0, 0, -2)$</span> using $\Phi$…",
-                r"not regular points for $\Phi$",
-            ),
-        ]
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: tangent planes
-    # remark: boundary
-    lk.remark(
-        r"""
-        To be precise $\Phi_s(s, t)$ and $\Phi_t(s, t)$ are not well-defined along $s = 0, \pi$ and $t = 0, 2\pi$…
-
-        $\leadsto$ &nbsp; but $\Phi_s(s, t) \times \Phi_t(s, t)$ extends continuously to the boundary of $[0, \pi] \times [0, 2\pi]$
-        """
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: tangent planes
     # definition: regular point
     lk.definition(
         r"""
@@ -639,31 +604,59 @@ def _(lk):
 @app.cell(hide_code=True)
 def _(lk):
     # module: tangent planes
+    # remark: poles
+    lk.remark(
+        r"""
+        For the sphere above, $(0, 0, 2)$ and $(0, 0, -2)$ are not regular points for $\Phi$ ($2\sin(s) \, \Phi(s, t) = \vec{0}$ at $s = 0, \pi$):
+
+        > $\Longrightarrow$ &nbsp; we cannot describe the tangent plane to $S$ at $(0, 0, 2)$ and $(0, 0, -2)$ using $\Phi$.
+        """
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: tangent planes
+    # remark: boundary
+    lk.remark(
+        r"""
+        To be precise, $\Phi_s(s, t)$ and $\Phi_t(s, t)$ are not well-defined along $s = 0, \pi$ and $t = 0, 2\pi$…
+
+        $\leadsto$ &nbsp; but $\Phi_s(s, t) \times \Phi_t(s, t)$ extends continuously to the boundary of $[0, \pi] \times [0, 2\pi]$.
+        """
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: tangent planes
     # example: graph
     lk.example(
-        [
         r"""
         $f : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}$ differentiable
 
         > $\Longrightarrow$ &nbsp; $\Phi(s, t) = \begin{bmatrix} s \\ t \\ f(s, t) \end{bmatrix}$ &nbsp; parameterization of $\mathrm{graph}(f)$
-        """,
-        lk.aside(
-        r"""
+
         $$
         \begin{aligned}
         \Longrightarrow \quad \Phi_s(s, t) \times \Phi_t(s, t) &= \det \begin{bmatrix} \vec{e}_1 & \vec{e}_2 & \vec{e}_3 \\ 1 & 0 & \frac{\partial f}{\partial s}(s, t) \\[0.3em] 0 & 1 & \frac{\partial f}{\partial t}(s, t) \end{bmatrix} \\[0.4em]
-        &= \begin{bmatrix} -\frac{\partial f}{\partial s}(s, t) \\[0.3em] -\frac{\partial f}{\partial t}(s, t) \\[0.3em] \mk{1} \end{bmatrix} \neq \vec{0}\,!
+        &= \begin{bmatrix} -\frac{\partial f}{\partial s}(s, t) \\[0.3em] -\frac{\partial f}{\partial t}(s, t) \\[0.3em] 1 \end{bmatrix} \neq \vec{0} \qquad (\text{third component is } 1 \neq 0).
         \end{aligned}
         $$
-        """,
-        r"$1 \neq 0$",
-        at="last",
-        ),
-        r"""
-        $\Longrightarrow$ &nbsp; all points of $S = \mathrm{graph}(f)$ are regular for $\Phi$
-        """,
-        ]
+
+        $\Longrightarrow$ &nbsp; all points of $S = \mathrm{graph}(f)$ are regular for $\Phi$.
+        """
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: area element
+    # section
+    lk.section("Surface integrals and flux")
     return
 
 
@@ -703,18 +696,25 @@ def _(dt, lk):
     # recall: line elements
     lk.recall(
         [
-            # the two integrals share their columns (=), and so do ds and d\vec{s}
-            r"$$\hphantom{\int_{\vec{C}} \vec{F} \cdot d\vec{s}}\mathllap{\int_C f \, ds} = \mathrlap{\int_I f(\gamma(t)) \lVert \gamma'(t) \rVert \, dt}\hphantom{\int_I \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt}$$",
-            lk.aside(r"$$\hphantom{\int_{\vec{C}} \vec{F} \cdot d\vec{s}}\mathllap{\int_{\mk{\vec{C}}} \vec{F} \cdot d\vec{s}} = \int_I \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt$$", "oriented curve"),
+            r"""
+            $$
+            \begin{aligned}
+            \int_C f \, ds &= \int_I f(\gamma(t)) \lVert \gamma'(t) \rVert \, dt, \\[6pt]
+            \int_{\vec{C}} \vec{F} \cdot d\vec{s} &= \int_I \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt. && (\vec{C} \text{ oriented})
+            \end{aligned}
+            $$
+            """,
             lk.gap(),
-            lk.aside(
-                r"$$\mathllap{\mk{ds}} = \mathrlap{\lVert \gamma'(t) \rVert \, dt = \lim_{\Delta t \to 0} \left\lVert \frac{\gamma(t + \Delta t) - \gamma(t)}{\Delta t} \right\rVert dt}\hphantom{\lVert \gamma'(t) \rVert \, dt = \lim_{\Delta t \to 0} \left\lVert \frac{\gamma(t + \Delta t) - \gamma(t)}{\Delta t} \right\rVert dt}$$",
-                "infinitesimal length element",
-            ),
-            lk.aside(
-                r"$$\mathllap{\mk{d\vec{s}}} = \mathrlap{\gamma'(t) \, dt = \lim_{\Delta t \to 0} \frac{\gamma(t + \Delta t) - \gamma(t)}{\Delta t} \, dt}\hphantom{\lVert \gamma'(t) \rVert \, dt = \lim_{\Delta t \to 0} \left\lVert \frac{\gamma(t + \Delta t) - \gamma(t)}{\Delta t} \right\rVert dt}$$",
-                "infinitesimal line element",
-            ),
+            r"""
+            Here the **infinitesimal length element** $ds$ and **infinitesimal line element** $d\vec{s}$ are
+
+            $$
+            \begin{aligned}
+            ds &= \lVert \gamma'(t) \rVert \, dt = \lim_{\Delta t \to 0} \left\lVert \frac{\gamma(t + \Delta t) - \gamma(t)}{\Delta t} \right\rVert dt, \\[6pt]
+            d\vec{s} &= \gamma'(t) \, dt = \lim_{\Delta t \to 0} \frac{\gamma(t + \Delta t) - \gamma(t)}{\Delta t} \, dt.
+            \end{aligned}
+            $$
+            """,
             lk.interactive(lk.frame("L22-secant", lk.H3D), controls=[dt]),
         ]
     )
@@ -727,7 +727,8 @@ def _(dd, lk, np):
     # scene (no visible output; the lines below show it)
     # the image on S of the small square: the patch (tinted), its corners, the vectors u and v along its sides from
     # Phi(s, t) (green) and u x v (red); Delta s = Delta t moves with the slider
-    _x0, _y0, _dx, _dy = 0.8, 0.6, 1.3 * float(dd.value), 1.2 * float(dd.value)
+    _x0, _y0, _ds = 0.8, 0.6, float(dd.value)
+    _dx, _dy = _ds, _ds
     # a bowl-shaped surface here (not the dome): its chords u and v then lie above it, in sight
     _f = lambda x, y: 1.4 + 0.25 * ((x - 1.55) ** 2 + (y - 1.3) ** 2)
     _P = lambda x, y: np.array([x, y, float(_f(x, y))])
@@ -735,7 +736,7 @@ def _(dd, lk, np):
     _u, _v = _a1 - _o, _b1 - _o
     _n = np.cross(_u, _v)
     _n = 0.9 * _n / np.linalg.norm(_n)
-    _gu, _gv = np.meshgrid(np.linspace(0.4, 2.7, 24), np.linspace(0.3, 2.3, 21), indexing="ij")
+    _gu, _gv = np.meshgrid(np.linspace(0.4, 2.7, 47), np.linspace(0.3, 2.3, 41), indexing="ij")
     lk.turntable(
         -35,
         38,
@@ -743,7 +744,7 @@ def _(dd, lk, np):
         [
             lk.panel(
                 1.0,
-                surfaces=[lk.sheet(_gu, _gv, _f(_gu, _gv), wire=[(0, 4, lk.BLUE, 0.4), (1, 4, lk.BLUE, 0.4)], tint=(_x0, _x0 + _dx + 0.01, _y0, _y0 + _dy + 0.01))],
+                surfaces=[lk.sheet(_gu, _gv, _f(_gu, _gv), wire=[(0, 8, lk.BLUE, 0.4), (1, 8, lk.BLUE, 0.4)], tint=(_x0, _x0 + _dx + 0.01, _y0, _y0 + _dy + 0.01))],
                 points=[(tuple(c), "#000000", 3.5) for c in (_o, _a1, _b1, _ab)],
                 arrows=[(_o, _a1, lk.GREEN, 2.0), (_o, _b1, lk.GREEN, 2.0), (_o, _o + _n, lk.RED, 1.8)],
                 box=((0.4, 2.7), (0.3, 3.1), (1.3, 2.6)),  # the surface only, no axes: it fills the frame
@@ -766,46 +767,37 @@ def _(dd, lk, np):
     return
 
 
-
 @app.cell(hide_code=True)
 def _(beside, dd, lk, plane):
     # module: area element
     # similarly: area elements
     # the square [s, s + Delta s] x [t, t + Delta t] (blue, its two sides from (s, t) red), and its image on S (scene above)
-    _b, _c = 1.2 + 1.4 * float(dd.value), 0.7 + 1.3 * float(dd.value)
-    _fd, _ad = plane((-0.4, 4.0), (-0.4, 3.0), 2.6, names=("$s$", "$t$"))
-    _ad.fill([1.2, _b, _b, 1.2], [0.7, 0.7, _c, _c], color=lk.LIGHT, lw=0, zorder=0)
-    _ad.plot([1.2, _b, _b, 1.2, 1.2], [0.7, 0.7, _c, _c, 0.7], color=lk.BLUE, lw=1.6)
-    lk.arrow(_ad, (1.2, 0.7), (_b, 0.7), lk.RED, lw=1.8)
-    lk.arrow(_ad, (1.2, 0.7), (1.2, _c), lk.RED, lw=1.8)
-    for _p, _n, _a in (((1.2, 0.7), "$(s, t)$", -110), ((_b, 0.7), r"$(s + \Delta s, t)$", -70), ((1.2, _c), r"$(s, t + \Delta t)$", 110), ((_b, _c), r"$(s + \Delta s, t + \Delta t)$", 70)):
+    _s0, _t0, _ds = 0.8, 0.6, float(dd.value)
+    _b, _c = _s0 + _ds, _t0 + _ds
+    _fd, _ad = plane((-0.4, 3.2), (-0.4, 2.6), 2.6, names=("$s$", "$t$"))
+    _ad.fill([_s0, _b, _b, _s0], [_t0, _t0, _c, _c], color=lk.LIGHT, lw=0, zorder=0)
+    _ad.plot([_s0, _b, _b, _s0, _s0], [_t0, _t0, _c, _c, _t0], color=lk.BLUE, lw=1.6)
+    lk.arrow(_ad, (_s0, _t0), (_b, _t0), lk.RED, lw=1.8)
+    lk.arrow(_ad, (_s0, _t0), (_s0, _c), lk.RED, lw=1.8)
+    for _p, _n, _a in (((_s0, _t0), "$(s, t)$", -120), ((_b, _t0), r"$(s + \Delta s, t)$", -45), ((_s0, _c), r"$(s, t + \Delta t)$", 135), ((_b, _c), r"$(s + \Delta s, t + \Delta t)$", 45)):
         _ad.plot(*_p, "o", color="black", ms=4, zorder=6)
-        beside(_ad, _p, _a, _n, "black", 60 if "Delta" in _n else 30, 14, gap=0, fontsize=11)
+        beside(_ad, _p, _a, _n, "black", 60 if "Delta" in _n else 30, 14, gap=2, fontsize=11)
     lk.prose(
-        "Similarly,",
-        lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            \mk{dA} &= \lim_{\substack{\Delta s \to 0 \\ \Delta t \to 0}} \left\lVert \frac{\big(\Phi(s + \Delta s, t) - \Phi(s, t)\big) \times \big(\Phi(s, t + \Delta t) - \Phi(s, t)\big)}{\Delta s \, \Delta t} \right\rVert dsdt \\
-            &= \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt
-            \end{aligned}
-            $$
-            """,
-            "infinitesimal area element",
-        ),
-        lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            \mk{d\vec{A}} &= \lim_{\substack{\Delta s \to 0 \\ \Delta t \to 0}} \frac{\big(\Phi(s + \Delta s, t) - \Phi(s, t)\big) \times \big(\Phi(s, t + \Delta t) - \Phi(s, t)\big)}{\Delta s \, \Delta t} \, dsdt \\
-            &= \Phi_s(s, t) \times \Phi_t(s, t) \, dsdt
-            \end{aligned}
-            $$
-            """,
-            "infinitesimal surface element",
-        ),
-        lk.aside(lk.interactive(lk.maps(_fd, r"\Phi", lk.frame("L22-patch", lk.H3D)), controls=[dd]), r"$A \approx \lVert \vec{u} \times \vec{v} \rVert$"),
+        r"""
+        Similarly, the **infinitesimal area element** $dA$ and **infinitesimal surface element** $d\vec{A}$ are
+
+        $$
+        \begin{aligned}
+        dA &= \lim_{\substack{\Delta s \to 0 \\ \Delta t \to 0}} \left\lVert \frac{\big(\Phi(s + \Delta s, t) - \Phi(s, t)\big) \times \big(\Phi(s, t + \Delta t) - \Phi(s, t)\big)}{\Delta s \, \Delta t} \right\rVert dsdt \\
+        &= \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt, \\[8pt]
+        d\vec{A} &= \lim_{\substack{\Delta s \to 0 \\ \Delta t \to 0}} \frac{\big(\Phi(s + \Delta s, t) - \Phi(s, t)\big) \times \big(\Phi(s, t + \Delta t) - \Phi(s, t)\big)}{\Delta s \, \Delta t} \, dsdt \\
+        &= \Phi_s(s, t) \times \Phi_t(s, t) \, dsdt.
+        \end{aligned}
+        $$
+
+        $A \approx \lVert \vec{u} \times \vec{v} \rVert$:
+        """,
+        lk.interactive(lk.maps(_fd, r"\Phi", lk.frame("L22-patch", lk.H3D)), controls=[dd]),
     )
     return
 
@@ -815,24 +807,23 @@ def _(lk):
     # module: surface integrals
     # definition: surface integral and flux
     lk.definition(
-        [
-            r"""
-            The **surface integral** of $f : \mathbb{R}^3 \longrightarrow \mathbb{R}$ over $S$ is
+        r"""
+        The **surface integral** of $f : \mathbb{R}^3 \longrightarrow \mathbb{R}$ over $S = \Phi(D)$ is
 
-            $$
-            \iint_S f \, dA = \iint_D f(\Phi(s, t)) \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt.
-            $$
+        $$
+        \iint_S f \, dA = \iint_D f(\Phi(s, t)) \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt.
+        $$
 
-            The **flux** of $\vec{F} : \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ across $\vec{S}$ is
-            """,
-            lk.aside(
-                r"$$\iint_{\mk{\vec{S}}} \vec{F} \cdot d\vec{A} = \iint_D \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) \, dsdt.$$",
-                r"$\vec{S}$ oriented surface (next time!)",
-            ),
-        ],
+        The **flux** of $\vec{F} : \mathbb{R}^3 \longrightarrow \mathbb{R}^3$ across the oriented surface $\vec{S}$ (next time!) is
+
+        $$
+        \iint_{\vec{S}} \vec{F} \cdot d\vec{A} = \iint_D \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) \, dsdt.
+        $$
+        """,
         label="def-surface-integral",
     )
     return
+
 
 
 @app.cell(hide_code=True)
@@ -840,35 +831,27 @@ def _(lk):
     # module: surface integrals
     # example: sphere
     lk.example(
-        [
-            r"""
-            $S = \Phi([0, \pi] \times [0, 2\pi])$, &nbsp; $\Phi(s, t) = \begin{bmatrix} 2\sin(s)\cos(t) \\ 2\sin(s)\sin(t) \\ 2\cos(s) \end{bmatrix}$
+        r"""
+        $S = \Phi([0, \pi] \times [0, 2\pi])$, &nbsp; $\Phi(s, t) = \begin{bmatrix} 2\sin(s)\cos(t) \\ 2\sin(s)\sin(t) \\ 2\cos(s) \end{bmatrix}$
 
-            $f(x, y, z) = 1$, &nbsp; $\vec{F}(x, y, z) = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}$
-            """,
-            lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            \iint_S f \, dA &= \iint_{[0, \pi] \times [0, 2\pi]} 1 \, \lVert \overbrace{\Phi_s(s, t) \times \Phi_t(s, t)}^{\mathclap{\footnotesize 2\sin(s) \, \Phi(s, t)}} \rVert \, dsdt \\
-            &= \int_0^{2\pi} \left( \int_0^{\pi} 1 \, \lvert 4\sin(s) \rvert \, ds \right) dt = \int_0^{2\pi} \big( -4\cos(s) \big) \Big|_{s=0}^{s=\pi} \, dt \\
-            &= 2\pi \big( 4 - (-4) \big) = \mk{16\pi},
-            \end{aligned}
-            $$
-            """,
-            r"$= 4\pi r^2$, with $r = 2$",
-            at="last",
-            ),
-            r"""
-            $$
-            \begin{aligned}
-            \iint_{\vec{S}} \vec{F} \cdot d\vec{A} &= \iint_{[0, \pi] \times [0, 2\pi]} \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \cdot \left( 2\sin(s) \begin{bmatrix} 2\sin(s)\cos(t) \\ 2\sin(s)\sin(t) \\ 2\cos(s) \end{bmatrix} \right) dsdt \\
-            &= \int_0^{\pi} \int_0^{2\pi} 4(\sin(s))^2 \cos(t) \, dt \, ds \\
-            &= \int_0^{\pi} 4(\sin(s))^2 \big( \sin(t) \big) \Big|_{t=0}^{t=2\pi} \, ds = 0.
-            \end{aligned}
-            $$
-            """,
-        ]
+        $f(x, y, z) = 1$, &nbsp; $\vec{F}(x, y, z) = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}$
+
+        $$
+        \begin{aligned}
+        \iint_S f \, dA &= \iint_{[0, \pi] \times [0, 2\pi]} 1 \, \lVert \overbrace{\Phi_s(s, t) \times \Phi_t(s, t)}^{\mathclap{\footnotesize 2\sin(s) \, \Phi(s, t)}} \rVert \, dsdt \\
+        &= \int_0^{2\pi} \left( \int_0^{\pi} 1 \, \lvert 4\sin(s) \rvert \, ds \right) dt = \int_0^{2\pi} \big( -4\cos(s) \big) \Big|_{s=0}^{s=\pi} \, dt \\
+        &= 2\pi \big( 4 - (-4) \big) = 16\pi \qquad (= 4\pi r^2 \text{ with } r = 2).
+        \end{aligned}
+        $$
+
+        $$
+        \begin{aligned}
+        \iint_{\vec{S}} \vec{F} \cdot d\vec{A} &= \iint_{[0, \pi] \times [0, 2\pi]} \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \cdot \left( 2\sin(s) \begin{bmatrix} 2\sin(s)\cos(t) \\ 2\sin(s)\sin(t) \\ 2\cos(s) \end{bmatrix} \right) dsdt \\
+        &= \int_0^{\pi} \int_0^{2\pi} 4(\sin(s))^2 \cos(t) \, dt \, ds \\
+        &= \int_0^{\pi} 4(\sin(s))^2 \big( \sin(t) \big) \Big|_{t=0}^{t=2\pi} \, ds = 0.
+        \end{aligned}
+        $$
+        """
     )
     return
 

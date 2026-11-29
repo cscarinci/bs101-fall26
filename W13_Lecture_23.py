@@ -71,16 +71,7 @@ def _(Figure, lk, math, np):
         e = 0.15 * u
         return 1.3 + a * _d[0] + e * _N[0], 1.5 + a * _d[1] + e * _N[1], h
 
-    def curve_velocity(u):
-        return 0.7 * (0.5 - math.cos(u)) * _d + 0.15 * _N + np.array([0.0, 0.0, 0.9 * math.sin(u) + 0.08])
-
-    def curve_side(u, sign=1):
-        """A unit vector at curve(u), perpendicular to the curve in its plane, on its upper side for sign = 1: names of
-        points are put there, in space, so that they turn with the figure."""
-        n = np.cross(_N, curve_velocity(u))
-        n = n / np.linalg.norm(n)
-        return sign * (n if n[2] >= 0 else -n)
-    return beside, curve, curve_side, plane, drawing
+    return beside, curve, plane
 
 
 @app.cell(hide_code=True)
@@ -116,7 +107,6 @@ def _(lk, np, plane):
     def _h(x, y):
         return 2.4 - 0.25 * ((x - 1.55) ** 2 + (y - 1.3) ** 2)
 
-    # S = Phi(D) for Phi(s, t) = (s, t, h(s, t)): the graph of h over the same region D, with its wire and rim
     _u, _v = np.meshgrid(np.linspace(0.5, 2.6, 25), np.linspace(0, 1, 25), indexing="ij")
     _L, _H = 0.5 + 0.12 * np.sin(4 * (_u - 0.5)), 2.1 + 0.12 * np.sin(3.5 * (_u - 0.5) + 1)
     _x1, _x2 = _u, _L + _v * (_H - _L)
@@ -141,52 +131,19 @@ def _(lk, np, plane):
     )
 
     lk.recap(
-        lk.aside(
-            r"""
-            $$
-            \begin{aligned}
-            \mk{\Phi} : D \subseteq \mathbb{R}^2 &\longrightarrow \mathbb{R}^3 \\
-            (s, t) &\longmapsto \Phi(s, t) = \begin{bmatrix} x(s, t) \\ y(s, t) \\ z(s, t) \end{bmatrix}
-            \end{aligned}
-            $$
-            """,
-            r"parameterized surface<br>= parameterization of a surface<br>= $\mathbb{R}^3$-valued 2-variable function",
-        ),
-        lk.aside(
-            r"$$\mk{S} = \mathrm{Im}(\Phi) = \Phi(D) \subset \mathbb{R}^3$$",
-            r"2-dimensional surface being parameterized by $\Phi$<br>= subset of $\mathbb{R}^3$",
-        ),
+        r"Parameterized surface in $\mathbb{R}^3$: $\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$, $S = \Phi(D) \subset \mathbb{R}^3$.",
         lk.maps(_fd, r"\Phi", _surface, "f", r"$\mathbb{R}$"),
         r"""
-        Given $f : \mathbb{R}^3 \longrightarrow \mathbb{R}$
+        For $f : S \longrightarrow \mathbb{R}$,
 
         $$
-        \iint\limits_{S = \Phi(D)} f \, dA = \iint_D \underbrace{f(\Phi(s, t)) \, \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert}_{\mathclap{\rule{0pt}{1.3em} \footnotesize \begin{gathered} \text{2-variable scalar valued function over } D \subseteq \mathbb{R}^2 \\ \leadsto \ \text{iterated integrals} \end{gathered}}} \, dsdt \mathllap{\overbrace{\phantom{\lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt}}^{\rule[-0.5em]{0pt}{0.5em} dA}},
+        \iint_S f \, dA = \iint_D f(\Phi(s, t)) \, \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt,
         $$
+
+        with infinitesimal area element $dA = \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt$ and $\displaystyle\iint_S dA = \text{area of } S$.
         """,
-        lk.aside(
-            r"$$\mk{dA} = \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt,$$",
-            r"infinitesimal area element of $S$ at $\Phi(s, t)$",
-        ),
-        r"$$\leadsto \quad \iint_S dA = \text{area of } S.$$",
-        lk.aside(
-            r"Similar to &nbsp; $\mk{ds} = \lVert \gamma'(t) \rVert \, dt$",
-            r"infinitesimal arc-length element of $C$ at $\gamma(t)$",
-        ),
+        title="Last time",
         topic="Parameterized surfaces and surface integrals",
-    )
-    return
-
-
-@app.cell(hide_code=True)
-def _(lk):
-    # module: recap
-    # goals
-    lk.goals(
-        lk.prose(r"""
-        Surface integrals of vector fields in $\mathbb{R}^3$ (and examples)
-        """),
-        title="In this lecture",
     )
     return
 
@@ -201,9 +158,9 @@ def _(lk):
 
 @app.cell(hide_code=True)
 def _(lk):
-    # module: recap
+    # module: area element of the disk
     # section
-    lk.section("Surface integrals of vector fields")
+    lk.section("Scalar surface integrals")
     return
 
 
@@ -282,7 +239,7 @@ def _(beside, lk, np, plane, ps, pt):
             """,
             lk.interactive(lk.maps(_fd, r"\Phi", lk.frame("L23-disk", lk.H3D)), controls=[ps, pt]),
             r"""
-            > $\Longrightarrow$ &nbsp; on $xy$-plane &nbsp; $\left\{ \begin{aligned} s &= \text{distance from origin} \\ t &= \text{angle from } x\text{-axis} \end{aligned} \right.$
+            > $\Longrightarrow$ &nbsp; on $xy$-plane &nbsp; $\left\{ \begin{aligned} s &= \text{distance from origin}, \\ t &= \text{angle from } x\text{-axis}. \end{aligned} \right.$
 
             $\Phi_s(s, t) = \begin{bmatrix} \cos(t) \\ \sin(t) \\ 0 \end{bmatrix}$, &nbsp; $\Phi_t(s, t) = \begin{bmatrix} -s\sin(t) \\ s\cos(t) \\ 0 \end{bmatrix}$
 
@@ -293,13 +250,14 @@ def _(beside, lk, np, plane, ps, pt):
             $$
             \begin{aligned}
             \iint\limits_{S = \Phi(D)} dA &= \iint_D \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt \\
-            &= \int_0^{2\pi} \left( \int_0^R s \, ds \right) dt = \int_0^{2\pi} \frac{R^2}{2} \, dt = \pi R^2
+            &= \int_0^{2\pi} \left( \int_0^R s \, ds \right) dt = \int_0^{2\pi} \frac{R^2}{2} \, dt = \pi R^2.
             \end{aligned}
             $$
+
+            $\leadsto$ &nbsp; $dA = s \, dsdt$ is the area element for the polar parameterization.
             """,
-            lk.aside(r"$\leadsto$ &nbsp; $\mk{dA} = s \, dsdt$", "area element for the polar parameterization"),
         ],
-        title="polar parameterization of the disk",
+        title="Polar Parameterization of the Disk",
     )
     return
 
@@ -386,28 +344,37 @@ def _(beside, lk, np, plane, ss, st):
             """,
             lk.interactive(lk.maps(_fd, r"\Phi", lk.frame("L23-sphere", lk.H3D)), controls=[ss, st]),
             r"""
-            $\left\{ \begin{aligned} s &= \text{angle with } z\text{-axis} \\ t &= \text{angle with } x\text{-axis of the projection} \\ &\phantom{=}\ \text{onto the } xy\text{-plane} \end{aligned} \right.$
+            $\left\{ \begin{aligned} s &= \text{angle with } z\text{-axis}, \\ t &= \text{angle with } x\text{-axis of the projection} \\ &\phantom{=}\ \text{onto the } xy\text{-plane}. \end{aligned} \right.$
 
             $$
             \begin{aligned}
             \iint_S dA &= \iint_D \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt \\
-            &= \int_0^{2\pi} \int_0^{\pi} R^2 \sin(s) \, ds \, dt = 4\pi R^2
+            &= \int_0^{2\pi} \int_0^{\pi} R^2 \sin(s) \, ds \, dt = 4\pi R^2.
             \end{aligned}
             $$
-            """,
-            lk.aside(r"$\leadsto$ &nbsp; $\mk{dA} = R^2 \sin(s) \, dsdt$", "area element for the spherical parameterization"),
-            lk.aside(r"$f(x, y, z) = \mk{z}$", "“height from the equator”"),
-            r"""
+
+            $\leadsto$ &nbsp; $dA = R^2 \sin(s) \, dsdt$ is the area element for the spherical parameterization.
+
+            For $f(x, y, z) = z$ (“height from the equator”):
+
             $$
             \begin{aligned}
             \iint_S f \, dA &= \int_0^{2\pi} \left( \int_0^{\pi} R\cos(s) \cdot R^2 \sin(s) \, ds \right) dt \\
-            &= \int_0^{2\pi} \left( R^3 \, \frac{\sin(s)^2}{2} \bigg|_{s=0}^{s=\pi} \right) dt = 0
+            &= \int_0^{2\pi} \left( R^3 \, \frac{\sin(s)^2}{2} \bigg|_{s=0}^{s=\pi} \right) dt = 0.
             \end{aligned}
             $$
             """,
         ],
-        title="spherical parameterization of the sphere",
+        title="Spherical Parameterization of the Sphere",
     )
+    return
+
+
+@app.cell(hide_code=True)
+def _(lk):
+    # module: surface element
+    # section
+    lk.section("Surface integrals of vector fields")
     return
 
 
@@ -420,7 +387,7 @@ def _(lk):
 
 
 @app.cell(hide_code=True)
-def _(curve, curve_side, dt, lk, np):
+def _(curve, dt, lk, np):
     # module: surface element
     # scene (no visible output; the recall below shows it)
     # the curve C (red) with the points gamma(t) and gamma(t + Delta t) (blue) and the vector from one to the other (blue),
@@ -461,10 +428,15 @@ def _(dt, lk):
     # recall: curves
     lk.recall(
         [
-            r"For curves $C \subset \mathbb{R}^3$ with a parameterization $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$",
-            # the two lines share their columns (=, ⇝), so they line up
-            lk.aside(r"$$\hphantom{\int_{\vec{C}} \vec{F} \cdot d\vec{s}}\mathllap{\int_C f \, ds} = \mathrlap{\int_I f(\gamma(t)) \lVert \gamma'(t) \rVert \, dt}\hphantom{\int_I f(\gamma(t)) \lVert \gamma'(t) \rVert \, dt} \qquad \leadsto \quad \mathrlap{ds = \lVert \gamma'(t) \rVert \, dt}\hphantom{ds = \lVert \gamma'(t) \rVert \, dt}$$", ""),
-            lk.aside(r"$$\hphantom{\int_{\vec{C}} \vec{F} \cdot d\vec{s}}\mathllap{\int_{\mk{\vec{C}}} \vec{F} \cdot d\vec{s}} = \mathrlap{\int_I \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt}\hphantom{\int_I f(\gamma(t)) \lVert \gamma'(t) \rVert \, dt} \qquad \leadsto \quad \mathrlap{\mk{d\vec{s}} = \gamma'(t) \, dt}\hphantom{ds = \lVert \gamma'(t) \rVert \, dt}$$", r"infinitesimal line element<br>($\vec{C}$ oriented)"),
+            r"For curves $C \subset \mathbb{R}^3$ with a parameterization $\gamma : I \subseteq \mathbb{R} \longrightarrow \mathbb{R}^3$:",
+            r"""
+            $$
+            \begin{aligned}
+            \int_C f \, ds &= \int_I f(\gamma(t)) \lVert \gamma'(t) \rVert \, dt & \leadsto \quad ds &= \lVert \gamma'(t) \rVert \, dt, \\
+            \int_{\vec{C}} \vec{F} \cdot d\vec{s} &= \int_I \vec{F}(\gamma(t)) \cdot \gamma'(t) \, dt & \leadsto \quad d\vec{s} &= \gamma'(t) \, dt \qquad (\vec{C} \text{ oriented, } d\vec{s} = \text{infinitesimal line element}).
+            \end{aligned}
+            $$
+            """,
             lk.interactive(lk.frame("L23-secant", lk.H3D), controls=[dt]),
         ]
     )
@@ -529,12 +501,17 @@ def _(lk, np):
         )
     )
     lk.prose(
-        r"Similarly, for a surface $S \subset \mathbb{R}^3$ with a parameterization $\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$",
-        # the f-lines and the F-lines share their columns (=, ⇝), so they line up
-        lk.aside(r"$$\hphantom{\iint_{\vec{S}} \vec{F} \cdot d\vec{A}}\mathllap{\iint_S f \, dA} = \mathrlap{\iint_D f(\Phi(s, t)) \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt},\hphantom{\iint_D \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) \, dsdt}$$", ""),
-        lk.aside(r"$$\leadsto \quad \mathrlap{dA = \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt},\hphantom{dA = \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt}$$", ""),
-        lk.aside(r"$$\hphantom{\iint_{\vec{S}} \vec{F} \cdot d\vec{A}}\mathllap{\iint_{\mk{\vec{S}}} \vec{F} \cdot d\vec{A}} = \mathrlap{\iint_D \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) \, dsdt},\hphantom{\iint_D \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) \, dsdt}$$", r"$\vec{S}$ oriented"),
-        lk.aside(r"$$\leadsto \quad \mathrlap{\mk{d\vec{A}} = \Phi_s(s, t) \times \Phi_t(s, t) \, dsdt}.\hphantom{dA = \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt}$$", "infinitesimal surface element<br>(oriented area element)"),
+        r"Similarly, for a surface $S \subset \mathbb{R}^3$ with a parameterization $\Phi : D \subseteq \mathbb{R}^2 \longrightarrow \mathbb{R}^3$:",
+        r"""
+        $$
+        \begin{aligned}
+        \iint_S f \, dA &= \iint_D f(\Phi(s, t)) \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt, \\
+        \leadsto \quad dA &= \lVert \Phi_s(s, t) \times \Phi_t(s, t) \rVert \, dsdt, \\[6pt]
+        \iint_{\vec{S}} \vec{F} \cdot d\vec{A} &= \iint_D \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) \, dsdt, \\
+        \leadsto \quad d\vec{A} &= \Phi_s(s, t) \times \Phi_t(s, t) \, dsdt \qquad (\vec{S} \text{ oriented, } d\vec{A} = \text{oriented area element}).
+        \end{aligned}
+        $$
+        """,
         _figure,
     )
     return
@@ -569,8 +546,13 @@ def _(lk, np):
             r"""
             $S$ = disk on the $xy$-plane
             """,
-            lk.aside(r'> $\leadsto$ &nbsp; <span class="lk-tab" style="--lk-tab: 6.4em">$\hphantom{-}\mk{\vec{n}} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$</span>at each point gives one orientation', "pointing “up”"),
-            lk.aside(r'> $\leadsto$ &nbsp; <span class="lk-tab" style="--lk-tab: 6.4em">$\mk{-\vec{n}} = \begin{bmatrix} 0 \\ 0 \\ -1 \end{bmatrix}$</span>gives another', "pointing “down”"),
+            lk.rows(
+                [
+                    (r"$\leadsto$", r"$\hphantom{-}\vec{n} = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$", "at each point gives one orientation", "*(pointing “up”)*"),
+                    (r"$\leadsto$", r"$-\vec{n} = \begin{bmatrix} 0 \\ 0 \\ -1 \end{bmatrix}$", "gives another", "*(pointing “down”)*"),
+                ],
+                indent=1,
+            ),
             r"> $\leadsto$ &nbsp; these are the only options",
             lk.figure(
                 lk.turntable(
@@ -609,8 +591,13 @@ def _(lk, np):
             r"""
             $S$ = sphere
             """,
-            lk.aside(r'> $\leadsto$ &nbsp; <span class="lk-tab" style="--lk-tab: 7em">$\hphantom{-}\mk{\vec{n}} = \begin{bmatrix} x \\ y \\ z \end{bmatrix}$</span>gives one orientation', "pointing “out”"),
-            lk.aside(r'> $\leadsto$ &nbsp; <span class="lk-tab" style="--lk-tab: 7em">$\mk{-\vec{n}} = \begin{bmatrix} -x \\ -y \\ -z \end{bmatrix}$</span>gives another', "pointing “in”"),
+            lk.rows(
+                [
+                    (r"$\leadsto$", r"$\hphantom{-}\vec{n} = \begin{bmatrix} x \\ y \\ z \end{bmatrix}$", "gives one orientation", "*(pointing “out”)*"),
+                    (r"$\leadsto$", r"$-\vec{n} = \begin{bmatrix} -x \\ -y \\ -z \end{bmatrix}$", "gives another", "*(pointing “in”)*"),
+                ],
+                indent=1,
+            ),
             lk.figure(
                 lk.turntable(
                     30,
@@ -679,15 +666,17 @@ def _(flux_F, flux_panel, lk):
     lk.example(
         [
             r"$\vec{S}$ = sphere of radius $R$ oriented outward, &nbsp; $\Phi(s, t) = \begin{bmatrix} R\sin(s)\cos(t) \\ R\sin(s)\sin(t) \\ R\cos(s) \end{bmatrix}$",
-            lk.aside(r"$\mk{\vec{F}}(x, y, z) = \begin{bmatrix} x \\ y \\ 0 \end{bmatrix}$", r"radial vector field along each $z = \text{constant}$ plane"),
+            r"$\vec{F}(x, y, z) = \begin{bmatrix} x \\ y \\ 0 \end{bmatrix}$, the radial vector field along each horizontal plane $z = \text{constant}$.",
             r"""
             $\Phi_s(s, t) \times \Phi_t(s, t) = R\sin(s) \begin{bmatrix} R\sin(s)\cos(t) \\ R\sin(s)\sin(t) \\ R\cos(s) \end{bmatrix}$, &nbsp; $\vec{F}(\Phi(s, t)) = \begin{bmatrix} R\sin(s)\cos(t) \\ R\sin(s)\sin(t) \\ 0 \end{bmatrix}$
 
-            > $\Longrightarrow$ &nbsp; $\vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) = R^3 \sin(s)^3 \cos(t)^2 + R^3 \sin(s)^3 \sin(t)^2$
-
-            > <span class="lk-ghost">$\Longrightarrow$ &nbsp; $\vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big)\;$</span>$= R^3 \sin(s)^3$
-
-            > $\Longrightarrow$ &nbsp; $\displaystyle\iint_{\vec{S}} \vec{F} \cdot d\vec{A} = \int_0^{2\pi} \left( \int_0^{\pi} R^3 \sin(s)^3 \, ds \right) dt = \frac{8\pi R^3}{3}$
+            $$
+            \begin{aligned}
+            &\Longrightarrow \quad \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big) = R^3 \sin(s)^3 \cos(t)^2 + R^3 \sin(s)^3 \sin(t)^2 \\
+            &\phantom{\Longrightarrow \quad \vec{F}(\Phi(s, t)) \cdot \big( \Phi_s(s, t) \times \Phi_t(s, t) \big)} = R^3 \sin(s)^3, \\[6pt]
+            &\Longrightarrow \quad \iint_{\vec{S}} \vec{F} \cdot d\vec{A} = \int_0^{2\pi} \left( \int_0^{\pi} R^3 \sin(s)^3 \, ds \right) dt = \frac{8\pi R^3}{3}.
+            \end{aligned}
+            $$
             """,
             lk.figure(lk.turntable(30, 22, "the sphere of radius R with the vector field F(x, y, z) = (x, y, 0) on it", [flux_panel(r"\vec{F}", flux_F)], height=lk.H3D, key="L23-flux-F")),
         ],
@@ -703,16 +692,15 @@ def _(flux_G, flux_panel, lk):
         [
             r"$\vec{S}$ = sphere of radius $R$ oriented inward, &nbsp; $\Phi(s, t) = \begin{bmatrix} R\sin(s)\cos(t) \\ R\sin(s)\sin(t) \\ R\cos(s) \end{bmatrix}$",
             r"$\vec{G}(x, y, z) = \begin{bmatrix} x \\ y \\ z \end{bmatrix}$",
-            lk.aside(
-                r"$\Phi_t(s, t) \times \Phi_s(s, t) = -R\sin(s) \begin{bmatrix} R\sin(s)\cos(t) \\ R\sin(s)\sin(t) \\ R\cos(s) \end{bmatrix}$",
-                "agrees with the inward orientation",
-            ),
+            r"$\Phi_t(s, t) \times \Phi_s(s, t) = -R\sin(s) \begin{bmatrix} R\sin(s)\cos(t) \\ R\sin(s)\sin(t) \\ R\cos(s) \end{bmatrix}$ &nbsp; (agrees with the inward orientation)",
             r"""
-            > $\Longrightarrow$ &nbsp; $\vec{G}(\Phi(s, t)) \cdot \big( \Phi_t(s, t) \times \Phi_s(s, t) \big) = -R^3 \sin(s) \big( \sin(s)^2 + \cos(s)^2 \big)$
-
-            > <span class="lk-ghost">$\Longrightarrow$ &nbsp; $\vec{G}(\Phi(s, t)) \cdot \big( \Phi_t(s, t) \times \Phi_s(s, t) \big)\;$</span>$= -R^3 \sin(s)$
-
-            > $\Longrightarrow$ &nbsp; $\displaystyle\iint_{\vec{S}} \vec{G} \cdot d\vec{A} = -4\pi R^3$
+            $$
+            \begin{aligned}
+            &\Longrightarrow \quad \vec{G}(\Phi(s, t)) \cdot \big( \Phi_t(s, t) \times \Phi_s(s, t) \big) = -R^3 \sin(s) \big( \sin(s)^2 + \cos(s)^2 \big) \\
+            &\phantom{\Longrightarrow \quad \vec{G}(\Phi(s, t)) \cdot \big( \Phi_t(s, t) \times \Phi_s(s, t) \big)} = -R^3 \sin(s), \\[6pt]
+            &\Longrightarrow \quad \iint_{\vec{S}} \vec{G} \cdot d\vec{A} = -4\pi R^3.
+            \end{aligned}
+            $$
             """,
             lk.figure(lk.turntable(30, 22, "the sphere of radius R with the vector field G(x, y, z) = (x, y, z) on it", [flux_panel(r"\vec{G}", flux_G)], height=lk.H3D, key="L23-flux-G")),
         ],
