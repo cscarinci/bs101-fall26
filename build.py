@@ -52,6 +52,7 @@ TITLES = {  # lecture number -> title shown on the index
     23: "Surface integrals of vector fields",
     24: "Stokes' theorem",
     25: "Triple integrals",
+    26: "Gauss' theorem",
 }
 
 DRAFTS = set()  # lectures kept in the repo but not published
