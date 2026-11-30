@@ -238,7 +238,7 @@ def _(beside, lk, np, plane):
             Treating $W$ as $z$-simple over $D = \lbrace (x, y) \mid x^2 + y^2 \leqslant 1 \rbrace$ gives
 
             $$
-            \iiint_W e^{z^2} \, dV = \iint_D \Big( \int_{x^2 + y^2}^1 \underbrace{e^{z^2}}_{\substack{\text{no elementary}\\\text{antiderivative}}} dz \Big) dxdy.
+            \iiint_W e^{z^2} \, dV = \iint_D \Big( \int_{x^2 + y^2}^1 \;\underbrace{e^{z^2}}_{\substack{\text{no elementary}\\\text{antiderivative}}}\,dz \Big) dxdy.
             $$
 
             Instead, slice horizontally at height $z \in [0, 1]$, where $D_z = \lbrace (x, y) \mid x^2 + y^2 \leqslant z \rbrace$ is $y$-simple:
@@ -490,7 +490,7 @@ def _(lk, np):
         _zb = 0.25 + 0.12 * np.cos(2.0 * _cx)
         _edges.append(([_cx, _cx], [_cy, _cy], [_zb, _zt], lk.BLUE, 1.5))
     _n_zsimple = [
-        ((0, 0, 1.15), (0, 0, 1.65), lk.RED, 1.8),
+        ((0, 0, 1.15), (-0.15, 0, 1.63), lk.RED, 1.8),
         ((0, 0, 0.37), (0, 0, -0.10), lk.RED, 1.8),
         ((0.85, 0, 0.70), (1.35, 0, 0.70), lk.GREEN, 1.8),
         ((-0.85, 0, 0.70), (-1.35, 0, 0.70), lk.GREEN, 1.8),
@@ -541,8 +541,10 @@ def _(lk, np):
 
             $$
             \begin{aligned}
-            \vec{S}_{\mathrm{front}} &= \lbrace (x, y, z) \mid x = b, \ \varphi_1(b) \leqslant y \leqslant \varphi_2(b), \ \eta_1(b, y) \leqslant z \leqslant \eta_2(b, y) \rbrace, \\
-            \vec{S}_{\mathrm{right}} &= \lbrace (x, y, z) \mid a \leqslant x \leqslant b, \ y = \varphi_2(x), \ \eta_1(x, \varphi_2(x)) \leqslant z \leqslant \eta_2(x, \varphi_2(x)) \rbrace.
+            \vec{S}_{\mathrm{front}} &= \lbrace (x, y, z) \mid x = b, \ \varphi_1(b) \leqslant y \leqslant \varphi_2(b), \\
+            &\qquad\qquad\qquad\quad \eta_1(b, y) \leqslant z \leqslant \eta_2(b, y) \rbrace, \\[4pt]
+            \vec{S}_{\mathrm{right}} &= \lbrace (x, y, z) \mid a \leqslant x \leqslant b, \ y = \varphi_2(x), \\
+            &\qquad\qquad\qquad\quad \eta_1(x, \varphi_2(x)) \leqslant z \leqslant \eta_2(x, \varphi_2(x)) \rbrace.
             \end{aligned}
             $$
             """,
@@ -714,7 +716,7 @@ def _(lk, np):
             \iint_{\vec{S}_{\mathrm{top}}} \vec{F} \cdot d\vec{A} = \iint_{\lbrace x^2 + y^2 \leqslant 1 \rbrace} \underbrace{\begin{bmatrix} xe \\ ye \\ 0 \end{bmatrix}}_{\vec{F}(\Phi(x, y))} \cdot \underbrace{\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}}_{\Phi_x \times \Phi_y} dxdy = 0.
             $$
 
-            - Paraboloid bowl: $\vec{S}_{\mathrm{bottom}} = \lbrace (x, y, z) \mid z = x^2 + y^2, \ x^2 + y^2 \leqslant 1 \rbrace = \mathrm{graph}(\eta_1)^{\mathrm{op}}$ with $\eta_1(x, y) = x^2 + y^2$, parameterized by $\Phi^{\mathrm{bottom}}(x, y) = \begin{bmatrix} x \\ y \\ x^2 + y^2 \end{bmatrix}$ for $x^2 + y^2 \leqslant 1$, with outward normal $-\Phi_x \times \Phi_y = \begin{bmatrix} 2x \\ 2y \\ -1 \end{bmatrix}$:
+            - Paraboloid bowl: $\vec{S}_{\mathrm{bottom}} = \lbrace (x, y, z) \mid z = x^2 + y^2, \ x^2 + y^2 \leqslant 1 \rbrace = \mathrm{graph}(\eta_1)^{\mathrm{op}}$ with $\eta_1(x, y) = x^2 + y^2$, parameterized by $\Phi^{\mathrm{bottom}}(x, y) = \begin{bmatrix} x \\ y \\ x^2 + y^2 \end{bmatrix}$ for $x^2 + y^2 \leqslant 1$, with outward normal $-(\Phi_x \times \Phi_y) = \begin{bmatrix} 2x \\ 2y \\ -1 \end{bmatrix}$:
 
             $$
             \begin{aligned}
